@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /search
+Disallow: /submit-contact
+Disallow: /submit-quote
+Disallow: /submit-newsletter
+
+Sitemap: https://therigidboxes.com/sitemap.xml
+Sitemap: https://therigidboxes.com/image-sitemap.xml
