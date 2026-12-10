@@ -22,7 +22,7 @@
                 <!-- Brand Column -->
                 <div class="footer-column brand-column">
                     <div class="footer-logo">
-                        <img src="{{ asset('uploads/logo-rigid-boxes.svg') }}" alt="The Rigid Boxes Logo" class="logo-image" width="189" height="96" loading="lazy">
+                        <img src="{{ asset('images/direct-custom-boxes-light.webp') }}" alt="Direct Custom Boxes" class="logo-image" width="386" height="157" loading="lazy">
                     </div>
                     <p class="brand-description">
                         DirectCustomBoxes is a custom packaging manufacturer with 10 years of industry experience. We manufacture personalized boxes with high-quality materials, professional printing and structural customization. Our customers benefit from no minimum orders, free graphic design support, no additional die-cutting charges, free delivery and 24/7 customer assistance.

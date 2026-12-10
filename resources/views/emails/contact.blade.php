@@ -7,7 +7,7 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="icon" href="{{ asset('uploads/favicon-rigid-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
 </head>
 <body style="background-color: #f9f9f9; padding: 20px;">
     <h2 style="text-align: center; color: #3498DB; font-family: Arial, sans-serif; margin-bottom: 20px; font-size: 24px;">

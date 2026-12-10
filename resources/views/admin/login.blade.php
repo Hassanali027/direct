@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <link rel="icon" href="{{ asset('uploads/favicon-rigid-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Admin Login · Rigid Boxes</title>
@@ -61,11 +61,10 @@
         }
 
         .brand-logo {
-            width: 72px;
-            height: 72px;
+            width: 190px;
+            height: auto;
             object-fit: contain;
             margin-bottom: 14px;
-            filter: drop-shadow(0 4px 10px rgba(0,0,0,0.15));
         }
 
         .login-header h1 {
@@ -256,7 +255,7 @@
 <div class="login-wrapper">
     <div class="login-card">
         <div class="login-header">
-            <img src="{{ asset('images/The Rigid Boxes Logo 1.png') }}" alt="Rigid Boxes Logo" class="brand-logo">
+            <img src="{{ asset('images/direct-custom-boxes.png') }}" alt="Direct Custom Boxes" class="brand-logo">
             <h1>Admin Portal</h1>
             <p>Sign in to manage Rigid Boxes website content</p>
         </div>

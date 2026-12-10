@@ -28,7 +28,7 @@
                 </ul>
 
                 <div class="hv-quote__visual">
-                    <img src="{{ asset('uploads/luxury-magnetic-gift-boxes.webp') }}" alt="Custom printed gift boxes" width="300" height="220" loading="lazy">
+                    <img src="{{ asset('uploads/quote-boxes.webp') }}" alt="Custom printed gift boxes with ribbon" width="470" height="361" loading="lazy">
                 </div>
             </div>
 
@@ -44,7 +44,7 @@
         <div class="hv-quote__card">
             <form action="{{ url('/submit-quote') }}" method="POST" enctype="multipart/form-data" class="hv-quote__form">
                 @csrf
-                <input type="hidden" name="source" value="Homepage">
+                <input type="hidden" name="source" value="{{ request()->path() === '/' ? 'Homepage' : 'Category Page' }}">
 
                 <div class="hv-form-row hv-form-row--2">
                     <label class="hv-field">

@@ -24,9 +24,16 @@
 .site-header,
 .site-header * { font-family: var(--hdr-sans) !important; }
 
-/* White logo file → brand teal. The sidebar's teal bar keeps the white logo. */
-.site-header > .header-top .header-logo-img {
-    filter: brightness(0) saturate(100%) invert(22%) sepia(37%) saturate(1313%) hue-rotate(149deg) brightness(93%) contrast(92%);
+/* Colour logo on the white bar, light logo on the sidebar's teal bar */
+.site-header .header-logo {
+    flex: 0 0 auto;
+    width: auto;
+}
+
+.site-header .header-logo-img {
+    width: 143px !important;
+    height: 58px !important;
+    object-fit: contain;
 }
 
 .site-header .get-quote-btn {

@@ -1,7 +1,7 @@
 {{--
     Home page hero (new design). Title, description and image still come from
     the admin panel (Homepage Settings → hero_title, hero_description, hero_image).
-    Category pages keep using components/herohome.
+    Category pages use components/home/category-hero.
 --}}
 @php
     $heroTitle = !empty($settings['hero_title']) ? $settings['hero_title'] : 'Custom Boxes &amp; Packaging For Your Brand';

@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
     <title>410 Gone · The Rigid Boxes</title>
-    <link rel="icon" href="{{ asset('uploads/favicon-rigid-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     <style>
         body { margin: 0; font-family: 'DM Sans', system-ui, -apple-system, sans-serif; background: #f8f5f5; color: #252329; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
         .box { max-width: 520px; width: 100%; background: #fff; border: 1px solid #ebe8ec; border-radius: 16px; padding: 40px 32px; text-align: center; box-shadow: 0 12px 35px rgba(42, 25, 31, .08); }

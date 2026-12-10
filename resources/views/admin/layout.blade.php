@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <link rel="icon" href="{{ asset('uploads/favicon-rigid-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -320,9 +320,9 @@
 <div class="shell">
     <aside class="side">
         <div class="brand">
-            <img src="{{ asset('images/The Rigid Boxes Logo 1.png') }}" alt="Rigid Boxes">
+            <img src="{{ asset('images/direct-custom-boxes-icon-light.png') }}" alt="">
             <div>
-                <strong>Rigid Boxes</strong>
+                <strong>Direct Custom Boxes</strong>
                 <small>Administration</small>
             </div>
         </div>

@@ -9,7 +9,7 @@
                 ? rtrim(url('/sitemap.xml'), '/')
                 : rtrim(url('/' . $schemaPath), '/') . '/')
     );
-    $schemaLogo = asset('uploads/logo-rigid-boxes.svg');
+    $schemaLogo = asset('images/direct-custom-boxes.png');
     $schemaSettings = $siteSettings ?? [];
 
     $schemaImageUrl = function ($path) {

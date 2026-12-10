@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" href="{{ asset('uploads/favicon-rigid-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     @include('components.canonical')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -51,34 +51,7 @@
         {{-- Hero (admin: hero_title, hero_description, hero_image) --}}
         @include('components.home.hero')
 
-        {{-- ═════════ STATS ═════════ --}}
-        <section class="hv-stats" aria-label="Our numbers">
-            <div class="hv-wrap">
-                <div class="hv-stats__bar">
-                    <div class="hv-stat">
-                        <p class="hv-stat__num">10<span>+</span> <small>Years</small></p>
-                        <p class="hv-stat__label">Packaging Manufacturing Experience</p>
-                    </div>
-                    <div class="hv-stat">
-                        <p class="hv-stat__num">1,000<span>+</span> <small>Brands</small></p>
-                        <p class="hv-stat__label">Brands Served Across Industries</p>
-                    </div>
-                    <div class="hv-stat">
-                        <p class="hv-stat__num">30<span>+</span> <small>Countries</small></p>
-                        <p class="hv-stat__label">International B2B Experience</p>
-                    </div>
-                    <div class="hv-stat">
-                        <p class="hv-stat__num">4.7<small>/5</small></p>
-                        <p class="hv-stat__label">Rated on
-                            <span class="hv-trustpilot">
-                                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#00B67A" d="M12 1.5l2.6 7.6H22l-6.2 4.6 2.4 7.8L12 16.7l-6.2 4.8 2.4-7.8L2 9.1h7.4z"/></svg>
-                                Trustpilot
-                            </span>
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </section>
+        @include('components.home.stats')
 
         @include('components.logo')
 
@@ -128,40 +101,40 @@
         <section class="hv-why">
             <div class="hv-wrap">
                 <h2 class="hv-h2 hv-center">Good Packaging Starts With the Right Manufacturing Partner</h2>
-                <p class="hv-lead hv-center">We approach every packaging project with the same priorities: suitable materials, accurate construction, thoughtful design and sensible production costs. With a decade of manufacturing experience, we understand what goes into making a box that works as well as it looks.</p>
+                <p class="hv-lead hv-center">With 10 years of manufacturing experience, DirectCustomBoxes combines quality materials, precise construction and expert design to deliver custom packaging that fits your products and budget.</p>
 
                 <div class="hv-why__grid">
                     <div class="hv-why-card hv-why-card--pink">
-                        <h3 class="hv-why-card__title">Professional Graphic Design Support</h3>
-                        <p class="hv-why-card__text">Our graphic designers assist with branding, artwork placement, packaging layouts and print preparation. Whether you have an existing design or an initial concept, you receive graphic support at no additional cost.</p>
+                        <h3 class="hv-why-card__title">Free Graphic Design Support</h3>
+                        <p class="hv-why-card__text">Our graphic designers assist with artwork, branding and print-ready layouts at no additional cost.</p>
                         <span class="hv-why-card__img"><img src="{{ asset('uploads/why-design-support.png') }}" alt="Packaging designer preparing box artwork" width="800" height="600" loading="lazy"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--rose">
                         <h3 class="hv-why-card__title">High-Quality Materials</h3>
-                        <p class="hv-why-card__text">We select packaging materials according to their intended use, considering strength, print quality, weight and appearance. From lightweight paperboard to solid rigid board, the material must suit the product it holds.</p>
+                        <p class="hv-why-card__text">We use carefully selected materials to ensure durability, product protection and professional presentation.</p>
                         <span class="hv-why-card__img"><img src="{{ asset('uploads/why-premium-materials.png') }}" alt="Paperboard and rigid board material samples" width="800" height="600" loading="lazy"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--blue hv-why-card--wide">
                         <div class="hv-why-card__copy">
-                            <h3 class="hv-why-card__title">No Minimum Order Rule</h3>
-                            <p class="hv-why-card__text">Order what your business needs rather than purchasing extra boxes to meet a minimum quantity. From small product launches to ongoing wholesale production, we manufacture packaging according to your required order size.</p>
+                            <h3 class="hv-why-card__title">No Minimum Orders</h3>
+                            <p class="hv-why-card__text">Order exactly what your business needs, from small quantities to bulk packaging, without minimum order restrictions.</p>
                         </div>
                         <span class="hv-why-card__img"><img src="{{ asset('uploads/why-low-moq.png') }}" alt="Small order of custom boxes" width="666" height="375" loading="lazy"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--green">
-                        <h3 class="hv-why-card__title">Customization Without Standard-Size Restrictions</h3>
-                        <p class="hv-why-card__text">Choose your own dimensions, shape, opening style, artwork and finishes. We manufacture packaging around your requirements, giving you control over the structure as well as its appearance.</p>
+                        <h3 class="hv-why-card__title">Complete Customization</h3>
+                        <p class="hv-why-card__text">Personalize your boxes with custom sizes, shapes, styles, printing and finishes to match your brand.</p>
                         <span class="hv-why-card__img"><img src="{{ asset('uploads/custom-sizes-and-designs-transparent.png') }}" alt="Custom box sizes and designs" width="800" height="600" loading="lazy"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--skin">
                         <h3 class="hv-why-card__title">Cost-Efficient Packaging</h3>
-                        <p class="hv-why-card__text">As a direct manufacturer, we help you control costs through suitable material selection, practical structural designs and appropriate printing methods. Your packaging should meet your requirements without unnecessary production expenses.</p>
+                        <p class="hv-why-card__text">Get manufacturer-direct pricing without compromising material quality, construction or print standards.</p>
                         <span class="hv-why-card__img"><img src="{{ asset('uploads/fast-production-management.png') }}" alt="Efficient packaging production" width="258" height="208" loading="lazy"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--yellow hv-why-card--wide">
                         <div class="hv-why-card__copy">
-                            <h3 class="hv-why-card__title">Packaging Experts Who Understand Your Product</h3>
-                            <p class="hv-why-card__text">Our experienced team helps you make informed decisions about box construction, material thickness, printing and product fit. We consider how your packaging will be assembled, displayed and handled before recommending a structure.</p>
+                            <h3 class="hv-why-card__title">Packaging Experts</h3>
+                            <p class="hv-why-card__text">Our specialists help you choose the right box structure, material and printing options for your products.</p>
                         </div>
                         <span class="hv-why-card__img"><img src="{{ asset('uploads/why-customer-service.png') }}" alt="Packaging specialist ready to help" width="800" height="450" loading="lazy"></span>
                     </div>

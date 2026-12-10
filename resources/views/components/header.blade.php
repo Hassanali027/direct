@@ -720,7 +720,7 @@
 <header class="site-header">
     <div class="header-top">
         <a href="/" class="header-logo">
-            <img src="{{ asset('uploads/logo-rigid-boxes.svg') }}" alt="The Rigid Boxes" class="header-logo-img" width="126" height="64" fetchpriority="high">
+            <img src="{{ asset('images/direct-custom-boxes.webp') }}" alt="Direct Custom Boxes" class="header-logo-img" width="386" height="157" fetchpriority="high">
         </a>
 
         <!-- Desktop Search -->
@@ -865,7 +865,7 @@
     <div class="mobile-sidebar" id="mobileSidebar">
         <div class="mobile-sidebar-header">
             <a href="/" class="header-logo" style="margin: 0;">
-                <img src="{{ asset('uploads/logo-rigid-boxes.svg') }}" alt="The Rigid Boxes" class="header-logo-img" width="126" height="64">
+                <img src="{{ asset('images/direct-custom-boxes-light.webp') }}" alt="Direct Custom Boxes" class="header-logo-img" width="386" height="157">
             </a>
             <button class="close-menu-btn" onclick="toggleMobileMenu()" aria-label="Close navigation menu">
                 <span class="sr-only">Close navigation menu</span>
