@@ -20,6 +20,8 @@ use App\Http\Controllers\AboutUsController;
 use App\Http\Controllers\AdminContentController;
 use App\Http\Controllers\QuotationController;
 use App\Http\Controllers\SitemapController;
+use App\Models\AdminCategory;
+
 Route::get('/', function () {
     $settings = (new \App\Http\Controllers\AdminHomepageController())->loadSettings();
     $categories = DB::table('admin_categories')->where('status', 'published')->get()->map(fn($r)=>(array)$r)->all();
@@ -73,12 +75,10 @@ Route::get('/search', function (\Illuminate\Http\Request $request) {
             })
             ->get()->map(fn($r)=>(array)$r)->all();
 
-        $excludedCategorySlugs = ['box-by-industry', 'box-by-material', 'box-by-style'];
-
         $categories = DB::table('admin_categories')
             ->where('status', 'published')
             ->whereNotNull('parent_id')
-            ->whereNotIn('slug', $excludedCategorySlugs)
+            ->whereNotIn('slug', AdminCategory::GROUP_SLUGS)
             ->where(function ($query) use ($q, $variants) {
                 $query->where('title', 'like', "%{$q}%");
 
@@ -144,32 +144,10 @@ Route::get('/product/{slug}', function ($slug) {
     return redirect('/' . $slug . '/', 301);
 });
 
-/* Parent-category landing pages use clean root-level URLs without a route catch-all. */
-$parentCategoryLanding = function (string $slug) {
-    $parentCategory = DB::table('admin_categories')
-        ->where('slug', $slug)
-        ->where('status', 'published')
-        ->whereNull('parent_id')
-        ->first();
-
-    abort_unless($parentCategory, 404);
-
-    $categories = DB::table('admin_categories')
-        ->where('parent_id', $parentCategory->id)
-        ->where('status', 'published')
-        ->get()
-        ->map(fn($r) => (array) $r)
-        ->all();
-
-    return view('all-category', [
-        'categories' => $categories,
-        'parentCategory' => (array) $parentCategory,
-    ]);
-};
-
-Route::get('/box-by-industry', fn () => $parentCategoryLanding('box-by-industry'));
-Route::get('/box-by-material', fn () => $parentCategoryLanding('box-by-material'));
-Route::get('/box-by-style', fn () => $parentCategoryLanding('box-by-style'));
+/* Box by Industry / Material / Style are menu groups without a page. */
+foreach (AdminCategory::GROUP_SLUGS as $groupSlug) {
+    Route::get('/' . $groupSlug, fn () => abort(404));
+}
 
 Route::get('/contact-us', function () {
     return view('contact');

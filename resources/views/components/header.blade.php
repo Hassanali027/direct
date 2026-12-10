@@ -714,6 +714,8 @@
         }
     }
 </style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="{{ asset('css/header-v2.css') }}?v={{ @filemtime(public_path('css/header-v2.css')) ?: 1 }}">
 
 <header class="site-header">
     <div class="header-top">
@@ -722,15 +724,19 @@
         </a>
 
         <!-- Desktop Search -->
-        <form action="/search/" method="GET" class="header-search">
-            <svg class="search-icon" viewBox="0 0 24 24">
-                <path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
-            </svg>
-            <input type="text" name="q" placeholder="Search products..." oninput="this.nextElementSibling.style.display = this.value ? 'block' : 'none';">
-            <svg class="clear-icon" viewBox="0 0 24 24" style="display: none;" onclick="this.previousElementSibling.value=''; this.style.display='none'; this.previousElementSibling.focus();">
-                <path fill="currentColor" d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
-            </svg>
-        </form>
+        <div class="header-search" data-hdr-search>
+            <button type="button" class="hdr-search__toggle" aria-label="Open search" aria-expanded="false" aria-controls="hdrSearchPanel">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                </svg>
+            </button>
+            <form action="/search/" method="GET" class="hdr-search__panel" id="hdrSearchPanel" role="search">
+                <input type="text" name="q" placeholder="Search products..." aria-label="Search products" autocomplete="off">
+                <button type="submit" class="hdr-search__submit" aria-label="Search">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+            </form>
+        </div>
 
         <!-- Desktop Contact -->
         <div class="header-contact" style="display: flex; align-items: center; gap: clamp(12px, 1.5vw, 24px); margin: 0 0 0 auto; flex: 0 0 auto; flex-shrink: 0;">
@@ -814,6 +820,8 @@
             $navByParentSlug[$slug] = array_values($children);
         }
         $navParentItems = $navParents;
+        // These only open their dropdown; they have no page to link to
+        $navGroupSlugs = \App\Models\AdminCategory::GROUP_SLUGS;
     @endphp
 
     <!-- Desktop Navigation -->
@@ -822,7 +830,11 @@
             <li><a href="/">Home</a></li>
             @foreach($navParentItems as $navParent)
             <li class="has-mega" data-mega-type="{{ $navParent['slug'] }}">
+                @if(in_array($navParent['slug'], $navGroupSlugs, true))
+                <button type="button" class="mega-trigger" aria-haspopup="true" aria-expanded="false">{{ $navParent['title'] }}</button>
+                @else
                 <a href="{{ url('/' . $navParent['slug']) }}/" class="mega-trigger">{{ $navParent['title'] }}</a>
+                @endif
             </li>
             @endforeach
             <li><a href="/blog/">Blog</a></li>
@@ -883,7 +895,11 @@
                     @if(count($children) > 0)
                         <li class="mobile-nav-item has-dropdown">
                             <div class="mobile-nav-header" onclick="this.parentElement.classList.toggle('open')">
+                                @if(in_array($navParent['slug'], $navGroupSlugs, true))
+                                <span class="mobile-nav-link-top">{{ $navParent['title'] }}</span>
+                                @else
                                 <a href="{{ url('/' . $navParent['slug']) }}/" class="mobile-nav-link-top" onclick="event.stopPropagation();">{{ $navParent['title'] }}</a>
+                                @endif
                                 <button type="button" class="mobile-dropdown-toggle" aria-label="Toggle {{ $navParent['title'] }} dropdown">
                                     <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
                                         <polyline points="6 9 12 15 18 9"></polyline>
@@ -898,7 +914,7 @@
                                 @endforeach
                             </ul>
                         </li>
-                    @else
+                    @elseif(!in_array($navParent['slug'], $navGroupSlugs, true))
                         <li class="mobile-nav-item">
                             <div class="mobile-nav-header">
                                 <a href="{{ url('/' . $navParent['slug']) }}/" class="mobile-nav-link-top">{{ $navParent['title'] }}</a>
@@ -1025,11 +1041,16 @@
             }).join('');
         }
 
+        function setActive(li, active) {
+            li.classList.toggle('active', active);
+            const button = li.querySelector('button.mega-trigger');
+            if (button) button.setAttribute('aria-expanded', active ? 'true' : 'false');
+        }
+
         function openMenu(type, li) {
             clearTimeout(hoverTimeout);
             activeType = type;
-            hasMegaLis.forEach(l => l.classList.remove('active'));
-            li.classList.add('active');
+            hasMegaLis.forEach(l => setActive(l, l === li));
             renderMegaGrid(type);
             megaMenu.classList.add('is-open');
         }
@@ -1037,7 +1058,7 @@
         function closeMenu() {
             clearTimeout(hoverTimeout);
             hoverTimeout = setTimeout(() => {
-                hasMegaLis.forEach(l => l.classList.remove('active'));
+                hasMegaLis.forEach(l => setActive(l, false));
                 megaMenu.classList.remove('is-open');
                 activeType = null;
             }, 120);
@@ -1047,6 +1068,17 @@
             const type = li.dataset.megaType;
             li.addEventListener('mouseenter', () => openMenu(type, li));
             li.addEventListener('mouseleave', () => closeMenu());
+
+            // Touch and keyboard: the label opens the dropdown instead of a page
+            const button = li.querySelector('button.mega-trigger');
+            if (button) button.addEventListener('click', () => openMenu(type, li));
+        });
+
+        document.addEventListener('click', event => {
+            if (!megaMenu.contains(event.target) && !event.target.closest('.has-mega')) closeMenu();
+        });
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape') closeMenu();
         });
 
         megaMenu.addEventListener('mouseenter', () => clearTimeout(hoverTimeout));
@@ -1068,6 +1100,31 @@
             dropdown.style.display = 'none';
         }
     }
+
+    // Desktop search: the icon opens a field underneath it
+    (function () {
+        const box = document.querySelector('[data-hdr-search]');
+        if (!box) return;
+        const toggle = box.querySelector('.hdr-search__toggle');
+        const input = box.querySelector('input');
+
+        function setOpen(open) {
+            box.classList.toggle('is-open', open);
+            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+            toggle.setAttribute('aria-label', open ? 'Close search' : 'Open search');
+            if (open) input.focus({ preventScroll: true });
+        }
+
+        toggle.addEventListener('click', () => setOpen(!box.classList.contains('is-open')));
+        document.addEventListener('click', event => {
+            if (!box.contains(event.target)) setOpen(false);
+        });
+        box.addEventListener('keydown', event => {
+            if (event.key !== 'Escape') return;
+            setOpen(false);
+            toggle.focus();
+        });
+    })();
 
     // Sticky Navbar Scroll Behavior
     document.addEventListener('DOMContentLoaded', function() {

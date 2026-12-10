@@ -348,13 +348,16 @@
                         $parentCat = \Illuminate\Support\Facades\DB::table('admin_categories')->where('id', $parentId)->first();
                         if ($parentCat) {
                             $parentCatName = strtoupper($parentCat->title);
-                            $parentCatUrl = url('/' . ($parentCat->slug ?? \Illuminate\Support\Str::slug($parentCat->title))) . '/';
+                            // Menu groups have no page, so their name shows without a link
+                            $parentCatUrl = in_array($parentCat->slug, \App\Models\AdminCategory::GROUP_SLUGS, true)
+                                ? ''
+                                : url('/' . ($parentCat->slug ?? \Illuminate\Support\Str::slug($parentCat->title))) . '/';
                         }
                     }
                 }
             @endphp
             <div class="hero-breadcrumb">
-                <a href="/">HOME</a> / @if($parentCatName)<a href="{{ $parentCatUrl }}">{{ $parentCatName }}</a> / @endif<strong>{{ !empty($settings['title']) ? strtoupper($settings['title']) : (!empty($category['title']) ? strtoupper($category['title']) : 'CATEGORY') }}</strong>
+                <a href="/">HOME</a> / @if($parentCatName)@if($parentCatUrl)<a href="{{ $parentCatUrl }}">{{ $parentCatName }}</a>@else<span>{{ $parentCatName }}</span>@endif / @endif<strong>{{ !empty($settings['title']) ? strtoupper($settings['title']) : (!empty($category['title']) ? strtoupper($category['title']) : 'CATEGORY') }}</strong>
             </div>
             @endif
             <h1 class="hero-title">

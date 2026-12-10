@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\AdminCategory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -96,6 +97,7 @@ class SitemapController extends Controller
         $baseUrl = $this->getBaseUrl();
         $categories = DB::table('admin_categories')
             ->where('status', 'published')
+            ->whereNotIn('slug', AdminCategory::GROUP_SLUGS)
             ->select('slug', 'updated_at')
             ->get();
         $products = DB::table('admin_products')
@@ -145,9 +147,6 @@ class SitemapController extends Controller
 
         $staticPages = [
             ['path' => '', 'lastmod' => $homepageLastModified, 'changefreq' => 'weekly', 'priority' => '1.0'],
-            ['path' => 'box-by-industry', 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['path' => 'box-by-material', 'changefreq' => 'weekly', 'priority' => '0.9'],
-            ['path' => 'box-by-style', 'changefreq' => 'weekly', 'priority' => '0.9'],
             ['path' => 'contact-us', 'lastmod' => $this->latestDate($this->viewChanged('contact'), $companyInfoLastModified), 'changefreq' => 'yearly', 'priority' => '0.5'],
             ['path' => 'request-quote', 'lastmod' => $this->latestDate($this->viewChanged('qotation'), $companyInfoLastModified), 'changefreq' => 'monthly', 'priority' => '0.8'],
             ['path' => 'blog', 'lastmod' => $blogs->max('updated_at'), 'changefreq' => 'weekly', 'priority' => '0.8'],
@@ -301,6 +300,7 @@ class SitemapController extends Controller
         // 3. Categories
         $categories = DB::table('admin_categories')
             ->where('status', 'published')
+            ->whereNotIn('slug', AdminCategory::GROUP_SLUGS)
             ->get();
         foreach ($categories as $c) {
             if (empty($c->slug)) continue;

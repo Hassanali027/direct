@@ -25,7 +25,7 @@
                         <img src="{{ asset('uploads/logo-rigid-boxes.svg') }}" alt="The Rigid Boxes Logo" class="logo-image" width="189" height="96" loading="lazy">
                     </div>
                     <p class="brand-description">
-                        The Rigid Boxes is a leading custom packaging manufacturer, delivering premium boxes and packaging solutions tailored to your brand. From design to delivery, we ensure unmatched quality, style, and customer service.
+                        DirectCustomBoxes is a custom packaging manufacturer with 10 years of industry experience. We manufacture personalized boxes with high-quality materials, professional printing and structural customization. Our customers benefit from no minimum orders, free graphic design support, no additional die-cutting charges, free delivery and 24/7 customer assistance.
                     </p>
                     <div class="social-links">
                         @if(!empty($siteSettings['social_facebook']))
@@ -83,6 +83,7 @@
                             if (!empty($footerCatIds)) {
                                 $footerCats = \Illuminate\Support\Facades\DB::table('admin_categories')
                                     ->whereIn('id', $footerCatIds)
+                                    ->whereNotIn('slug', \App\Models\AdminCategory::GROUP_SLUGS)
                                     ->where('status', 'published')
                                     ->get();
                             }

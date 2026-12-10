@@ -97,7 +97,6 @@
     } elseif (
         request()->is('blog') ||
         request()->is('categories') ||
-        request()->is('box-by-*') ||
         request()->is('category') ||
         request()->is('category/*')
     ) {

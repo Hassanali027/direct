@@ -17,8 +17,8 @@
             <h1 class="hv-hero__title">{!! $heroTitle !!}</h1>
             <p class="hv-hero__text">{{ $heroText }}</p>
             <div class="hv-hero__btns">
-                <a href="/request-quote/" class="hv-btn hv-btn--orange hv-btn--lg">Request a Custom Quote</a>
-                <a href="{{ url('/box-by-style') }}/" class="hv-btn hv-btn--white hv-btn--lg">Choose Your Styles</a>
+                <a href="/request-quote/" class="hv-btn hv-btn--orange hv-btn--lg">Get a Free Quote</a>
+                <a href="/contact-us/" class="hv-btn hv-btn--white hv-btn--lg">Talk to Our Experts</a>
             </div>
         </div>
         <div class="hv-hero__img">

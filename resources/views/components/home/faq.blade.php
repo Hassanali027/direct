@@ -10,7 +10,7 @@
             <img src="{{ asset('uploads/premium-rigid-boxes-showcase.webp') }}" alt="Premium custom rigid boxes" width="480" height="514" loading="lazy">
         </div>
         <div class="hv-faq__list">
-            <h2 class="hv-h2">Answers before you have to ask.</h2>
+            <h2 class="hv-h2">Frequently Asked Questions</h2>
             @foreach ($hvFaqs as $i => $faq)
                 <div class="hv-faq__item{{ $i === 0 ? ' is-open' : '' }}">
                     <button type="button" class="hv-faq__q" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}">

@@ -30,7 +30,7 @@
     $socialType = !empty($blog ?? null) ? 'article' : 'website';
 @endphp
 <link rel="canonical" href="{{ $canonicalUrl }}">
-<meta name="theme-color" content="#8D4445">
+<meta name="theme-color" content="#0F4C5C">
 <meta name="author" content="{{ $pageAuthorName }}">
 <meta name="publisher" content="{{ $siteMetaName }}">
 <meta property="og:type" content="{{ $socialType }}">
@@ -66,7 +66,7 @@
     }
 </script>
 @include('components.schemas')
-<link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+<link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
 <style>
     .sr-only {
         position: absolute !important;

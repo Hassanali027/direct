@@ -393,7 +393,7 @@
                                 <div class="testimonial-stars">
                                     ★ ★ ★ ★ ★ <span>5.0 rating</span>
                                 </div>
-                                <p class="testimonial-text">“We were looking for premium appearance without costing an arm and leg. Trust me the team was so helpful and guided us about the materials and dimensions. Highly recommended.“</p>
+                                <p class="testimonial-text">“We wanted premium-looking packaging without a premium price. The team was very helpful and guided us on materials and dimensions. Highly recommended.“</p>
                                 <div class="testimonial-author">Olivia Bennett</div>
                                 <div class="testimonial-role">Product Manager, Lumera Skincare</div>
                             </div>
@@ -411,7 +411,7 @@
                                 <div class="testimonial-stars">
                                     ★ ★ ★ ★ ★ <span>5.0 rating</span>
                                 </div>
-                                <p class="testimonial-text">“The boxes were sturdy, have smooth closure and presented all the required branded elements exceptionally. Definitely going to order again.“</p>
+                                <p class="testimonial-text">“The boxes are sturdy, close smoothly and show all our branding beautifully. We will definitely order again.“</p>
                                 <div class="testimonial-author">Daniel Carter</div>
                                 <div class="testimonial-role">Founder, North & Vale</div>
                             </div>
@@ -429,7 +429,7 @@
                                 <div class="testimonial-stars">
                                     ★ ★ ★ ★ ★ <span>5.0 rating</span>
                                 </div>
-                                <p class="testimonial-text">“I asked for rush delivery and they have done it. Customized printing with premium finishing added value to our jewelry pieces. Highly impressed by their professional attitude.”</p>
+                                <p class="testimonial-text">“I asked for rush delivery and they made it happen. The custom printing and premium finishing added real value to our pieces, and the team was professional throughout.”</p>
                                 <div class="testimonial-author">Sophia Reynolds</div>
                                 <div class="testimonial-role">Creative Director, Elara Fragrances</div>
                             </div>
@@ -447,7 +447,7 @@
                                 <div class="testimonial-stars">
                                     ★ ★ ★ ★ ★ <span>5.0 rating</span>
                                 </div>
-                                <p class="testimonial-text">Fast delivery and flawless printing. Our customers love the premium unboxing experience.</p>
+                                <p class="testimonial-text">Delivery was fast and the printing was flawless. Our customers love the premium unboxing experience.</p>
                                 <div class="testimonial-author">Ethan Brooks</div>
                                 <div class="testimonial-role">Operations Manager, Cedar & Finch Gifts</div>
                             </div>

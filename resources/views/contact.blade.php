@@ -301,7 +301,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
     color:#fff;
 }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
 </head>
 <body class="contact-page">
     @include('components.header')

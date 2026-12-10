@@ -12,6 +12,8 @@
 }
 
 .main-footer {
+    /* Set here so the maroon :root value of older pages does not reach the footer */
+    --footer-color: #0F4C5C;
     background-color: var(--footer-color);
     color: #FFFFFF;
     font-family: 'DM Sans', sans-serif;

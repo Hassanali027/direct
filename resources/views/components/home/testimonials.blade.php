@@ -1,20 +1,21 @@
-{{-- Home page testimonials (new design). Same reviews as components/testimonal. --}}
+{{-- Home page testimonials (new design). Same review text as components/testimonal.
+     The round pictures show our boxes, not the reviewers. --}}
 @php
     $hvReviews = [
-        ['name' => 'Olivia Bennett', 'role' => 'Product Manager', 'company' => 'Lumera Skincare', 'img' => 'uploads/elisa_grant.png',
-         'text' => 'We were looking for premium appearance without costing an arm and leg. Trust me the team was so helpful and guided us about the materials and dimensions. Highly recommended.'],
-        ['name' => 'Daniel Carter', 'role' => 'Founder', 'company' => 'North & Vale', 'img' => 'uploads/marcus_vance.png',
-         'text' => 'The boxes were sturdy, have smooth closure and presented all the required branded elements exceptionally. Definitely going to order again.'],
-        ['name' => 'Sophia Reynolds', 'role' => 'Creative Director', 'company' => 'Elara Fragrances', 'img' => 'uploads/sophia_loren.png',
-         'text' => 'I asked for rush delivery and they have done it. Customized printing with premium finishing added value to our jewelry pieces. Highly impressed by their professional attitude.'],
-        ['name' => 'Ethan Brooks', 'role' => 'Operations Manager', 'company' => 'Cedar & Finch Gifts', 'img' => 'uploads/david_miller.png',
-         'text' => 'Fast delivery and flawless printing. Our customers love the premium unboxing experience.'],
+        ['name' => 'Olivia Bennett', 'role' => 'Product Manager', 'company' => 'Lumera Skincare', 'img' => 'uploads/Maganetic-Closure-Boxes.webp',
+         'text' => 'We wanted premium-looking packaging without a premium price. The team was very helpful and guided us on materials and dimensions. Highly recommended.'],
+        ['name' => 'Daniel Carter', 'role' => 'Founder', 'company' => 'North & Vale', 'img' => 'uploads/Collapsible-Rigid-Boxes.webp',
+         'text' => 'The boxes are sturdy, close smoothly and show all our branding beautifully. We will definitely order again.'],
+        ['name' => 'Sophia Reynolds', 'role' => 'Creative Director', 'company' => 'Elara Fragrances', 'img' => 'uploads/Gift-Boxes.webp',
+         'text' => 'I asked for rush delivery and they made it happen. The custom printing and premium finishing added real value to our pieces, and the team was professional throughout.'],
+        ['name' => 'Ethan Brooks', 'role' => 'Operations Manager', 'company' => 'Cedar & Finch Gifts', 'img' => 'uploads/CardBoard-Boxes.webp',
+         'text' => 'Delivery was fast and the printing was flawless. Our customers love the premium unboxing experience.'],
     ];
 @endphp
 <section class="hv-reviews">
     <div class="hv-wrap">
         <h2 class="hv-h2 hv-center">Good Packaging. Lasting Business Relationships.</h2>
-        <p class="hv-lead hv-center hv-lead--narrow">Discover what businesses say about working with The Rigid Boxes, from their initial packaging requirements to the finished product.</p>
+        <p class="hv-lead hv-center hv-lead--narrow">Discover what businesses say about working with DirectCustomBoxes, from their initial packaging requirements to the finished product.</p>
 
         <div class="hv-reviews__viewport">
             <div class="hv-reviews__track" data-hv-reviews>
@@ -31,7 +32,7 @@
                         </p>
                         <p class="hv-review__text">{{ $review['text'] }}</p>
                         <div class="hv-review__author">
-                            <img src="{{ asset($review['img']) }}" alt="{{ $review['name'] }}" width="64" height="64" loading="lazy">
+                            <img src="{{ asset($review['img']) }}" alt="" width="64" height="64" loading="lazy">
                             <div>
                                 <p class="hv-review__name">{{ $review['name'] }}</p>
                                 <p class="hv-review__role">{{ $review['role'] }}</p>

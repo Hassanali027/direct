@@ -1,0 +1,248 @@
+/* ==========================================================================
+   SITE HEADER — new design (white, single row)
+   Loaded by components/header.blade.php, so it applies on every page.
+   Colours are set on the header element only; page bodies keep their own.
+   ========================================================================== */
+.site-header {
+    --hdr-teal: #0F4C5C;
+    --hdr-orange: #FB8500;
+    --hdr-orange-dark: #E27600;
+    --hdr-ink: #0B0B0B;
+    --hdr-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+
+    /* Brand colours read by the menu and sidebar rules inside the header */
+    --primary-color: #0F4C5C;
+    --secondary-color: #F4F9FA;
+    --header-gradient: #0F4C5C;
+
+    background: #fff;
+    color: var(--hdr-ink);
+    border-bottom: 0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .08);
+}
+
+.site-header,
+.site-header * { font-family: var(--hdr-sans) !important; }
+
+/* White logo file → brand teal. The sidebar's teal bar keeps the white logo. */
+.site-header > .header-top .header-logo-img {
+    filter: brightness(0) saturate(100%) invert(22%) sepia(37%) saturate(1313%) hue-rotate(149deg) brightness(93%) contrast(92%);
+}
+
+.site-header .get-quote-btn {
+    background: var(--hdr-orange) !important;
+    color: #000 !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    min-height: 52px !important;
+    padding: 0 18px !important;
+    border-radius: 4px !important;
+    box-shadow: 0 4px 10px rgba(251, 133, 0, .3) !important;
+}
+
+.site-header .get-quote-btn:hover { background: var(--hdr-orange-dark) !important; }
+
+/* ---------- Mega menu ---------- */
+.site-header .mega-menu {
+    background: #fff;
+    border-color: #E1ECEE;
+    box-shadow: 0 18px 45px rgba(11, 32, 39, .18);
+}
+
+.site-header .mega-menu-item:hover { background: #EAF3F5; }
+.site-header .mega-menu-footer { border-top-color: #E1ECEE; }
+.site-header .mega-menu-cta { box-shadow: 0 4px 10px rgba(15, 76, 92, .22); }
+.site-header .mega-menu-cta:hover { background: #0B3C49; }
+
+/* Icons drawn with the old maroon inline */
+.site-header .mega-menu svg,
+.site-header .mobile-sidebar-content .clear-icon,
+.site-header .mobile-contact-item svg { stroke: var(--hdr-teal) !important; }
+
+/* ---------- Desktop ---------- */
+@media (min-width: 1101px) {
+    .site-header {
+        display: flex;
+        align-items: stretch;
+        padding: 0 max(50px, calc((100% - 1240px) / 2));
+    }
+
+    .site-header > .header-top { display: contents !important; }
+
+    .site-header .header-logo {
+        order: 1;
+        align-self: center;
+    }
+
+    /* static: the mega menu centres on the whole header, not on the links */
+    .site-header .header-bottom {
+        order: 2;
+        flex: 1 1 auto;
+        display: flex;
+        justify-content: center;
+        position: static;
+        min-height: 80px;
+    }
+
+    .site-header .header-nav {
+        width: auto !important;
+        max-width: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: 80px;
+        gap: clamp(22px, 3.2vw, 46px);
+    }
+
+    .site-header .header-nav li a,
+    .site-header .header-nav li button.mega-trigger {
+        color: var(--hdr-ink);
+        font-size: 15px;
+        font-weight: 600;
+        padding: 32px 0;
+        white-space: nowrap;
+    }
+
+    .site-header .header-nav li button.mega-trigger {
+        display: inline-flex;
+        align-items: center;
+        margin: 0;
+        padding: 32px 0;
+        border: 0;
+        background: none;
+        line-height: 1;
+        cursor: pointer;
+    }
+
+    .site-header .header-nav li a:hover,
+    .site-header .header-nav li.active button.mega-trigger,
+    .site-header .header-nav li button.mega-trigger:hover { color: var(--hdr-teal); opacity: 1; }
+    .site-header .header-nav li.has-mega > a::after { display: none; }
+
+    /* Search: an icon; the field opens underneath it, clear of the links */
+    .site-header .header-search {
+        order: 3;
+        align-self: center;
+        position: relative;
+        flex: 0 0 44px;
+        width: 44px;
+        height: 44px;
+        margin: 0 clamp(16px, 2.6vw, 42px) 0 clamp(12px, 1.6vw, 26px) !important;
+    }
+
+    .site-header .header-contact {
+        order: 4;
+        align-self: center;
+        margin: 0 !important;
+    }
+
+    .site-header .header-contact .contact-item { display: none !important; }
+}
+
+.site-header .hdr-search__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--hdr-ink);
+    cursor: pointer;
+    transition: background-color .2s, color .2s;
+}
+
+.site-header .hdr-search__toggle svg { width: 27px; height: 27px; }
+.site-header .hdr-search__toggle:hover { background: #EAF3F5; }
+
+.site-header .header-search.is-open .hdr-search__toggle {
+    background: var(--hdr-orange);
+    color: #fff;
+}
+
+.site-header .hdr-search__panel {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+    z-index: 1300;
+    display: flex;
+    align-items: center;
+    width: 336px;
+    height: 60px;
+    padding: 0 7px 0 20px;
+    border: 1px solid #DDE5E7;
+    border-radius: 30px;
+    background: #fff;
+    box-shadow: 0 12px 30px rgba(11, 32, 39, .16);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    transition: opacity .18s ease, transform .18s ease, visibility .18s;
+}
+
+.site-header .header-search.is-open .hdr-search__panel {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    /* visible at once, so the script can focus the field straight away */
+    transition: opacity .18s ease, transform .18s ease;
+}
+
+.site-header .hdr-search__panel:focus-within { border-color: var(--hdr-teal); }
+
+.site-header .hdr-search__panel input,
+.site-header .hdr-search__panel input:focus {
+    flex: 1 1 auto;
+    min-width: 0;
+    width: auto;
+    height: 44px;
+    padding: 0 12px 0 0;
+    border: 0;
+    border-radius: 0;
+    outline: 0;
+    box-shadow: none;
+    background: transparent;
+    color: var(--hdr-ink);
+    caret-color: var(--hdr-ink);
+    font-size: 16px;
+}
+
+.site-header .hdr-search__panel input::placeholder { color: #6B7679; }
+
+.site-header .hdr-search__panel input:-webkit-autofill,
+.site-header .hdr-search__panel input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--hdr-ink) !important;
+    caret-color: var(--hdr-ink) !important;
+}
+
+.site-header .hdr-search__submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 45px;
+    width: 45px;
+    height: 45px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--hdr-orange);
+    color: #fff;
+    cursor: pointer;
+    transition: background-color .2s;
+}
+
+.site-header .hdr-search__submit:hover { background: var(--hdr-orange-dark); }
+.site-header .hdr-search__submit svg { width: 22px; height: 22px; }
+
+.site-header .hdr-search__toggle:focus-visible,
+.site-header .hdr-search__submit:focus-visible { outline: 3px solid rgba(15, 76, 92, .4); outline-offset: 2px; }
+
+/* ---------- Mobile bar ---------- */
+@media (max-width: 1100px) {
+    .site-header .mobile-search-btn svg,
+    .site-header .mobile-search-btn svg path { fill: var(--hdr-teal) !important; }
+    .site-header .mobile-menu-btn { color: var(--hdr-teal) !important; }
+    .site-header .mobile-menu-btn svg { stroke: var(--hdr-teal) !important; }
+    .site-header .mobile-search-dropdown button { color: var(--hdr-teal) !important; }
+}
