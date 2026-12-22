@@ -109,7 +109,7 @@
                     <div class="brand-logos-set" @if ($isDuplicate) aria-hidden="true" @endif>
                         @foreach ($brandLogos as $brandLogo)
                             <div class="brand-logo-item">
-                                <img src="{{ asset('uploads/' . $brandLogo['file']) }}" alt="{{ $brandLogo['alt'] }}" width="150" height="50" loading="lazy">
+                                <img src="{{ \App\Helpers\ImageAssets::url('uploads/' . $brandLogo['file']) }}" alt="{{ $brandLogo['alt'] }}" width="150" height="50" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/' . $brandLogo['file']), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                             </div>
                         @endforeach
                     </div>

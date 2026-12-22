@@ -18,7 +18,7 @@
         min-height: 48px;
         padding: 8px 14px;
         background: #ffffff;
-        border: 1.5px solid #ddd8df;
+        border: 1.5px solid #CBDADD;
         border-radius: 10px;
         display: flex;
         align-items: center;
@@ -28,7 +28,7 @@
     }
     .multiselect-trigger:hover, .custom-multiselect-container.open .multiselect-trigger {
         border-color: var(--primary);
-        box-shadow: 0 0 0 3px rgba(141,68,69,0.1);
+        box-shadow: 0 0 0 3px rgba(11,60,73,0.1);
     }
     .selected-tags {
         display: flex;
@@ -48,7 +48,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        border: 1px solid #f0dddd;
+        border: 1px solid #CBDADD;
     }
     .tag-chip i {
         cursor: pointer;
@@ -69,7 +69,7 @@
         left: 0;
         right: 0;
         background: #ffffff;
-        border: 1.5px solid #ddd8df;
+        border: 1.5px solid #CBDADD;
         border-radius: 12px;
         box-shadow: 0 12px 35px rgba(0,0,0,0.18);
         z-index: 9999;
@@ -88,7 +88,7 @@
         font-size: 13px;
         border-radius: 8px;
         border: 1px solid var(--line);
-        background: #fbfafb;
+        background: #F4F9FA;
     }
     .dropdown-search i.search-icon {
         position: absolute;
@@ -157,7 +157,7 @@
             <div class="form-grid">
                 <div class="field full">
                     <label for="meta_title">Homepage Meta Title</label>
-                    <input type="text" id="meta_title" name="meta_title" value="{{ old('meta_title', $settings['meta_title'] ?? '') }}" placeholder="e.g. Custom Printed Boxes & Packaging - The Rigid Boxes" maxlength="255">
+                    <input type="text" id="meta_title" name="meta_title" value="{{ old('meta_title', $settings['meta_title'] ?? '') }}" placeholder="e.g. Custom Printed Boxes & Packaging - Direct Custom Boxes" maxlength="255">
                     <small>Recommended length: 50-60 characters for optimal Google display.</small>
                 </div>
                 
@@ -169,7 +169,7 @@
 
                 <div class="field full">
                     <label for="meta_keywords">Homepage Meta Keywords</label>
-                    <input type="text" id="meta_keywords" name="meta_keywords" value="{{ old('meta_keywords', $settings['meta_keywords'] ?? '') }}" placeholder="e.g. custom rigid boxes, luxury packaging, wholesale boxes" maxlength="1000">
+                    <input type="text" id="meta_keywords" name="meta_keywords" value="{{ old('meta_keywords', $settings['meta_keywords'] ?? '') }}" placeholder="e.g. custom boxes, luxury packaging, wholesale boxes" maxlength="1000">
                     <small>Optional: enter relevant keywords separated by commas.</small>
                 </div>
 
@@ -328,7 +328,7 @@
             <div id="faqContainer" style="display: flex; flex-direction: column; gap: 16px;">
                 @php $faqs = (array) ($settings['faqs'] ?? []); @endphp
                 @forelse($faqs as $index => $faq)
-                    <div class="faq-row" style="background: #faf8f9; padding: 18px; border-radius: 12px; border: 1px solid var(--line); position: relative;">
+                    <div class="faq-row" style="background: #F4F9FA; padding: 18px; border-radius: 12px; border: 1px solid var(--line); position: relative;">
                         <button type="button" onclick="this.closest('.faq-row').remove()" style="position: absolute; top: 12px; right: 12px; border: none; background: #fff0f0; color: #a52b2b; width: 28px; height: 28px; border-radius: 6px; cursor: pointer;" title="Delete FAQ">
                             <i class="fa-solid fa-trash" style="font-size: 12px;"></i>
                         </button>
@@ -342,7 +342,7 @@
                         </div>
                     </div>
                 @empty
-                    <div class="faq-row" style="background: #faf8f9; padding: 18px; border-radius: 12px; border: 1px solid var(--line); position: relative;">
+                    <div class="faq-row" style="background: #F4F9FA; padding: 18px; border-radius: 12px; border: 1px solid var(--line); position: relative;">
                         <button type="button" onclick="this.closest('.faq-row').remove()" style="position: absolute; top: 12px; right: 12px; border: none; background: #fff0f0; color: #a52b2b; width: 28px; height: 28px; border-radius: 6px; cursor: pointer;" title="Delete FAQ">
                             <i class="fa-solid fa-trash" style="font-size: 12px;"></i>
                         </button>
@@ -381,7 +381,7 @@
                 block_formats: 'Paragraph=p; Heading 1=h1; Heading 2=h2; Heading 3=h3; Heading 4=h4; Heading 5=h5; Heading 6=h6; Preformatted=pre',
                 branding: false,
                 promotion: false,
-                content_style: 'body { font-family:"DM Sans",sans-serif; font-size:14px; line-height:1.6; color:#000000; } a, a * { color: #8D4445 !important; text-decoration: underline !important; } table { border-collapse: collapse; } h3 { font-size:20px !important; line-height:1.4; }'
+                content_style: 'body { font-family:"DM Sans",sans-serif; font-size:14px; line-height:1.6; color:#000000; } a, a * { color: #0F4C5C !important; text-decoration: underline !important; } table { border-collapse: collapse; } h3 { font-size:20px !important; line-height:1.4; }'
             });
         }
 
@@ -459,7 +459,7 @@
         const container = document.getElementById('faqContainer');
         const row = document.createElement('div');
         row.className = 'faq-row';
-        row.style.cssText = 'background: #faf8f9; padding: 18px; border-radius: 12px; border: 1px solid var(--line); position: relative;';
+        row.style.cssText = 'background: #F4F9FA; padding: 18px; border-radius: 12px; border: 1px solid var(--line); position: relative;';
         row.innerHTML = `
             <button type="button" onclick="this.closest('.faq-row').remove()" style="position: absolute; top: 12px; right: 12px; border: none; background: #fff0f0; color: #a52b2b; width: 28px; height: 28px; border-radius: 6px; cursor: pointer;" title="Delete FAQ">
                 <i class="fa-solid fa-trash" style="font-size: 12px;"></i>

@@ -48,6 +48,12 @@ class AppServiceProvider extends ServiceProvider
 
         // Share all categories with every view so the header nav dropdown works dynamically
         View::composer('*', function ($view) {
+            static $shared = null;
+            if ($shared !== null) {
+                $view->with($shared);
+                return;
+            }
+
             try {
                 $allCats = DB::table('admin_categories')
                     ->select('id', 'title', 'slug', 'parent_id', 'icon')
@@ -106,6 +112,12 @@ class AppServiceProvider extends ServiceProvider
                     'footer_quick_links' => []
                 ], $this->footerSettingsBackup()));
             }
+
+            $data = $view->getData();
+            $shared = [
+                'navCategories' => $data['navCategories'],
+                'siteSettings' => $data['siteSettings'],
+            ];
         });
     }
 }

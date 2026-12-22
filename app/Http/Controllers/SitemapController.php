@@ -201,7 +201,7 @@ class SitemapController extends Controller
         if (empty($raw)) return null;
         $raw = trim($raw);
         if (str_starts_with($raw, 'http://') || str_starts_with($raw, 'https://')) {
-            return $raw;
+            return \App\Helpers\ImageAssets::url($raw);
         }
         $rel = ltrim($raw, '/');
         $candidates = [
@@ -210,7 +210,11 @@ class SitemapController extends Controller
             'uploads/' . $rel,
             'images/' . $rel
         ];
+        $optimized = config('image_assets', []);
         foreach ($candidates as $cand) {
+            if (isset($optimized[$cand])) {
+                return $baseUrl . '/' . $optimized[$cand]['src'];
+            }
             if (file_exists(public_path($cand))) {
                 return $baseUrl . '/' . $cand;
             }

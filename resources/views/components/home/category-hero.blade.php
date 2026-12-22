@@ -35,9 +35,9 @@
             </div>
         </div>
         <div class="hv-hero__img">
-            <img src="{{ asset($chImgPath) }}?v={{ @filemtime(public_path($chImgPath)) ?: 1 }}"
-                alt="{{ strip_tags(html_entity_decode($chTitle)) }}" width="1208" height="832" fetchpriority="high"
-                onerror="this.onerror=null;this.src='{{ asset('uploads/Home-Banner.webp') }}'">
+            <img src="{{ \App\Helpers\ImageAssets::url($chImgPath) }}?v={{ @filemtime(public_path($chImgPath)) ?: 1 }}"
+                alt="{{ strip_tags(html_entity_decode($chTitle)) }}" fetchpriority="high"
+                onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('uploads/Home-Banner.webp') }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($chImgPath), '(max-width: 992px) 90vw, 46vw', false, false, false) !!}>
         </div>
     </div>
 </section>

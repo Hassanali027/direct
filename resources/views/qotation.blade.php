@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     @include('components.canonical')
     @include('components.video-guide-styles')
     <meta charset="UTF-8">
@@ -14,15 +14,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
+    <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
 
     <style>
         :root {
-            --primary-color: #8D4445;
-            --secondary-color: #F8EEEC;
-            --background-color: #FAF8F8;
-            --footer-color: #5F2D2F;
-            --header-gradient: linear-gradient(278.74deg, #AB5A5B 0.2%, #8D4445 44.25%, #5B2829 88.3%);
+            --primary-color: #0F4C5C;
+            --secondary-color: #E7F0F2;
+            --background-color: #FFFDF7;
+            --footer-color: #0B3C49;
+            --header-gradient: #0F4C5C;
             --section-text-color: #000000;
         }
 
@@ -39,7 +39,7 @@
 
         body {
             font-family: 'DM Sans', sans-serif;
-            background-color: var(--background-color, #FAF8F8);
+            background-color: var(--background-color, #FFFDF7);
             color: #2D2D2D;
             line-height: 1.6;
             -webkit-font-smoothing: antialiased;
@@ -112,12 +112,12 @@
             flex: 0 1 750px;
             max-width: 750px;
             width: 100%;
-            background-color: #F8F4F2;
+            background-color: #FFFDF7;
             padding: 40px;
             border-radius: 16px;
             box-sizing: border-box;
             min-width: 0;
-            border: 1px solid #EFEAE7;
+            border: 1px solid #D5E2E5;
         }
 
         .iq-page-form-card h2 {
@@ -160,7 +160,7 @@
             width: 100%;
             height: 44px;
             padding: 0 14px;
-            border: 0.5px solid #8d4445;
+            border: 0.5px solid #0F4C5C;
             border-radius: 8px;
             font-size: 14px;
             font-family: 'DM Sans', sans-serif;
@@ -176,7 +176,7 @@
             appearance: none;
             -webkit-appearance: none;
             padding-right: 42px;
-            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%238d4445' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'/%3E%3C/svg%3E");
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%230F4C5C' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.8'/%3E%3C/svg%3E");
             background-repeat: no-repeat;
             background-position: right 18px center;
             background-size: 12px 8px;
@@ -201,8 +201,8 @@
         .iq-form-group input:focus,
         .iq-form-group select:focus,
         .iq-form-group textarea:focus {
-            border-color: var(--primary-color, #8D4445) !important;
-            box-shadow: 0 0 0 3px rgba(141, 68, 69, 0.12) !important;
+            border-color: var(--primary-color, #0F4C5C) !important;
+            box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.12) !important;
         }
 
         .iq-grid-2 {
@@ -312,7 +312,7 @@
             <div class="iq-page-form-card">
                 <h2>Instant Quotes, Quick Service!</h2>
                 @if(request()->boolean('from_search') && filled(request('box_style')))
-                    <div style="margin: 0 0 22px; padding: 14px 16px; border-left: 4px solid #8D4445; border-radius: 4px; background: #fff3ef; color: #111111; font-size: 16px; font-weight: 500; line-height: 1.6;">
+                    <div style="margin: 0 0 22px; padding: 14px 16px; border-left: 4px solid #0F4C5C; border-radius: 4px; background: #fff3ef; color: #111111; font-size: 16px; font-weight: 500; line-height: 1.6;">
                         We don’t currently list <strong>"{{ request('box_style') }}"</strong> on our website, but we can manufacture it to your requirements. Submit your specifications below to request a custom quote.
                     </div>
                 @endif
@@ -405,7 +405,7 @@
                                 <option>Matte UV</option>
                                 <option>Semi Matte</option>
                             </select>
-                            <button type="button" class="video-guide-btn" data-video="{{ asset('uploads/paper-coating.mp4') }}" data-video-title="Paper Coating Guide">
+                            <button type="button" class="video-guide-btn" data-video="{{ \App\Helpers\ImageAssets::url('uploads/paper-coating.mp4') }}" data-video-title="Paper Coating Guide">
                                 <span class="vg-play"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l6 4-6 4z"/></svg></span>
                                 Watch Video Guide
                             </button>
@@ -427,7 +427,7 @@
                                 <option>Corrugated Stock</option>
                                 <option>No Printing Required</option>
                             </select>
-                            <button type="button" class="video-guide-btn" data-video="{{ asset('uploads/paper-stock.mp4') }}" data-video-title="Paper Stock Guide">
+                            <button type="button" class="video-guide-btn" data-video="{{ \App\Helpers\ImageAssets::url('uploads/paper-stock.mp4') }}" data-video-title="Paper Stock Guide">
                                 <span class="vg-play"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l6 4-6 4z"/></svg></span>
                                 Watch Video Guide
                             </button>
@@ -446,7 +446,7 @@
                                 <option>4/3 color</option>
                                 <option>4/4 color</option>
                             </select>
-                            <button type="button" class="video-guide-btn" data-video="{{ asset('uploads/colors.mp4') }}" data-video-title="Color Guide">
+                            <button type="button" class="video-guide-btn" data-video="{{ \App\Helpers\ImageAssets::url('uploads/colors.mp4') }}" data-video-title="Color Guide">
                                 <span class="vg-play"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l6 4-6 4z"/></svg></span>
                                 Watch Video Guide
                             </button>
@@ -459,7 +459,7 @@
                         <div style="display: flex; align-items: center; border: 1px solid #E2D9D5; border-radius: 8px; overflow: hidden; background: #FFFFFF; height: 44px;">
                             <input type="file" name="quote_file" id="quote-file-input" style="display: none;" onchange="document.getElementById('quote-file-name').value = this.files[0] ? this.files[0].name : ''">
                             <input type="text" id="quote-file-name" placeholder="No file chosen" readonly style="flex: 1; padding: 0 14px; border: none; font-size: 14px; background: transparent; outline: none; color: #666; height: 100%;">
-                            <button type="button" onclick="document.getElementById('quote-file-input').click()" style="background-color: var(--primary-color, #8D4445); color: white; border: none; padding: 0 20px; font-size: 14px; font-weight: 600; cursor: pointer; height: 100%; font-family: 'DM Sans', sans-serif;">Upload</button>
+                            <button type="button" onclick="document.getElementById('quote-file-input').click()" style="background-color: var(--primary-color, #0F4C5C); color: white; border: none; padding: 0 20px; font-size: 14px; font-weight: 600; cursor: pointer; height: 100%; font-family: 'DM Sans', sans-serif;">Upload</button>
                         </div>
                     </div>
 
@@ -473,7 +473,7 @@
 
                     <!-- Submit button -->
                     <div style="text-align: center; margin-top: 10px;">
-                        <button type="submit" style="background-color: var(--primary-color, #8D4445); color: white; border: none; border-radius: 6px; padding: 14px 40px; font-size: 16px; font-weight: 700; font-family: 'Open Sans', sans-serif; width: 100%; max-width: 320px; cursor: pointer; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#6E3435'" onmouseout="this.style.backgroundColor='var(--primary-color, #8D4445)'">Get a Quote</button>
+                        <button type="submit" style="background-color: #FB8500; color: #0B0B0B; border: none; border-radius: 6px; padding: 14px 40px; font-size: 16px; font-weight: 700; font-family: 'Open Sans', sans-serif; width: 100%; max-width: 320px; cursor: pointer; transition: background-color 0.2s ease;" onmouseover="this.style.backgroundColor='#E27600'" onmouseout="this.style.backgroundColor='#FB8500'">Get a Quote</button>
                     </div>
                 </form>
             </div>
@@ -491,19 +491,19 @@
                     <h3 style="margin-bottom: 16px;">What Happens Next</h3>
                     <div style="display: flex; flex-direction: column; gap: 16px;">
                         <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <div style="background-color: var(--primary-color, #8D4445); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;">1</div>
+                            <div style="background-color: var(--primary-color, #0F4C5C); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;">1</div>
                             <p style="font-size: 14px; color: #000; margin: 0; line-height: 1.4;">We review your request within 4 business hours.</p>
                         </div>
                         <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <div style="background-color: var(--primary-color, #8D4445); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;">2</div>
+                            <div style="background-color: var(--primary-color, #0F4C5C); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;">2</div>
                             <p style="font-size: 14px; color: #000; margin: 0; line-height: 1.4;">A dedicated packaging specialist reaches out to clarify details.</p>
                         </div>
                         <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <div style="background-color: var(--primary-color, #8D4445); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;">3</div>
+                            <div style="background-color: var(--primary-color, #0F4C5C); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;">3</div>
                             <p style="font-size: 14px; color: #000; margin: 0; line-height: 1.4;">You receive a tailored quote with 3D mockups within 24 hours.</p>
                         </div>
                         <div style="display: flex; gap: 12px; align-items: flex-start;">
-                            <div style="background-color: var(--primary-color, #8D4445); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;">4</div>
+                            <div style="background-color: var(--primary-color, #0F4C5C); color: white; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; flex-shrink: 0; margin-top: 2px;">4</div>
                             <p style="font-size: 14px; color: #000; margin: 0; line-height: 1.4;">We ship a complimentary sample kit for your evaluation.</p>
                         </div>
                     </div>
@@ -516,13 +516,13 @@
                     <div style="display: flex; flex-direction: column; gap: 12px;">
                         @if(!empty($siteSettings['company_phone']))
                         <div style="display: flex; gap: 12px; align-items: center;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color, #8D4445)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color, #0F4C5C)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
                             <a href="tel:{{ $siteSettings['company_phone'] }}" style="font-size: 14px; color: #000; text-decoration: none;">{{ $siteSettings['company_phone'] }}</a>
                         </div>
                         @endif
                         @if(!empty($siteSettings['company_email']))
                         <div style="display: flex; gap: 12px; align-items: center;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color, #8D4445)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--primary-color, #0F4C5C)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
                             <a href="mailto:{{ $siteSettings['company_email'] }}" style="font-size: 14px; color: #000; text-decoration: none;">{{ $siteSettings['company_email'] }}</a>
                         </div>
                         @endif

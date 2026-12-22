@@ -1,4 +1,7 @@
-@include('components.htmlboilerplate')
+@include('components.htmlboilerplate', [
+    'preloadHeroDesktop' => 'uploads/dcb-approved-about-us-desktop.webp',
+    'preloadHeroMobile' => 'uploads/dcb-approved-why-choose-us-mobile.webp',
+])
 <style>
     .about-passion-section {
         display: flex;
@@ -61,8 +64,8 @@
         left: -32px;
         width: 187.59px;
         height: 124px;
-        padding: 12px;
-        background-color: #f4f4f4;
+        object-fit: contain;
+        background-color: #FFFDF7;
         box-sizing: border-box;
     }
 
@@ -105,7 +108,7 @@
         max-width: 594px;
         flex: 1 1 0;
         height: 270px;
-        background: #FAF8F8;
+        background: #FFFDF7;
         border: 1px solid var(--primary-color);
         border-radius: 16px;
         padding: 45px 48px;
@@ -328,7 +331,7 @@
         justify-content: center;
         padding: 30px 0;
         width: 100%;
-        background-color: #FAF8F8;
+        background-color: #FFFDF7;
     }
     .cf-container {
         display: flex;
@@ -442,8 +445,8 @@
             </p>
         </div>
         <div class="passion-images">
-            <img src="{{ asset('uploads/born-from-passion.png') }}" alt="Born from a Passion" class="passion-img-main" loading="lazy">
-            <img src="{{ asset('uploads/year-of-expertise.png') }}" alt="10+ Years of Expertise" class="passion-img-overlap" loading="lazy">
+            <img src="{{ \App\Helpers\ImageAssets::url('uploads/born-from-passion.png') }}" alt="Born from a Passion" class="passion-img-main" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/born-from-passion.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
+            <img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-years-of-expertise.webp') }}" alt="10+ Years of Expertise" class="passion-img-overlap" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-years-of-expertise.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
         </div>
     </div>
 </section>
@@ -453,7 +456,7 @@
         <!-- Mission Card -->
         <div class="mv-card">
             <span class="mv-icon">
-                <img src="{{ asset('uploads/our-mission.svg') }}" alt="Our Mission" loading="lazy">
+                <img src="{{ \App\Helpers\ImageAssets::url('uploads/our-mission.svg') }}" alt="Our Mission" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/our-mission.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
             </span>
             <h3 class="mv-heading">Our Mission</h3>
             <p class="mv-text">To elevate brand value through the mastery of structure and material, setting the global standard for luxury B2B packaging solutions that respect both the creator and the environment.</p>
@@ -462,7 +465,7 @@
         <!-- Vision Card -->
         <div class="mv-card">
             <span class="mv-icon vision-icon">
-                <img src="{{ asset('uploads/our-vision.svg') }}" alt="Our Vision" loading="lazy">
+                <img src="{{ \App\Helpers\ImageAssets::url('uploads/our-vision.svg') }}" alt="Our Vision" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/our-vision.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
             </span>
             <h3 class="mv-heading">Our Vision</h3>
             <p class="mv-text">To redefine the unboxing experience as a moment of profound brand connection, leading a sustainable revolution in the high-end packaging industry through continuous innovation.</p>
@@ -525,21 +528,21 @@
 <section class="circular-future-section">
     <div class="cf-container">
         <div class="cf-image-wrapper">
-            <img src="{{ asset('uploads/circular-future.png') }}" alt="Circular Future" class="cf-image" loading="lazy">
+            <img src="{{ \App\Helpers\ImageAssets::url('uploads/circular-future.png') }}" alt="Circular Future" class="cf-image" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/circular-future.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
         </div>
         <div class="cf-content">
             <h2 class="cf-heading">Building a Circular Future</h2>
             <p class="cf-desc">We believe that true luxury should not come at a cost to our planet. Our circular packaging initiatives ensure that every structural design is as sustainable as it is sophisticated.</p>
             <div class="cf-list">
                 <div class="cf-list-item">
-                    <img src="{{ asset('uploads/fsc-certified.svg') }}" alt="FSC Certified" class="cf-list-icon" style="filter: hue-rotate(-20deg) brightness(0.6) saturate(2);" loading="lazy">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/fsc-certified.svg') }}" alt="FSC Certified" class="cf-list-icon" style="filter: hue-rotate(-20deg) brightness(0.6) saturate(2);" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/fsc-certified.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                     <div>
                         <h4 class="cf-list-title">FSC® Certified Materials</h4>
                         <p class="cf-list-text">Every box we produce is made from responsibly sourced forest products.</p>
                     </div>
                 </div>
                 <div class="cf-list-item">
-                    <img src="{{ asset('uploads/recycling-icon.svg') }}" alt="Recyclable" class="cf-list-icon" style="filter: hue-rotate(-20deg) brightness(0.6) saturate(2);" loading="lazy">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/recycling-icon.svg') }}" alt="Recyclable" class="cf-list-icon" style="filter: hue-rotate(-20deg) brightness(0.6) saturate(2);" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/recycling-icon.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                     <div>
                         <h4 class="cf-list-title">100% Recyclable Structures</h4>
                         <p class="cf-list-text">Innovative glue-free assembly methods that facilitate easy recycling.</p>

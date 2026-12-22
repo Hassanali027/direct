@@ -340,7 +340,7 @@ class AdminRedirectController extends Controller
         RedirectManager::ensureTable();
 
         $rows = DB::table('admin_redirects')->orderByDesc('id')->get();
-        $filename = 'therigidboxes-redirections-' . date('Y-m-d') . '.csv';
+        $filename = 'direct-custom-boxes-redirections-' . date('Y-m-d') . '.csv';
 
         return response()->streamDownload(function () use ($rows) {
             $out = fopen('php://output', 'w');

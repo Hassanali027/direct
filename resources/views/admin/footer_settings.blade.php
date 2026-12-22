@@ -15,7 +15,7 @@
         min-height: 48px;
         padding: 8px 14px;
         background: #ffffff;
-        border: 1px solid #ddd8df;
+        border: 1px solid #CBDADD;
         border-radius: 8px;
         display: flex;
         align-items: center;
@@ -24,8 +24,8 @@
         transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     .multiselect-trigger:hover, .custom-multiselect-container.open .multiselect-trigger {
-        border-color: #8d4445;
-        box-shadow: 0 0 0 3px rgba(141,68,69,0.1);
+        border-color: #0F4C5C;
+        box-shadow: 0 0 0 3px rgba(11,60,73,0.1);
     }
     .selected-tags {
         display: flex;
@@ -36,8 +36,8 @@
         margin-right: 10px;
     }
     .tag-chip {
-        background: #fbfafb;
-        color: #8d4445;
+        background: #F4F9FA;
+        color: #0F4C5C;
         font-size: 12px;
         font-weight: 700;
         padding: 4px 10px;
@@ -45,7 +45,7 @@
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        border: 1px solid #f0dddd;
+        border: 1px solid #CBDADD;
     }
     .tag-chip i {
         cursor: pointer;
@@ -63,7 +63,7 @@
         left: 0;
         right: 0;
         background: #ffffff;
-        border: 1px solid #ddd8df;
+        border: 1px solid #CBDADD;
         border-radius: 8px;
         box-shadow: 0 12px 35px rgba(0,0,0,0.18);
         z-index: 9999;
@@ -81,8 +81,8 @@
         padding: 9px 12px 9px 34px;
         font-size: 13px;
         border-radius: 6px;
-        border: 1px solid #ddd8df;
-        background: #fbfafb;
+        border: 1px solid #CBDADD;
+        background: #F4F9FA;
     }
     .dropdown-search i.search-icon {
         position: absolute;
@@ -98,11 +98,11 @@
         padding: 4px 6px 8px;
         font-size: 11px;
         font-weight: 700;
-        border-bottom: 1px solid #ddd8df;
+        border-bottom: 1px solid #CBDADD;
         margin-bottom: 6px;
     }
     .dropdown-actions span {
-        color: #8d4445;
+        color: #0F4C5C;
         cursor: pointer;
     }
     .dropdown-actions span:hover {
@@ -128,12 +128,12 @@
         color: #333;
     }
     .dropdown-option-item:hover {
-        background: #fbfafb;
+        background: #F4F9FA;
     }
     .dropdown-option-item input[type="checkbox"] {
         width: 16px;
         height: 16px;
-        accent-color: #8d4445;
+        accent-color: #0F4C5C;
         cursor: pointer;
     }
 </style>
@@ -208,7 +208,7 @@
 
             <div class="form-group">
                 <label class="form-label">TikTok URL</label>
-                <input type="url" name="social_tiktok" class="form-input" value="{{ old('social_tiktok', $settings['social_tiktok'] ?? '') }}" placeholder="https://www.tiktok.com/@therigidboxes">
+                <input type="url" name="social_tiktok" class="form-input" value="{{ old('social_tiktok', $settings['social_tiktok'] ?? '') }}" placeholder="https://www.tiktok.com/@yourbrand">
             </div>
         </div>
 

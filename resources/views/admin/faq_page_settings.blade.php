@@ -7,7 +7,7 @@
 <style>
     .faq-heading-card {
         background: #ffffff;
-        border: 1px solid #ddd8df;
+        border: 1px solid #CBDADD;
         border-radius: 8px;
         padding: 20px;
         margin-bottom: 20px;
@@ -24,17 +24,17 @@
     .faq-heading-card-header input {
         font-size: 16px;
         font-weight: bold;
-        border: 1px solid #ddd8df;
+        border: 1px solid #CBDADD;
         border-radius: 4px;
         padding: 8px 12px;
         width: 100%;
         max-width: 400px;
     }
     .faq-row {
-        background: #faf8f9;
+        background: #F4F9FA;
         padding: 15px;
         border-radius: 8px;
-        border: 1px solid #ddd8df;
+        border: 1px solid #CBDADD;
         margin-bottom: 10px;
         position: relative;
     }
@@ -108,7 +108,7 @@
             
             <div class="form-group">
                 <label class="form-label">Meta Keywords</label>
-                <input type="text" name="faq_meta_keywords" class="form-input" value="{{ old('faq_meta_keywords', $settings['faq_meta_keywords'] ?? '') }}" placeholder="e.g. rigid boxes faq, packaging questions">
+                <input type="text" name="faq_meta_keywords" class="form-input" value="{{ old('faq_meta_keywords', $settings['faq_meta_keywords'] ?? '') }}" placeholder="e.g. custom boxes faq, packaging questions">
             </div>
             
             <div class="form-group">

@@ -4,15 +4,14 @@
 
 :root {
     /* Color System */
-    --primary-color: #8D4445;
-    --secondary-color: #F8EEEC;
-    --background-color: #FAF8F8;
-    --footer-color: #5F2D2F;
-    --header-gradient: linear-gradient(278.74deg, #AB5A5B 0.2%, #8D4445 44.25%, #5B2829 88.3%);
+    --primary-color: #0F4C5C;
+    --secondary-color: #E7F0F2;
+    --background-color: #FFFDF7;
+    --footer-color: #0B3C49;
+    --header-gradient: #0F4C5C;
 }
 
 .main-footer {
-    /* Set here so the maroon :root value of older pages does not reach the footer */
     --footer-color: #0F4C5C;
     background-color: var(--footer-color);
     color: #FFFFFF;

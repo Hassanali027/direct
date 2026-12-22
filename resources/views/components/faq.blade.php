@@ -3,7 +3,7 @@
        FAQ SECTION
     ───────────────────────────────────────── */
     .faq-section {
-        background: var(--background-color, #FAF8F8);
+        background: var(--background-color, #FFFDF7);
         padding: 0px 0 40px;
         width: 100%;
         display: block;
@@ -53,7 +53,7 @@
         font-weight: 700;
         font-size: 32px;
         line-height: 40px;
-        color: var(--primary-color, #8D4445);
+        color: var(--primary-color, #0F4C5C);
         margin: 0 0 19px 0;
         padding: 0;
         text-align: left;
@@ -97,7 +97,7 @@
         align-items: center;
         justify-content: center;
         gap: 5px;
-        background: linear-gradient(90deg, #AB5A5B 0%, #8D4445 100%);
+        background: linear-gradient(90deg, #216374 0%, #0F4C5C 100%);
         border: none;
         cursor: pointer;
         color: #FFFFFF;
@@ -309,8 +309,8 @@
                     packaging expert directly.</span>
                 <p class="faq-left-paragraph">Check out the most common questions our customers asked. Still have
                     questions ? <strong>Contact our customer support</strong>.</p>
-                <img src="{{ asset('uploads/faq-frequently-asked-questions.png') }}" alt="Frequently Asked Questions"
-                    class="faq-left-image">
+                <img src="{{ \App\Helpers\ImageAssets::url('uploads/faq-frequently-asked-questions.png') }}" alt="Frequently Asked Questions"
+                    class="faq-left-image" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/faq-frequently-asked-questions.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 <a href="/contact-us/" class="faq-left-button">Ask a Question</a>
             </div>
             <div class="faq-right">

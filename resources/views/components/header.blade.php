@@ -2,11 +2,11 @@
     :root {
         --site-container-width: 1280px;
         --site-container-gutter: 55px;
-        --primary-color: #8D4445;
-        --secondary-color: #F8EEEC;
-        --background-color: #FAF8F8;
-        --footer-color: #5F2D2F;
-        --header-gradient: linear-gradient(278.74deg, #AB5A5B 0.2%, #8D4445 44.25%, #5B2829 88.3%);
+        --primary-color: #0F4C5C;
+        --secondary-color: #E7F0F2;
+        --background-color: #FFFDF7;
+        --footer-color: #0B3C49;
+        --header-gradient: #0F4C5C;
         --section-text-color: #000000;
         --heading-h1-size: 32px;
         --heading-h2-size: 28px;
@@ -220,7 +220,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        box-shadow: 0 3px 5px rgba(55, 21, 22, .25);
+        box-shadow: 0 3px 5px rgba(11, 60, 73, .25);
         flex-shrink: 0;
         white-space: nowrap;
     }
@@ -303,10 +303,10 @@
         left: 50%;
         width: min(1020px, calc(100vw - 32px));
         padding: 26px 30px 20px;
-        background: #FAF2F0;
+        background: #FFFDF7;
         border: 1px solid #E8DCDA;
         border-radius: 12px;
-        box-shadow: 0 18px 45px rgba(35, 15, 16, 0.22);
+        box-shadow: 0 18px 45px rgba(11, 60, 73, 0.22);
         opacity: 0;
         visibility: hidden;
         transform: translate(-50%, 8px);
@@ -340,7 +340,7 @@
     }
 
     .mega-menu-item:hover {
-        background: #F2E3E0;
+        background: #E7F0F2;
         color: var(--primary-color);
         transform: translateX(2px);
     }
@@ -374,7 +374,7 @@
         justify-content: space-between;
         margin-top: 22px;
         padding-top: 16px;
-        border-top: 1px solid #E5D5D3;
+        border-top: 1px solid #CBDADD;
     }
 
     .mega-menu-footer-left {
@@ -406,12 +406,12 @@
         font-weight: 700;
         font-size: 14px;
         text-decoration: none;
-        box-shadow: 0 4px 10px rgba(141, 68, 69, 0.22);
+        box-shadow: 0 4px 10px rgba(15, 76, 92, 0.22);
         transition: background 0.2s ease, transform 0.2s ease;
     }
 
     .mega-menu-cta:hover {
-        background: #733435;
+        background: #0B3C49;
         transform: translateY(-1px);
     }
 
@@ -681,7 +681,7 @@
         }
 
         .mobile-submenu li a:hover {
-            color: #8D4445;
+            color: #0F4C5C;
         }
 
         .mobile-contact {
@@ -714,13 +714,14 @@
         }
     }
 </style>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="{{ asset('css/header-v2.css') }}?v={{ @filemtime(public_path('css/header-v2.css')) ?: 1 }}">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+<link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/header-v2.css') }}?v={{ @filemtime(public_path('css/header-v2.css')) ?: 1 }}">
 
 <header class="site-header">
     <div class="header-top">
         <a href="/" class="header-logo">
-            <img src="{{ asset('images/direct-custom-boxes.webp') }}" alt="Direct Custom Boxes" class="header-logo-img" width="386" height="157" fetchpriority="high">
+            <img src="{{ \App\Helpers\ImageAssets::url('images/direct-custom-boxes.webp') }}" alt="Direct Custom Boxes" class="header-logo-img" width="386" height="157" fetchpriority="high" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/direct-custom-boxes.webp'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
         </a>
 
         <!-- Desktop Search -->
@@ -767,7 +768,7 @@
             </a>
             @endif
 
-            <a href="/request-quote/" class="get-quote-btn" style="background-color: #fff; color: #8D4445; min-height: 44px; padding: 0 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 5px rgba(55, 21, 22, .25); flex-shrink: 0; white-space: nowrap;">Get Instant Quote</a>
+            <a href="/request-quote/" class="get-quote-btn" style="background-color: #fff; color: #0F4C5C; min-height: 44px; padding: 0 20px; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 3px 5px rgba(11, 60, 73, .25); flex-shrink: 0; white-space: nowrap;">Get Instant Quote</a>
         </div>
 
         <!-- Mobile Actions -->
@@ -788,7 +789,7 @@
     </div>
 
     <!-- Mobile Search Dropdown -->
-    <div class="mobile-search-dropdown" id="mobileSearchDropdown" style="display: none; padding: 12px 20px; background: #FAF8F8; border-bottom: 1px solid rgba(0,0,0,0.1);">
+    <div class="mobile-search-dropdown" id="mobileSearchDropdown" style="display: none; padding: 12px 20px; background: #FFFDF7; border-bottom: 1px solid rgba(0,0,0,0.1);">
         <form action="/search/" method="GET" style="display: flex; position: relative; width: 100%;">
             <input type="text" name="q" placeholder="Search products..." style="width: 100%; padding: 10px 75px 10px 15px; border: 1px solid #ddd; border-radius: 6px; outline: none; font-size: 15px; color: #333;" oninput="this.nextElementSibling.style.display = this.value ? 'flex' : 'none';">
             
@@ -798,7 +799,7 @@
             </svg>
 
             <!-- Close dropdown icon -->
-            <button type="button" onclick="toggleMobileSearch()" aria-label="Close search" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #8D4445; padding: 0; display: flex; align-items: center; justify-content: center; border-left: 1px solid #eee; padding-left: 10px; height: 24px;">
+            <button type="button" onclick="toggleMobileSearch()" aria-label="Close search" style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #0F4C5C; padding: 0; display: flex; align-items: center; justify-content: center; border-left: 1px solid #eee; padding-left: 10px; height: 24px;">
                 <span class="sr-only">Close search</span>
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
@@ -847,7 +848,7 @@
             <div class="mega-menu-footer">
                 <div class="mega-menu-footer-left">
                     <div class="mega-menu-footer-icon">
-                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#8D4445" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F4C5C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                             <path d="M3 18v-6a9 9 0 0 1 18 0v6"></path>
                             <path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path>
                             <path d="M14 22h-4"></path>
@@ -865,7 +866,7 @@
     <div class="mobile-sidebar" id="mobileSidebar">
         <div class="mobile-sidebar-header">
             <a href="/" class="header-logo" style="margin: 0;">
-                <img src="{{ asset('images/direct-custom-boxes-light.webp') }}" alt="Direct Custom Boxes" class="header-logo-img" width="386" height="157">
+                <img src="{{ \App\Helpers\ImageAssets::url('images/direct-custom-boxes-light.webp') }}" alt="Direct Custom Boxes" class="header-logo-img" width="386" height="157" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/direct-custom-boxes-light.webp'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
             </a>
             <button class="close-menu-btn" onclick="toggleMobileMenu()" aria-label="Close navigation menu">
                 <span class="sr-only">Close navigation menu</span>
@@ -881,7 +882,7 @@
                     <path fill="currentColor" d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
                 </svg>
                 <input type="text" name="q" placeholder="Search products..." oninput="this.nextElementSibling.style.display = this.value ? 'block' : 'none';">
-                <svg class="clear-icon" viewBox="0 0 24 24" style="display: none; fill: none; stroke: #8D4445; stroke-width: 2;" onclick="this.previousElementSibling.value=''; this.style.display='none'; this.previousElementSibling.focus();">
+                <svg class="clear-icon" viewBox="0 0 24 24" style="display: none; fill: none; stroke: #0F4C5C; stroke-width: 2;" onclick="this.previousElementSibling.value=''; this.style.display='none'; this.previousElementSibling.focus();">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
                 </svg>
             </form>
@@ -925,7 +926,7 @@
                 <li><a href="/blog/" class="mobile-nav-link-top" style="border-bottom: 1px solid rgba(0, 0, 0, 0.08);">Blog</a></li>
             </ul>
 
-            <a href="/contact-us/" class="get-quote-btn" style="display:flex; width: 100%; text-align: center; justify-content: center; margin: 30px 0; background: #8D4445; color: #fff; padding: 12px 20px; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; text-decoration: none;">Get Instant Quote</a>
+            <a href="/contact-us/" class="get-quote-btn" style="display:flex; width: 100%; text-align: center; justify-content: center; margin: 30px 0; background: #0F4C5C; color: #fff; padding: 12px 20px; border-radius: 4px; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 16px; text-decoration: none;">Get Instant Quote</a>
 
             <div class="mobile-contact" style="margin-top: 0; gap: 0; display: flex; flex-direction: column; align-items: flex-start;">
                 @if(!empty($siteSettings['company_phone']) || !empty($siteSettings['company_email']) || !empty($siteSettings['company_address']))
@@ -934,7 +935,7 @@
                 
                 @if(!empty($siteSettings['company_phone']))
                 <a href="tel:{{ $siteSettings['company_phone'] }}" class="mobile-contact-item" style="display: flex; align-items: flex-start; justify-content: flex-start !important; gap: 15px; margin-bottom: 20px; width: 100%; text-align: left; text-decoration: none; color: inherit;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; stroke: #8D4445; flex-shrink: 0; margin-top: 2px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; stroke: #0F4C5C; flex-shrink: 0; margin-top: 2px;">
                         <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
                     </svg>
                     <span style="font-family: 'DM Sans', sans-serif; font-size: 16px; color: #111; font-weight: 400; text-align: left;">{{ $siteSettings['company_phone'] }}</span>
@@ -943,7 +944,7 @@
 
                 @if(!empty($siteSettings['company_email']))
                 <a href="mailto:{{ $siteSettings['company_email'] }}" class="mobile-contact-item" style="display: flex; align-items: flex-start; justify-content: flex-start !important; gap: 15px; margin-bottom: 20px; width: 100%; text-align: left; text-decoration: none; color: inherit;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; stroke: #8D4445; flex-shrink: 0; margin-top: 2px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; stroke: #0F4C5C; flex-shrink: 0; margin-top: 2px;">
                         <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
                         <polyline points="22,6 12,13 2,6"></polyline>
                     </svg>
@@ -953,7 +954,7 @@
 
                 @if(!empty($siteSettings['company_address']))
                 <div class="mobile-contact-item" style="display: flex; align-items: flex-start; justify-content: flex-start !important; gap: 15px; width: 100%; text-align: left;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; stroke: #8D4445; flex-shrink: 0; margin-top: 2px;">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 20px; height: 20px; stroke: #0F4C5C; flex-shrink: 0; margin-top: 2px;">
                         <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
                         <circle cx="12" cy="10" r="3"></circle>
                     </svg>
@@ -967,7 +968,7 @@
 
 <script>
     (function() {
-        const giftBoxSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#8D4445" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        const giftBoxSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#0F4C5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="8" width="18" height="4" rx="1"></rect>
             <path d="M12 8v13"></path>
             <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
@@ -997,8 +998,8 @@
                 @php
                     $childIcon = !empty($child['icon'])
                         ? (\Illuminate\Support\Str::startsWith($child['icon'], ['storage/', 'uploads/', 'images/'])
-                            ? asset($child['icon'])
-                            : asset('storage/' . $child['icon']))
+                            ? \App\Helpers\ImageAssets::url($child['icon'])
+                            : \App\Helpers\ImageAssets::url('storage/' . $child['icon']))
                         : '';
                 @endphp
                 { title: @json($child['title']), slug: @json($child['slug']), icon: @json($childIcon) },

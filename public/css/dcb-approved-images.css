@@ -1,0 +1,84 @@
+/* Approved banners already contain their finished teal gradients. */
+.dcb-approved-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0B3C49;
+}
+.dcb-approved-hero .dcb-banner-art {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+}
+.dcb-approved-hero .dcb-banner-art img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+}
+.inner-hero-section.dcb-approved-hero,
+.hero.dcb-approved-hero {
+    height: auto;
+    min-height: max(390px, calc(100vw / 3));
+}
+.inner-hero-section.dcb-approved-hero .inner-hero-container {
+    position: relative;
+    z-index: 1;
+    min-height: inherit;
+    padding: 40px clamp(24px, 3.8vw, 55px);
+    background: none;
+}
+.inner-hero-section.dcb-approved-hero .inner-hero-content {
+    width: 49%;
+    max-width: 650px;
+}
+.inner-hero-section.dcb-approved-hero .inner-hero-title {
+    font-size: clamp(29px, 2.9vw, 42px);
+}
+.inner-hero-section.dcb-approved-hero .inner-hero-desc {
+    font-size: clamp(14px, 1.12vw, 16px);
+}
+.hero.dcb-approved-hero .hero-text-wrapper {
+    max-width: 49%;
+    padding-top: 32px;
+}
+.hero.dcb-approved-hero .blog-content { margin: 20px 0 !important; }
+.hero.dcb-approved-hero h1 {
+    font-size: clamp(28px, 2.8vw, 40px);
+    line-height: 1.25;
+}
+.hero.dcb-approved-hero p { font-size: clamp(13px, 1.05vw, 15px); }
+
+@media (max-width: 768px) {
+    .inner-hero-section.dcb-approved-hero,
+    .hero.dcb-approved-hero {
+        min-height: max(600px, 150vw);
+    }
+    .inner-hero-section.dcb-approved-hero .inner-hero-container {
+        padding: 28px 24px 0;
+        align-items: flex-start;
+    }
+    .inner-hero-section.dcb-approved-hero .inner-hero-content {
+        width: 100%;
+        max-width: none;
+    }
+    .inner-hero-section.dcb-approved-hero .inner-hero-title {
+        font-size: clamp(28px, 5vw, 36px);
+        line-height: 1.2;
+    }
+    .inner-hero-section.dcb-approved-hero .inner-hero-desc {
+        margin-bottom: 0;
+        text-align: left;
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .hero.dcb-approved-hero .hero-text-wrapper {
+        max-width: 100%;
+        padding-top: 28px !important;
+    }
+    .hero.dcb-approved-hero h1 { font-size: clamp(28px, 5vw, 36px); }
+    .hero.dcb-approved-hero p { font-size: 14px; line-height: 1.6; }
+}

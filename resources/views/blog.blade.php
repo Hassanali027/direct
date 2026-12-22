@@ -1,14 +1,16 @@
 <!DOCTYPE html>
-<html lang="en"><head><link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">@include('components.canonical')<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Packaging Blog | Tips, Trends & Ideas | Rigid Boxes</title><meta name="description" content="Explore the Rigid Boxes blog for custom packaging tips, design trends, material guides and branding ideas to help your products stand out."><meta name="robots" content="index,follow">
+<html lang="en"><head><link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">@include('components.canonical')<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Packaging Blog | Tips, Trends & Ideas | Direct Custom Boxes</title><meta name="description" content="Explore the Direct Custom Boxes blog for custom packaging tips, design trends, material guides and branding ideas to help your products stand out."><meta name="robots" content="index,follow">
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--color-primary:#8d4445;--color-primary-dark:#692f31;--color-primary-soft:#f8eeee;--color-ink:#1f1f1f;--color-copy:#333;--color-muted:#6d6d6d;--color-line:#ddd6d5;--color-page:#faf8f8;--color-surface:#fff;--font-heading:'Open Sans',sans-serif;--font-body:'DM Sans',sans-serif;--text-xs:11px;--text-sm:12px;--text-base:14px;--heading-xl:40px;--heading-lg:27px;--canvas-width:1440px;--section-width:1240px;--gutter:20px}*{box-sizing:border-box}body{margin:0;background:var(--color-page);color:var(--color-copy);font-family:var(--font-body)}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:100%}.page{width:min(100%,var(--canvas-width));margin:auto;background:var(--color-surface);overflow:hidden}.container{width:min(calc(100% - var(--gutter)*2),var(--section-width));margin:auto}.hero{height:390px;padding:0;color:var(--color-surface);background:none}.hero .container{display:flex;align-items:center;height:100%}.hero h1{max-width:660px;margin:22px 0 0;font:700 var(--heading-xl)/1.18 var(--font-heading);letter-spacing:-.03em}.hero p{max-width:590px;margin:14px 0 0;font-size:var(--text-base);line-height:1.65;color:rgba(255,255,255,.9)}.breadcrumb{font-family:'Open Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:20px}.breadcrumb a{color:#fff;text-decoration:none}.breadcrumb a:hover{color:var(--color-primary)}.breadcrumb span{font-weight:700}.categories{overflow:hidden;border-bottom:1px solid var(--color-line)}.category-row{display:flex;min-height:73px;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-behavior:smooth;scroll-snap-type:x proximity;scrollbar-width:none}.category-row::-webkit-scrollbar{display:none}.filter{flex:0 0 calc(15.3846% - 11.08px);min-height:46px;padding:7px 14px;border:0;background:var(--color-primary-soft);color:var(--color-ink);cursor:pointer;text-align:left;font-size:var(--text-xs);font-weight:700;scroll-snap-align:start}.filter small{display:block;margin-top:4px;font-size:10px;font-weight:500}.filter.active{color:var(--color-surface);background:var(--color-primary)}.content{padding:38px 0 54px}.feature{display:grid;grid-template-columns:1.13fr .87fr;min-height:330px;margin-bottom:35px}.feature>img{width:100%;height:100%;min-height:330px;object-fit:cover;background:var(--color-primary-dark)}.feature-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:38px 47px;border:3px solid var(--color-primary);border-left:0}.eyebrow{margin:0 0 9px;color:var(--color-primary);font-size:var(--text-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase}.feature h2{max-width:370px;margin:0;color:var(--color-ink);font:700 var(--heading-lg)/1.2 var(--font-heading);letter-spacing:-.025em}.feature p:not(.eyebrow){margin:13px 0 19px;color:var(--color-muted);font-size:var(--text-sm);line-height:1.6}.button{display:inline-flex;align-items:center;min-height:31px;padding:0 14px;border:1px solid var(--color-primary);color:var(--color-primary);background:var(--color-surface);font-size:var(--text-xs);font-weight:700}.button:hover{color:var(--color-surface);background:var(--color-primary)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{display:flex;flex-direction:column;border:1px solid var(--color-line);background:var(--color-surface);transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 10px 23px rgba(62,32,32,.11)}.card[hidden]{display:none}.card img{width:100%;height:170px;object-fit:cover;background:var(--color-primary-dark)}.card-copy{display:flex;flex:1;flex-direction:column;padding:14px 15px 16px}.meta{display:flex;justify-content:space-between;gap:7px;margin-bottom:8px;color:var(--color-muted);font-size:10px}.card h3{min-height:37px;margin:0;color:var(--color-ink);font:700 var(--text-base)/1.35 var(--font-heading)}.card p{margin:9px 0 13px;color:var(--color-muted);font-size:var(--text-xs);line-height:1.5}.card .button{min-height:auto;margin-top:auto;padding:0;border:0}.card .button:hover{background:transparent;color:var(--color-primary-dark);text-decoration:underline}.pages{display:flex;justify-content:center;gap:8px;margin:34px 0 47px}.pages button{display:grid;width:27px;height:27px;place-items:center;border:0;background:transparent;color:var(--color-muted);cursor:pointer}.pages .active{color:var(--color-surface);background:var(--color-primary)}.cta{display:grid;grid-template-columns:1.03fr .97fr;min-height:210px;overflow:hidden;border-radius:12px;color:var(--color-surface);background:linear-gradient(120deg,var(--color-primary-dark),var(--color-primary))}.cta img{width:100%;height:100%;object-fit:cover;opacity:.8}.cta-copy{align-self:center;padding:34px 48px;background:radial-gradient(circle at 87% 89%,rgba(255,255,255,.17) 0 15%,transparent 15.5%)}.cta h2{margin:0;font:700 20px/1.25 var(--font-heading)}.cta p{margin:10px 0 18px;font-size:var(--text-sm);line-height:1.55;color:rgba(255,255,255,.88)}.cta .button{border-color:var(--color-surface);color:var(--color-primary)}@media(max-width:1250px){:root{--gutter:28px}.hero{height:350px}}@media(max-width:900px){:root{--gutter:22px;--heading-xl:35px}.feature{grid-template-columns:1fr}.feature>img{min-height:270px}.feature-copy{border:3px solid var(--color-primary);border-top:0}.grid{grid-template-columns:repeat(2,1fr)}.cta{grid-template-columns:1fr 1fr}}@media(max-width:600px){:root{--gutter:16px;--heading-xl:29px;--heading-lg:23px}.hero{height:270px;padding:0}.hero .container{height:100%}.hero h1{margin-top:16px}.category-row{margin:0 -16px;padding:0 16px}.content{padding-top:24px}.feature>img{min-height:200px}.feature-copy{padding:24px 20px}.grid{grid-template-columns:1fr;gap:14px}.card{display:grid;grid-template-columns:42% 58%}.card img{height:100%;min-height:146px}.card-copy{padding:13px}.card h3{min-height:0}.card p{display:none}.pages{margin:27px 0 34px}.cta{grid-template-columns:1fr}.cta img{height:150px}.cta-copy{padding:27px 22px}}
+:root{--color-primary:#0F4C5C;--color-primary-dark:#0B3C49;--color-primary-soft:#E7F0F2;--color-ink:#1f1f1f;--color-copy:#333;--color-muted:#6d6d6d;--color-line:#D5E2E5;--color-page:#FFFDF7;--color-surface:#fff;--font-heading:'Open Sans',sans-serif;--font-body:'DM Sans',sans-serif;--text-xs:11px;--text-sm:12px;--text-base:14px;--heading-xl:40px;--heading-lg:27px;--canvas-width:1440px;--section-width:1240px;--gutter:20px}*{box-sizing:border-box}body{margin:0;background:var(--color-page);color:var(--color-copy);font-family:var(--font-body)}a{color:inherit;text-decoration:none}button{font:inherit}img{display:block;max-width:100%}.page{width:min(100%,var(--canvas-width));margin:auto;background:var(--color-page);overflow:hidden}.container{width:min(calc(100% - var(--gutter)*2),var(--section-width));margin:auto}.hero{height:390px;padding:0;color:var(--color-surface);background:none}.hero .container{display:flex;align-items:center;height:100%}.hero h1{max-width:660px;margin:22px 0 0;font:700 var(--heading-xl)/1.18 var(--font-heading);letter-spacing:-.03em}.hero p{max-width:590px;margin:14px 0 0;font-size:var(--text-base);line-height:1.65;color:rgba(255,255,255,.9)}.breadcrumb{font-family:'Open Sans',sans-serif;font-size:13px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:#fff;margin-bottom:20px}.breadcrumb a{color:#fff;text-decoration:none}.breadcrumb a:hover{color:#FB8500}.breadcrumb span{font-weight:700}.categories{overflow:hidden;border-bottom:1px solid var(--color-line)}.category-row{display:flex;min-height:73px;align-items:center;gap:12px;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scroll-behavior:smooth;scroll-snap-type:x proximity;scrollbar-width:none}.category-row::-webkit-scrollbar{display:none}.filter{flex:0 0 calc(15.3846% - 11.08px);min-height:46px;padding:7px 14px;border:0;background:var(--color-primary-soft);color:var(--color-ink);cursor:pointer;text-align:left;font-size:var(--text-xs);font-weight:700;scroll-snap-align:start}.filter small{display:block;margin-top:4px;font-size:10px;font-weight:500}.filter.active{color:var(--color-surface);background:var(--color-primary)}.content{padding:38px 0 54px}.feature{display:grid;grid-template-columns:1.13fr .87fr;min-height:330px;margin-bottom:35px}.feature>img{width:100%;height:100%;min-height:330px;object-fit:cover;background:var(--color-primary-dark)}.feature-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:38px 47px;border:3px solid var(--color-primary);border-left:0}.eyebrow{margin:0 0 9px;color:var(--color-primary);font-size:var(--text-xs);font-weight:700;letter-spacing:.12em;text-transform:uppercase}.feature h2{max-width:370px;margin:0;color:var(--color-ink);font:700 var(--heading-lg)/1.2 var(--font-heading);letter-spacing:-.025em}.feature p:not(.eyebrow){margin:13px 0 19px;color:var(--color-muted);font-size:var(--text-sm);line-height:1.6}.button{display:inline-flex;align-items:center;min-height:31px;padding:0 14px;border:1px solid var(--color-primary);color:var(--color-primary);background:var(--color-surface);font-size:var(--text-xs);font-weight:700}.button:hover{color:var(--color-surface);background:var(--color-primary)}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.card{display:flex;flex-direction:column;border:1px solid var(--color-line);background:var(--color-surface);transition:.2s}.card:hover{transform:translateY(-4px);box-shadow:0 10px 23px rgba(15, 76, 92, .11)}.card[hidden]{display:none}.card img{width:100%;height:170px;object-fit:cover;background:var(--color-primary-dark)}.card-copy{display:flex;flex:1;flex-direction:column;padding:14px 15px 16px}.meta{display:flex;justify-content:space-between;gap:7px;margin-bottom:8px;color:var(--color-muted);font-size:10px}.card h3{min-height:37px;margin:0;color:var(--color-ink);font:700 var(--text-base)/1.35 var(--font-heading)}.card p{margin:9px 0 13px;color:var(--color-muted);font-size:var(--text-xs);line-height:1.5}.card .button{min-height:auto;margin-top:auto;padding:0;border:0}.card .button:hover{background:transparent;color:var(--color-primary-dark);text-decoration:underline}.pages{display:flex;justify-content:center;gap:8px;margin:34px 0 47px}.pages button{display:grid;width:27px;height:27px;place-items:center;border:0;background:transparent;color:var(--color-muted);cursor:pointer}.pages .active{color:var(--color-surface);background:var(--color-primary)}.cta{display:grid;grid-template-columns:1.03fr .97fr;min-height:210px;overflow:hidden;border-radius:12px;color:var(--color-surface);background:linear-gradient(120deg,var(--color-primary-dark),var(--color-primary))}.cta img{width:100%;height:100%;object-fit:cover;opacity:.8}.cta-copy{align-self:center;padding:34px 48px;background:radial-gradient(circle at 87% 89%,rgba(255,255,255,.17) 0 15%,transparent 15.5%)}.cta h2{margin:0;font:700 20px/1.25 var(--font-heading)}.cta p{margin:10px 0 18px;font-size:var(--text-sm);line-height:1.55;color:rgba(255,255,255,.88)}.cta .button{border-color:var(--color-surface);color:var(--color-primary)}@media(max-width:1250px){:root{--gutter:28px}.hero{height:350px}}@media(max-width:900px){:root{--gutter:22px;--heading-xl:35px}.feature{grid-template-columns:1fr}.feature>img{min-height:270px}.feature-copy{border:3px solid var(--color-primary);border-top:0}.grid{grid-template-columns:repeat(2,1fr)}.cta{grid-template-columns:1fr 1fr}}@media(max-width:600px){:root{--gutter:16px;--heading-xl:29px;--heading-lg:23px}.hero{height:270px;padding:0}.hero .container{height:100%}.hero h1{margin-top:16px}.category-row{margin:0 -16px;padding:0 16px}.content{padding-top:24px}.feature>img{min-height:200px}.feature-copy{padding:24px 20px}.grid{grid-template-columns:1fr;gap:14px}.card{display:grid;grid-template-columns:42% 58%}.card img{height:100%;min-height:146px}.card-copy{padding:13px}.card h3{min-height:0}.card p{display:none}.pages{margin:27px 0 34px}.cta{grid-template-columns:1fr}.cta img{height:150px}.cta-copy{padding:27px 22px}}
 </style>
+
 <style>
 /* Figma Design Overrides */
 .hero {
-    background-position: center 52%;
-    background-size: cover;
+    position: relative;
+    overflow: hidden;
+    background: var(--color-primary);
 }
 .filter {
     display: flex;
@@ -20,7 +22,7 @@
 }
 .filter .filter-icon { flex: 0 0 20px; }
 .page {
-    background: #FAF8F8;
+    background: #FFFDF7;
     overflow: visible;
     width: 100%;
     max-width: none;
@@ -113,7 +115,7 @@
     gap: 8px;
     padding: 10px;
     border-radius: 6px;
-    background: #F9F1F0; /* Light pinkish */
+    background: #FFFDF7;
     color: #000000;
     font-family: 'Open Sans', sans-serif;
     font-size: 16px;
@@ -177,12 +179,12 @@
     height: 343px;
     background: #fff;
     border: none;
-    box-shadow: 12px 12px 0px var(--color-primary); /* Maroon drop shadow */
+    box-shadow: 12px 12px 0px var(--color-primary);
     padding: 26px 36px;
     z-index: 10;
 }
 .eyebrow {
-    color: #8D4445;
+    color: #0F4C5C;
     font-family: 'Open Sans', sans-serif;
     font-size: 14px;
     font-weight: 600;
@@ -218,18 +220,18 @@
     vertical-align: middle;
 }
 .feature-copy .button {
-    border: 1px solid var(--color-primary);
-    color: var(--color-primary);
+    border: 1px solid #FB8500;
+    color: #0B0B0B;
     padding: 12px 28px;
     font-weight: 600;
     border-radius: 4px;
     font-size: 14px;
-    background: transparent;
+    background: #FB8500;
     cursor: pointer;
 }
 .feature-copy .button:hover {
-    background: var(--color-primary);
-    color: #fff;
+    background: #E27600;
+    color: #0B0B0B;
 }
 
 /* Card Grid Overrides */
@@ -294,7 +296,7 @@
     font-size: 16px;
     font-weight: 700;
     line-height: 22px;
-    color: #8D4445;
+    color: #0F4C5C;
     padding: 0;
     border: none;
     margin-top: auto;
@@ -304,7 +306,7 @@
 .card .button:hover {
     text-decoration: none;
     background: transparent;
-    color: #8D4445;
+    color: #0F4C5C;
 }
 
 /* Pagination Overrides */
@@ -331,7 +333,7 @@
     border-radius: 4px;
 }
 .pages button.active {
-    background: #8D4445;
+    background: #0F4C5C;
     color: #fff;
     border-radius: 4px;
 }
@@ -433,13 +435,16 @@ html, body { overflow-x: clip; }
     .breadcrumb { display: none; }
 
 </style>
+<link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/dcb-approved-images.css') }}?v={{ filemtime(public_path('css/dcb-approved-images.css')) }}">
 </head><body>
 @include('components.header')
 <div class="page"><main>
-<section class="hero" style="position: relative; overflow: hidden; background: #8D4445;">
-    <img src="{{ asset('uploads/blog-banner-rigid-boxes.webp') }}" alt="blog banner rigid boxes" class="hero-bg-img desktop-hero-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: fill; object-position: right center; z-index: 0;">
-    <img src="{{ asset('uploads/blog-banner-mobile-view.webp') }}" alt="blog banner mobile view" class="hero-bg-img mobile-hero-img" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: fill; object-position: bottom center; z-index: 0; display: none;">
-    
+<section class="hero dcb-approved-hero">
+    <picture class="dcb-banner-art" aria-hidden="true">
+        <source media="(max-width: 768px)" srcset="{{ \App\Helpers\ImageAssets::srcset(\App\Helpers\ImageAssets::url('uploads/dcb-approved-blog-mobile.webp')) }}" sizes="100vw" width="1024" height="1536">
+        <img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-blog-desktop.webp') }}" alt="" width="2172" height="724" fetchpriority="high" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-blog-desktop.webp'), '100vw', true, true, false) !!}>
+    </picture>
+
     <div class="container" style="position: relative; z-index: 2; height: 100%;">
         <div class="hero-text-wrapper" style="position: relative; z-index: 1; width: 100%; height: 100%; display: flex; flex-direction: column;">
             <div class="breadcrumb"><a href="/">HOME</a> / <span>BLOGS</span></div>
@@ -452,21 +457,16 @@ html, body { overflow-x: clip; }
         </div>
     </div>
 </section>
-<style>
-    @media (max-width: 768px) {
-        .desktop-hero-img { display: none !important; }
-        .mobile-hero-img { display: block !important; }
-    }
-</style>
+
 <style>.feature[hidden]{display:none!important}</style>
 <nav class="categories" aria-label="Blog categories"><div class="category-row">
-<button class="filter active" data-filter="all"><img src="{{ asset('images/blog-filter-all.svg') }}" class="filter-icon" alt="All Blogs Filter Icon" loading="lazy"> All</button>
-<button class="filter" data-filter="packaging"><img src="{{ asset('images/blog-filter-packaging.png') }}" class="filter-icon" alt="Packaging Basics Filter Icon" loading="lazy"> Packaging Basics</button>
-<button class="filter" data-filter="marketing"><img src="{{ asset('images/01 align center.png') }}" class="filter-icon" alt="Marketing Tips Filter Icon" loading="lazy"> Marketing Tips</button>
-<button class="filter" data-filter="sustainability"><img src="{{ asset('images/blog-filter-sustainability.png') }}" class="filter-icon" alt="Sustainable Packaging Guide Filter Icon" loading="lazy"> Sustainable Packaging Guide</button>
-<button class="filter" data-filter="production"><img src="{{ asset('images/blog-filter-production.png') }}" class="filter-icon" alt="Production and MOQ Tips Filter Icon" loading="lazy"> Production &amp; MOQ Tips</button>
-<button class="filter" data-filter="design"><img src="{{ asset('images/blog-filter-design.png') }}" class="filter-icon" alt="Design Tips Filter Icon" loading="lazy"> Design Tips</button>
-<button class="filter" data-filter="industry"><img src="{{ asset('images/blog-filter-industry.png') }}" class="filter-icon" alt="Industry Specific Studies Filter Icon" loading="lazy"> Industry Specific Studies</button>
+<button class="filter active" data-filter="all"><img src="{{ \App\Helpers\ImageAssets::url('images/blog-filter-all.svg') }}" class="filter-icon" alt="All Blogs Filter Icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/blog-filter-all.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}> All</button>
+<button class="filter" data-filter="packaging"><img src="{{ \App\Helpers\ImageAssets::url('images/blog-filter-packaging.png') }}" class="filter-icon" alt="Packaging Basics Filter Icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/blog-filter-packaging.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}> Packaging Basics</button>
+<button class="filter" data-filter="marketing"><img src="{{ \App\Helpers\ImageAssets::url('images/01 align center.png') }}" class="filter-icon" alt="Marketing Tips Filter Icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/01 align center.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}> Marketing Tips</button>
+<button class="filter" data-filter="sustainability"><img src="{{ \App\Helpers\ImageAssets::url('images/blog-filter-sustainability.png') }}" class="filter-icon" alt="Sustainable Packaging Guide Filter Icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/blog-filter-sustainability.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}> Sustainable Packaging Guide</button>
+<button class="filter" data-filter="production"><img src="{{ \App\Helpers\ImageAssets::url('images/blog-filter-production.png') }}" class="filter-icon" alt="Production and MOQ Tips Filter Icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/blog-filter-production.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}> Production &amp; MOQ Tips</button>
+<button class="filter" data-filter="design"><img src="{{ \App\Helpers\ImageAssets::url('images/blog-filter-design.png') }}" class="filter-icon" alt="Design Tips Filter Icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/blog-filter-design.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}> Design Tips</button>
+<button class="filter" data-filter="industry"><img src="{{ \App\Helpers\ImageAssets::url('images/blog-filter-industry.png') }}" class="filter-icon" alt="Industry Specific Studies Filter Icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/blog-filter-industry.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}> Industry Specific Studies</button>
 </div></nav>
 <section class="container content">
 @php
@@ -502,11 +502,11 @@ html, body { overflow-x: clip; }
         $fCat = $categoryLabels[$fCategoryKey] ?? str_replace('-', ' ', $fCategoryKey);
         $fExcerpt = $featuredBlog['excerpt'] ?? '';
         $fSlug = $featuredBlog['slug'] ?? '';
-        $fImg = !empty($featuredBlog['image']) ? asset($featuredBlog['image']) : asset('images/below-hero.png');
+        $fImg = !empty($featuredBlog['image']) ? \App\Helpers\ImageAssets::url($featuredBlog['image']) : \App\Helpers\ImageAssets::url('images/below-hero.png');
         $fUrl = url('/blog/' . $fSlug) . '/';
     @endphp
     <article class="feature" data-category="{{ $fCategoryKey }}" onclick="window.location.href='{{ $fUrl }}';" style="cursor: pointer;">
-        <img src="{{ $fImg }}" alt="{{ $fTitle }}" onerror="this.src='{{ asset('images/below-hero.png') }}'" loading="lazy">
+        <img src="{{ $fImg }}" alt="{{ $fTitle }}" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($fImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
         <div class="feature-copy">
             <p class="eyebrow">{{ $fCat }}</p>
             <h2><a href="{{ $fUrl }}" style="color:inherit; text-decoration:none;" onclick="event.stopPropagation();">{{ $fTitle }}</a></h2>
@@ -534,11 +534,11 @@ html, body { overflow-x: clip; }
         $bDate = !empty($item['publish_date']) ? date('M d, Y', strtotime($item['publish_date'])) : 'Nov 15, 2024';
         $bExcerpt = $item['excerpt'] ?? 'Explore how eco-friendly rigid boxes are transforming luxury packaging with sustainable';
         $bSlug = $item['slug'] ?? 'blog-detail';
-        $bImg = !empty($item['image']) ? asset($item['image']) : asset('images/Frame 571 (1).png');
+        $bImg = !empty($item['image']) ? \App\Helpers\ImageAssets::url($item['image']) : \App\Helpers\ImageAssets::url('images/Frame 571 (1).png');
         $bUrl = url('/blog/' . $bSlug) . '/';
     @endphp
     <article class="card" data-category="{{ $bCategoryKey }}" onclick="window.location.href='{{ $bUrl }}';" style="cursor: pointer;">
-        <img src="{{ $bImg }}" alt="{{ $bTitle }}" onerror="this.src='{{ asset('images/below-hero.png') }}'" loading="lazy">
+        <img src="{{ $bImg }}" alt="{{ $bTitle }}" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($bImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
         <div class="card-copy">
             <div class="meta">
                 @if(!empty($item['author_slug']))
@@ -596,23 +596,23 @@ pageButtons.forEach((btn, index) => {
     });
 });
 
-prevBtn.addEventListener('click', () => {
-    updatePagination(activeIndex - 1);
-});
+if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+        updatePagination(activeIndex - 1);
+    });
+}
 
-nextBtn.addEventListener('click', () => {
-    updatePagination(activeIndex + 1);
-});
+if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+        updatePagination(activeIndex + 1);
+    });
+}
 </script>
 <style>
 /* Figma mobile layout */
 @media (max-width: 600px) {
     .hero { height: 520px; }
     .hero-text-wrapper { justify-content: flex-start !important; padding-top: 40px; }
-    /* Mobile: dark overlay from bottom covering text area */
-    .hero {
-        background: none;
-    }
     .hero h1 { font-size: 28px; line-height: 1.22; margin-top: 0px; }
     .hero p { font-size: 12px; line-height: 1.55; }
     .hero .breadcrumb { top: -4px; }
@@ -668,4 +668,5 @@ nextBtn.addEventListener('click', () => {
 }
 </style>
 @include('components.footer')
+
 </body></html>

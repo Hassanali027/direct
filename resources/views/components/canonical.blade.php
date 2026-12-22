@@ -8,7 +8,7 @@
         $canonicalUrl = rtrim(url('/' . $canonicalPath), '/') . '/';
     }
 
-    $siteMetaName = 'The Rigid Boxes';
+    $siteMetaName = 'Direct Custom Boxes';
     $pageAuthorName = $siteMetaName;
     if (!empty($blog ?? null)) {
         $schemaBlogMeta = (array) $blog;
@@ -22,11 +22,11 @@
     $socialTitle = trim((string) ($title ?? $socialRecord['meta_title'] ?? $socialRecord['title'] ?? ($author['title'] ?? null) ?? $siteMetaName)) ?: $siteMetaName;
     $socialDescriptionSource = $metaDescription ?? $socialRecord['meta_description'] ?? $socialRecord['excerpt'] ?? $socialRecord['description'] ?? $socialRecord['content'] ?? '';
     $socialDescription = preg_replace('/\s+/', ' ', trim(strip_tags(html_entity_decode((string) $socialDescriptionSource))));
-    $socialDescription = $socialDescription ?: 'Custom rigid boxes and premium packaging solutions from The Rigid Boxes.';
+    $socialDescription = $socialDescription ?: 'Custom rigid boxes and premium packaging solutions from Direct Custom Boxes.';
     $socialImagePath = $socialRecord['image'] ?? $socialRecord['hero_image'] ?? $socialRecord['banner_image'] ?? 'uploads/Home-Banner.webp';
     $socialImage = \Illuminate\Support\Str::startsWith($socialImagePath, ['http://', 'https://'])
         ? $socialImagePath
-        : asset(ltrim($socialImagePath, '/'));
+        : \App\Helpers\ImageAssets::url(ltrim($socialImagePath, '/'));
     $socialType = !empty($blog ?? null) ? 'article' : 'website';
 @endphp
 <link rel="canonical" href="{{ $canonicalUrl }}">
@@ -66,7 +66,7 @@
     }
 </script>
 @include('components.schemas')
-<link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
+<link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
 <style>
     .sr-only {
         position: absolute !important;

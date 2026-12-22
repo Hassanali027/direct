@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     @include('components.canonical')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sitemap | The Rigid Boxes Custom Packaging</title>
-    <meta name="description" content="Browse the full sitemap of The Rigid Boxes to find custom packaging categories, product boxes, blog posts and resources in one place.">
+    <title>Sitemap | Direct Custom Boxes Custom Packaging</title>
+    <meta name="description" content="Browse the full sitemap of Direct Custom Boxes to find custom packaging categories, product boxes, blog posts and resources in one place.">
     <meta name="robots" content="index,follow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
+    <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
     <style>
-        body { margin:0; font-family:'DM Sans',sans-serif; background-color: #faf8f8; color: #000; }
+        body { margin:0; font-family:'DM Sans',sans-serif; background-color: #FFFDF7; color: #000; }
         .sitemap-container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 40px 20px; box-sizing: border-box; }
         
         .breadcrumb { font-size: 12px; color: #000; margin-bottom: 20px; text-transform: uppercase; letter-spacing: 1px; }
@@ -37,7 +37,7 @@
             display: block;
             width: 5px;
             height: 24px;
-            background-color: #8D4445;
+            background-color: #0F4C5C;
         }
 
         .grid-1 { display: grid; grid-template-columns: 1fr; gap: 30px; }
@@ -47,7 +47,7 @@
         .list-group { margin-bottom: 30px; }
         .list-title { font-weight: 700; font-size: 16px; margin-bottom: 15px; font-family: 'Open Sans', sans-serif; }
         .list-title a { color: #000; text-decoration: none; transition: color 0.2s; }
-        .list-title a:hover { color: #8D4445; }
+        .list-title a:hover { color: #0F4C5C; }
         
         ul.sitemap-list { list-style: none; padding: 0; margin: 0; }
         ul.sitemap-list li { margin-bottom: 10px; font-size: 14px; position: relative; padding-left: 12px; }
@@ -58,7 +58,7 @@
             color: #555;
         }
         ul.sitemap-list a { color: #333; text-decoration: none; transition: color 0.2s; }
-        ul.sitemap-list a:hover { color: #8D4445; }
+        ul.sitemap-list a:hover { color: #0F4C5C; }
 
         @media (max-width: 991px) {
             .grid-3 { grid-template-columns: repeat(2, 1fr); }

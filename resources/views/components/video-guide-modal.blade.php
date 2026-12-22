@@ -10,7 +10,7 @@
 
     Then add a button next to any field:
         <button type="button" class="video-guide-btn"
-                data-video="{{ asset('uploads/paper-stock.mp4') }}"
+                data-video="{{ \App\Helpers\ImageAssets::url('uploads/paper-stock.mp4') }}"
                 data-video-title="Paper Stock Guide">
             <span class="vg-play"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l6 4-6 4z"/></svg></span>
             Watch Video Guide

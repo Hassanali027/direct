@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     @include('components.canonical')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,9 +25,9 @@
         $preloadHeroImg = !empty($settings['hero_image']) ? $settings['hero_image'] : 'uploads/Home-Banner.webp';
         $preloadHeroPath = \Illuminate\Support\Str::startsWith($preloadHeroImg, ['storage/', 'uploads/', 'images/']) ? $preloadHeroImg : 'storage/' . $preloadHeroImg;
     @endphp
-    <link rel="preload" as="image" href="{{ asset($preloadHeroPath) }}?v={{ @filemtime(public_path($preloadHeroPath)) ?: 1 }}" fetchpriority="high">
+    <link rel="preload" as="image" imagesrcset="{{ \App\Helpers\ImageAssets::srcset($preloadHeroPath) }}" imagesizes="(max-width: 992px) 90vw, 46vw" href="{{ \App\Helpers\ImageAssets::url($preloadHeroPath) }}?v={{ @filemtime(public_path($preloadHeroPath)) ?: 1 }}" fetchpriority="high">
     <style>*{margin:0;padding:0;box-sizing:border-box}body,html{overflow-x:clip;width:100%}body{font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background-color:#FFFDF7;color:#000}.home-page,.home-page>section{width:100%;max-width:100%;overflow-x:clip}</style>
-    <link rel="stylesheet" href="{{ asset('css/home-v2.css') }}?v={{ @filemtime(public_path('css/home-v2.css')) ?: 1 }}">
+    <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/home-v2.css') }}?v={{ @filemtime(public_path('css/home-v2.css')) ?: 1 }}">
 </head>
 
 <body class="home-v2">
@@ -81,8 +81,8 @@
                         @endphp
                         <a href="{{ $catUrl }}" class="hv-cat-card">
                             <span class="hv-cat-card__img">
-                                <img src="{{ asset($cImg) }}" alt="{{ $cat['title'] }}" width="300" height="326" loading="lazy"
-                                    onerror="this.src='https://placehold.co/300x326/eeeeee/555555?text={{ urlencode($cat['title']) }}'">
+                                <img src="{{ \App\Helpers\ImageAssets::url($cImg) }}" alt="{{ $cat['title'] }}" width="300" height="326" loading="lazy"
+                                    onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/300x326/eeeeee/555555?text={{ urlencode($cat['title']) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($cImg), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                             </span>
                             <span class="hv-cat-card__body">
                                 <span class="hv-cat-card__title">
@@ -104,39 +104,39 @@
                 <p class="hv-lead hv-center">With 10 years of manufacturing experience, DirectCustomBoxes combines quality materials, precise construction and expert design to deliver custom packaging that fits your products and budget.</p>
 
                 <div class="hv-why__grid">
-                    <div class="hv-why-card hv-why-card--pink">
+                    <div class="hv-why-card hv-why-card--mist">
                         <h3 class="hv-why-card__title">Free Graphic Design Support</h3>
                         <p class="hv-why-card__text">Our graphic designers assist with artwork, branding and print-ready layouts at no additional cost.</p>
-                        <span class="hv-why-card__img"><img src="{{ asset('uploads/why-design-support.png') }}" alt="Packaging designer preparing box artwork" width="800" height="600" loading="lazy"></span>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-design-support.png') }}" alt="Packaging designer preparing box artwork" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-design-support.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
                     </div>
-                    <div class="hv-why-card hv-why-card--rose">
+                    <div class="hv-why-card hv-why-card--light-teal">
                         <h3 class="hv-why-card__title">High-Quality Materials</h3>
                         <p class="hv-why-card__text">We use carefully selected materials to ensure durability, product protection and professional presentation.</p>
-                        <span class="hv-why-card__img"><img src="{{ asset('uploads/why-premium-materials.png') }}" alt="Paperboard and rigid board material samples" width="800" height="600" loading="lazy"></span>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-premium-materials.png') }}" alt="Paperboard and rigid board material samples" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-premium-materials.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--blue hv-why-card--wide">
                         <div class="hv-why-card__copy">
                             <h3 class="hv-why-card__title">No Minimum Orders</h3>
                             <p class="hv-why-card__text">Order exactly what your business needs, from small quantities to bulk packaging, without minimum order restrictions.</p>
                         </div>
-                        <span class="hv-why-card__img"><img src="{{ asset('uploads/why-low-moq.png') }}" alt="Small order of custom boxes" width="666" height="375" loading="lazy"></span>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-low-moq.png') }}" alt="Small order of custom boxes" width="666" height="375" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-low-moq.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--green">
                         <h3 class="hv-why-card__title">Complete Customization</h3>
                         <p class="hv-why-card__text">Personalize your boxes with custom sizes, shapes, styles, printing and finishes to match your brand.</p>
-                        <span class="hv-why-card__img"><img src="{{ asset('uploads/custom-sizes-and-designs-transparent.png') }}" alt="Custom box sizes and designs" width="800" height="600" loading="lazy"></span>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-custom-sizes-and-designs.webp') }}" alt="Custom box sizes and designs" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-custom-sizes-and-designs.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--skin">
                         <h3 class="hv-why-card__title">Cost-Efficient Packaging</h3>
                         <p class="hv-why-card__text">Get manufacturer-direct pricing without compromising material quality, construction or print standards.</p>
-                        <span class="hv-why-card__img"><img src="{{ asset('uploads/fast-production-management.png') }}" alt="Efficient packaging production" width="258" height="208" loading="lazy"></span>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-fast-production-management.webp') }}" alt="Efficient packaging production" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-fast-production-management.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--yellow hv-why-card--wide">
                         <div class="hv-why-card__copy">
                             <h3 class="hv-why-card__title">Packaging Experts</h3>
                             <p class="hv-why-card__text">Our specialists help you choose the right box structure, material and printing options for your products.</p>
                         </div>
-                        <span class="hv-why-card__img"><img src="{{ asset('uploads/why-customer-service.png') }}" alt="Packaging specialist ready to help" width="800" height="450" loading="lazy"></span>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-customer-service.webp') }}" alt="Packaging specialist ready to help" width="1254" height="1254" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-customer-service.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
                     </div>
                 </div>
             </div>
@@ -176,8 +176,8 @@
                         @endphp
                         <a href="{{ $prodUrl }}" class="hv-product">
                             <span class="hv-product__img">
-                                <img src="{{ asset($pImg) }}" alt="{{ !empty($prod['alt_text']) ? $prod['alt_text'] : $prod['title'] }}" width="232" height="232" loading="lazy"
-                                    onerror="this.src='https://placehold.co/232x232/eeeeee/555555?text={{ urlencode($prod['title']) }}'">
+                                <img src="{{ \App\Helpers\ImageAssets::url($pImg) }}" alt="{{ !empty($prod['alt_text']) ? $prod['alt_text'] : $prod['title'] }}" width="232" height="232" loading="lazy"
+                                    onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/232x232/eeeeee/555555?text={{ urlencode($prod['title']) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($pImg), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                             </span>
                             <span class="hv-product__title">{{ $prod['title'] }}</span>
                         </a>
@@ -243,18 +243,18 @@
                 </div>
                 <div class="hv-finish__mosaic">
                     <div class="hv-finish__col">
-                        <figure><img src="{{ asset('uploads/matte-lamination.webp') }}" alt="Matte Lamination finish on a custom box" loading="lazy"><figcaption><strong>Matte Lamination</strong></figcaption></figure>
-                        <figure><img src="{{ asset('uploads/gloss-lamination.webp') }}" alt="Gloss Lamination finish on a custom box" loading="lazy"><figcaption><strong>Gloss Lamination</strong></figcaption></figure>
-                        <figure><img src="{{ asset('uploads/soft-touch-lamination.webp') }}" alt="Soft-Touch Lamination finish on a custom box" loading="lazy"><figcaption><strong>Soft-Touch Lamination</strong></figcaption></figure>
+                        <figure><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-matte.webp') }}" alt="Matte Lamination finish on a custom box" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-matte.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}><figcaption><strong>Matte Lamination</strong></figcaption></figure>
+                        <figure><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-gloss-v2.webp') }}" alt="Gloss Lamination finish on a custom box" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-gloss-v2.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}><figcaption><strong>Gloss Lamination</strong></figcaption></figure>
+                        <figure><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-soft-touch.webp') }}" alt="Soft-Touch Lamination finish on a custom box" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-soft-touch.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}><figcaption><strong>Soft-Touch Lamination</strong></figcaption></figure>
                     </div>
                     <div class="hv-finish__col hv-finish__col--tall">
-                        <figure><img src="{{ asset('uploads/addon-gold-foil.webp') }}" alt="Foil Stamping finish on a custom box" loading="lazy"><figcaption><strong>Foil Stamping</strong></figcaption></figure>
-                        <figure><img src="{{ asset('uploads/Spot-Gloss-UV.webp') }}" alt="Spot UV finish on a custom box" loading="lazy"><figcaption><strong>Spot UV</strong></figcaption></figure>
+                        <figure><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-foil.webp') }}" alt="Foil Stamping finish on a custom box" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-foil.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}><figcaption><strong>Foil Stamping</strong></figcaption></figure>
+                        <figure><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-spot-uv.webp') }}" alt="Spot UV finish on a custom box" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-spot-uv.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}><figcaption><strong>Spot UV</strong></figcaption></figure>
                     </div>
                     <div class="hv-finish__col">
-                        <figure><img src="{{ asset('uploads/embossing.webp') }}" alt="Embossing finish on a custom box" loading="lazy"><figcaption><strong>Embossing</strong></figcaption></figure>
-                        <figure><img src="{{ asset('uploads/debossing.webp') }}" alt="Debossing finish on a custom box" loading="lazy"><figcaption><strong>Debossing</strong></figcaption></figure>
-                        <figure><img src="{{ asset('uploads/window-patch.webp') }}" alt="Custom Die-Cutting finish on a custom box" loading="lazy"><figcaption><strong>Custom Die-Cutting</strong></figcaption></figure>
+                        <figure><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-emboss.webp') }}" alt="Embossing finish on a custom box" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-emboss.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}><figcaption><strong>Embossing</strong></figcaption></figure>
+                        <figure><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-deboss.webp') }}" alt="Debossing finish on a custom box" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-deboss.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}><figcaption><strong>Debossing</strong></figcaption></figure>
+                        <figure><img src="{{ \App\Helpers\ImageAssets::url('uploads/window-patch.webp') }}" alt="Custom Die-Cutting finish on a custom box" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/window-patch.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}><figcaption><strong>Custom Die-Cutting</strong></figcaption></figure>
                     </div>
                 </div>
             </div>

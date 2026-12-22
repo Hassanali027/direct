@@ -17,11 +17,11 @@
 
 :root {
     /* Color System */
-    --primary-color: #8D4445;
-    --secondary-color: #F8EEEC;
-    --background-color: #FAF8F8;
-    --footer-color: #5F2D2F;
-    --header-gradient: linear-gradient(278.74deg, #AB5A5B 0.2%, #8D4445 44.25%, #5B2829 88.3%);
+    --primary-color: #0F4C5C;
+    --secondary-color: #E7F0F2;
+    --background-color: #FFFDF7;
+    --footer-color: #0B3C49;
+    --header-gradient: #0F4C5C;
 
     /* Typography Colors */
     --color-text-primary: #2D2D2D;
@@ -31,7 +31,7 @@
     /* UI Colors */
     --color-border: #E5E5E5;
     --color-card-bg: #FFFFFF;
-    --color-card-hover: #F5F0EF;
+    --color-card-hover: #E7F0F2;
 
     /* Spacing Scale */
     --space-4: 4px;
@@ -202,8 +202,8 @@ body {
 .industry-card:hover {
     background-color: var(--color-card-hover);
     transform: translateY(-2px);
-    box-shadow: 0 8px 24px rgba(141, 68, 69, 0.12);
-    border-color: rgba(141, 68, 69, 0.2);
+    box-shadow: 0 8px 24px rgba(15, 76, 92, 0.12);
+    border-color: rgba(15, 76, 92, 0.2);
 }
 
 .industry-card:hover .card-icon svg {

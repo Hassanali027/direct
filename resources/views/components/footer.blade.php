@@ -22,7 +22,7 @@
                 <!-- Brand Column -->
                 <div class="footer-column brand-column">
                     <div class="footer-logo">
-                        <img src="{{ asset('images/direct-custom-boxes-light.webp') }}" alt="Direct Custom Boxes" class="logo-image" width="386" height="157" loading="lazy">
+                        <img src="{{ \App\Helpers\ImageAssets::url('images/direct-custom-boxes-light.webp') }}" alt="Direct Custom Boxes" class="logo-image" width="386" height="157" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/direct-custom-boxes-light.webp'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                     </div>
                     <p class="brand-description">
                         DirectCustomBoxes is a custom packaging manufacturer with 10 years of industry experience. We manufacture personalized boxes with high-quality materials, professional printing and structural customization. Our customers benefit from no minimum orders, free graphic design support, no additional die-cutting charges, free delivery and 24/7 customer assistance.
@@ -30,7 +30,7 @@
                     <div class="social-links">
                         @if(!empty($siteSettings['social_facebook']))
                         <a href="{{ $siteSettings['social_facebook'] }}" target="_blank" rel="noopener" class="social-icon" aria-label="Facebook">
-                            <img src="{{ asset('images/social-facebook.png') }}" alt="Facebook" class="social-icon-img" loading="lazy">
+                            <img src="{{ \App\Helpers\ImageAssets::url('images/social-facebook.png') }}" alt="Facebook" class="social-icon-img" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/social-facebook.png'), '192px', false, false, false) !!}>
                         </a>
                         @endif
                         
@@ -42,25 +42,25 @@
                         
                         @if(!empty($siteSettings['social_instagram']))
                         <a href="{{ $siteSettings['social_instagram'] }}" target="_blank" rel="noopener" class="social-icon" aria-label="Instagram">
-                            <img src="{{ asset('images/social-instagram.png') }}" alt="Instagram" class="social-icon-img" loading="lazy">
+                            <img src="{{ \App\Helpers\ImageAssets::url('images/social-instagram.png') }}" alt="Instagram" class="social-icon-img" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/social-instagram.png'), '192px', false, false, false) !!}>
                         </a>
                         @endif
                         
                         @if(!empty($siteSettings['social_linkedin']))
                         <a href="{{ $siteSettings['social_linkedin'] }}" target="_blank" rel="noopener" class="social-icon" aria-label="LinkedIn">
-                            <img src="{{ asset('images/social-linkedin.png') }}" alt="LinkedIn" class="social-icon-img" loading="lazy">
+                            <img src="{{ \App\Helpers\ImageAssets::url('images/social-linkedin.png') }}" alt="LinkedIn" class="social-icon-img" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/social-linkedin.png'), '192px', false, false, false) !!}>
                         </a>
                         @endif
                         
                         @if(!empty($siteSettings['social_pinterest']))
                         <a href="{{ $siteSettings['social_pinterest'] }}" target="_blank" rel="noopener" class="social-icon" aria-label="Pinterest">
-                            <img src="{{ asset('images/bi_pinterest.png') }}" alt="Pinterest" class="social-icon-img" loading="lazy">
+                            <img src="{{ \App\Helpers\ImageAssets::url('images/bi_pinterest.png') }}" alt="Pinterest" class="social-icon-img" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/bi_pinterest.png'), '192px', false, false, false) !!}>
                         </a>
                         @endif
                         
                         @if(!empty($siteSettings['social_youtube']))
                         <a href="{{ $siteSettings['social_youtube'] }}" target="_blank" rel="noopener" class="social-icon" aria-label="YouTube">
-                            <img src="{{ asset('images/social-youtube.png') }}" alt="YouTube" class="social-icon-img" loading="lazy">
+                            <img src="{{ \App\Helpers\ImageAssets::url('images/social-youtube.png') }}" alt="YouTube" class="social-icon-img" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/social-youtube.png'), '192px', false, false, false) !!}>
                         </a>
                         @endif
 
@@ -135,19 +135,19 @@
                     <ul class="footer-contact">
                         @if(!empty($siteSettings['company_email']))
                         <li class="contact-item">
-                            <img src="{{ asset('images/contact-email.png') }}" alt="Email" class="contact-icon">
+                            <img src="{{ \App\Helpers\ImageAssets::url('images/contact-email.png') }}" alt="Email" class="contact-icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/contact-email.png'), '192px', false, false, false) !!}>
                             <a href="mailto:{{ $siteSettings['company_email'] }}">{{ $siteSettings['company_email'] }}</a>
                         </li>
                         @endif
                         @if(!empty($siteSettings['company_phone']))
                         <li class="contact-item">
-                            <img src="{{ asset('images/material-symbols_call-sharp.png') }}" alt="Phone" class="contact-icon">
+                            <img src="{{ \App\Helpers\ImageAssets::url('images/material-symbols_call-sharp.png') }}" alt="Phone" class="contact-icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/material-symbols_call-sharp.png'), '192px', false, false, false) !!}>
                             <a href="tel:{{ $siteSettings['company_phone'] }}">{{ $siteSettings['company_phone'] }}</a>
                         </li>
                         @endif
                         @if(!empty($siteSettings['company_address']))
                         <li class="contact-item">
-                            <img src="{{ asset('images/contact-address.png') }}" alt="Address" class="contact-icon">
+                            <img src="{{ \App\Helpers\ImageAssets::url('images/contact-address.png') }}" alt="Address" class="contact-icon" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/contact-address.png'), '192px', false, false, false) !!}>
                             <span>{!! $siteSettings['company_address'] !!}</span>
                         </li>
                         @endif
@@ -161,9 +161,9 @@
     <div class="footer-bottom">
         <div class="container">
             <div class="footer-bottom-content">
-                <p class="copyright">© 2026 The Rigid Boxes. All rights reserved.</p>
+                <p class="copyright">© {{ date('Y') }} Direct Custom Boxes. All rights reserved.</p>
                 <div class="payment-methods">
-                    <img src="{{ asset('images/Group 1000006247.png') }}" alt="Payment Methods" class="payment-group">
+                    <img src="{{ \App\Helpers\ImageAssets::url('images/Group 1000006247.png') }}" alt="Payment Methods" class="payment-group" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/Group 1000006247.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 </div>
             </div>
         </div>
@@ -204,11 +204,11 @@
 .success-popup-box h2, .success-popup-box .thank-you-title { color: #333; margin-bottom: 10px; font-family: 'Open Sans', sans-serif; display: block; }
 .success-popup-box p { color: #666; font-size: 16px; margin-bottom: 25px; line-height: 1.5; font-family: 'DM Sans', sans-serif; }
 .success-popup-box button {
-    background: #8D4445; color: #fff; border: none;
+    background: #0F4C5C; color: #fff; border: none;
     padding: 10px 30px; border-radius: 6px; font-size: 16px;
     cursor: pointer; font-weight: 600; transition: background 0.2s;
 }
-.success-popup-box button:hover { background: #6b3334; }
+.success-popup-box button:hover { background: #0B3C49; }
 @keyframes popIn {
     0% { transform: scale(0.8); opacity: 0; }
     100% { transform: scale(1); opacity: 1; }

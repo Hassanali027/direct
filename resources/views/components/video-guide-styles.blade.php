@@ -15,7 +15,7 @@
         padding: 0;
         border: 0;
         background: none;
-        color: var(--primary-color, #8D4445);
+        color: var(--primary-color, #0F4C5C);
         font: 600 13px 'DM Sans', sans-serif;
         line-height: 1.2;
         cursor: pointer;
@@ -30,7 +30,7 @@
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: var(--primary-color, #8D4445);
+        background: var(--primary-color, #0F4C5C);
         color: #fff;
         flex-shrink: 0;
     }

@@ -8,32 +8,32 @@
     .redir-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; align-items: start; margin-top: 16px; }
     .redir-field { display: flex; flex-direction: column; gap: 6px; }
     .redir-field label { font-size: 13px; font-weight: 700; color: var(--text); }
-    .redir-field input, .redir-field select { height: 44px; padding: 0 13px; border: 1px solid #ddd8df; border-radius: 9px; background: #fff; font: inherit; color: var(--text); }
-    .redir-field input:disabled { background: #f6f4f7; color: var(--muted); cursor: not-allowed; }
+    .redir-field input, .redir-field select { height: 44px; padding: 0 13px; border: 1px solid #CBDADD; border-radius: 9px; background: #fff; font: inherit; color: var(--text); }
+    .redir-field input:disabled { background: #F4F9FA; color: var(--muted); cursor: not-allowed; }
     .redir-badge { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; }
     .redir-badge.code-301, .redir-badge.code-308 { background: #e8f7ee; color: #1f7a44; }
     .redir-badge.code-302, .redir-badge.code-307 { background: #fff6e5; color: #9c6500; }
     .redir-badge.code-410, .redir-badge.code-404 { background: #fdecec; color: #a52b2b; }
-    .redir-type { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: #f3f1f4; color: #5b5562; }
+    .redir-type { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; background: #E7F0F2; color: #465C63; }
     .redir-type.prefix { background: #eef4ff; color: #2b59b5; }
     .redir-type.regex { background: #f5edff; color: #6e32b5; }
     .toggle-pill { border: 0; cursor: pointer; padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; gap: 6px; transition: .15s; }
     .toggle-pill.on { background: #eaf8ef; color: #287a45; }
     .toggle-pill.on:hover { background: #d6f1e0; }
-    .toggle-pill.off { background: #f2f1f3; color: #77737c; }
-    .toggle-pill.off:hover { background: #e5e3e7; }
+    .toggle-pill.off { background: #E7F0F2; color: #465C63; }
+    .toggle-pill.off:hover { background: #DCE7E9; }
     .url-cell { max-width: 300px; white-space: normal !important; word-break: break-word; }
     .url-text { font-size: 13.5px; font-weight: 600; color: var(--text); }
     .error-alert { padding: 12px 16px; border-radius: 10px; background: #fdecec; color: #9d2424; border: 1px solid #f6caca; margin-bottom: 18px; font-weight: 600; }
-    .form-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 16px 22px; background: #fbfafb; border-top: 1px solid var(--line); }
+    .form-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 16px 22px; background: #F4F9FA; border-top: 1px solid var(--line); }
     .toolbar-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
     .toolbar-filters { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .toolbar-filters input, .toolbar-filters select { width: auto; height: 40px; padding: 0 12px; font-size: 13px; }
     .test-result { margin-top: 10px; padding: 10px 14px; border-radius: 9px; font-size: 13px; font-weight: 600; display: none; }
     .test-result.hit { background: #eaf8ef; color: #1f6b3b; border: 1px solid #c3ebd1; display: block; }
-    .test-result.miss { background: #f5f4f7; color: #524d58; border: 1px solid #e1dee6; display: block; }
+    .test-result.miss { background: #f5f4f7; color: #465C63; border: 1px solid #DCE7E9; display: block; }
     .test-result.warn { background: #fff6e5; color: #8c5a00; border: 1px solid #f4dfb3; display: block; }
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(20, 12, 15, .55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(11,60,73,.55); display: none; align-items: center; justify-content: center; z-index: 100; padding: 20px; }
     .modal-backdrop.open { display: flex; }
     .modal-card { background: #fff; border-radius: 16px; max-width: 620px; width: 100%; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 60px rgba(0, 0, 0, .25); }
     @media(max-width: 900px) {
@@ -205,7 +205,7 @@
 
     @if(!$redirects)
         <div class="empty">
-            <i class="fa-solid fa-route" style="font-size:30px;color:#c9bfc4;margin-bottom:10px;"></i>
+            <i class="fa-solid fa-route" style="font-size:30px;color:#CBDADD;margin-bottom:10px;"></i>
             <h3 style="margin:0 0 6px;">No redirections yet</h3>
             <p style="margin:0;">Add a rule above or use Bulk Import.</p>
         </div>

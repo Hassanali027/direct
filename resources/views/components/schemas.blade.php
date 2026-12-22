@@ -9,7 +9,7 @@
                 ? rtrim(url('/sitemap.xml'), '/')
                 : rtrim(url('/' . $schemaPath), '/') . '/')
     );
-    $schemaLogo = asset('images/direct-custom-boxes.png');
+    $schemaLogo = \App\Helpers\ImageAssets::url('images/direct-custom-boxes.png');
     $schemaSettings = $siteSettings ?? [];
 
     $schemaImageUrl = function ($path) {
@@ -21,14 +21,14 @@
         }
         $path = ltrim($path, '/');
         if (\Illuminate\Support\Str::startsWith($path, ['storage/', 'images/'])) {
-            return asset($path);
+            return \App\Helpers\ImageAssets::url($path);
         }
         if (\Illuminate\Support\Str::startsWith($path, 'uploads/')) {
             return file_exists(public_path($path))
-                ? asset($path)
-                : asset('storage/' . $path);
+                ? \App\Helpers\ImageAssets::url($path)
+                : \App\Helpers\ImageAssets::url('storage/' . $path);
         }
-        return asset('storage/' . $path);
+        return \App\Helpers\ImageAssets::url('storage/' . $path);
     };
 
     $schemaProduct = isset($product) ? (array) $product : [];
@@ -43,7 +43,7 @@
         ?? ($schemaAuthor['title'] ?? null)
         ?? (($settings ?? [])['meta_title'] ?? null)
         ?? (trim(request()->path(), '/') === ''
-            ? 'The Rigid Boxes'
+            ? 'Direct Custom Boxes'
             : ucwords(str_replace(['-', '/'], [' ', ' - '], trim(request()->path(), '/'))));
 
     $schemaPageDescription = $metaDescription
@@ -71,10 +71,10 @@
         $schemaGraph[] = [
             '@type' => 'LocalBusiness',
             '@id' => $schemaBusinessId,
-            'name' => 'The Rigid Boxes',
+            'name' => 'Direct Custom Boxes',
             'url' => $schemaSiteUrl,
             'logo' => $schemaLogo,
-            'image' => asset('uploads/Home-Banner.webp'),
+            'image' => \App\Helpers\ImageAssets::url('uploads/Home-Banner.webp'),
             'description' => 'Custom rigid boxes and premium packaging solutions for businesses.',
             'telephone' => $schemaSettings['company_phone'] ?? '',
             'email' => $schemaSettings['company_email'] ?? '',
@@ -216,7 +216,7 @@
             'itemCondition' => 'https://schema.org/NewCondition',
             'seller' => [
                 '@type' => 'Organization',
-                'name' => 'The Rigid Boxes',
+                'name' => 'Direct Custom Boxes',
             ],
             'shippingDetails' => [
                 '@type' => 'OfferShippingDetails',
@@ -264,7 +264,7 @@
             'sku' => !empty($schemaProduct['id']) ? (string) $schemaProduct['id'] : null,
             'brand' => [
                 '@type' => 'Brand',
-                'name' => 'The Rigid Boxes',
+                'name' => 'Direct Custom Boxes',
             ],
             'aggregateRating' => $schemaAggregateRating,
             'offers' => $schemaOffer,
@@ -274,7 +274,7 @@
     if (!empty($schemaBlog)) {
         $schemaBlogAuthor = $schemaBlog['joined_author_name']
             ?? $schemaBlog['author_name']
-            ?? 'The Rigid Boxes';
+            ?? 'Direct Custom Boxes';
         $schemaGraph[] = array_filter([
             '@type' => 'BlogPosting',
             '@id' => $schemaPageUrl . '#article',
@@ -294,7 +294,7 @@
             ],
             'publisher' => [
                 '@type' => 'Organization',
-                'name' => 'The Rigid Boxes',
+                'name' => 'Direct Custom Boxes',
                 'url' => $schemaSiteUrl,
                 'logo' => $schemaLogo,
             ],

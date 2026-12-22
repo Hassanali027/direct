@@ -5,29 +5,29 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title') · Rigid Boxes Admin</title>
+    <title>@yield('title') · Direct Custom Boxes Admin</title>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
     <style>
-        :root{--primary:#8d4445;--primary-dark:#633032;--sidebar:#251d21;--sidebar-soft:#34272d;--accent:#c16a6b;--soft:#f8eeec;--bg:#f5f5f7;--card:#fff;--text:#252329;--muted:#77737c;--line:#ebe8ec;--shadow:0 8px 30px rgba(42,25,31,.06)}
+        :root{--primary:#0F4C5C;--primary-dark:#0B3C49;--sidebar:#0F4C5C;--sidebar-soft:#0B3C49;--accent:#FB8500;--accent-hover:#E27600;--soft:#E7F0F2;--bg:#FFFDF7;--card:#fff;--text:#0B0B0B;--muted:#465C63;--line:#DCE7E9;--shadow:0 8px 30px rgba(11,60,73,.06)}
         *{box-sizing:border-box}
         body{margin:0;background:var(--bg);color:var(--text);font:14px 'DM Sans',sans-serif}
         .shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}
-        .side{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:0 16px 22px;background:linear-gradient(180deg,var(--sidebar),#1e171a);color:#fff;box-shadow:8px 0 30px rgba(20,12,15,.1);z-index:20;overflow-y:auto}
+        .side{display:flex;flex-direction:column;position:sticky;top:0;height:100vh;padding:0 16px 22px;background:linear-gradient(180deg,var(--sidebar),#0B3C49);color:#fff;box-shadow:8px 0 30px rgba(11,60,73,.1);z-index:20;overflow-y:auto}
         .brand{height:88px;display:flex;flex-shrink:0;align-items:center;gap:12px;padding:0 8px;border-bottom:1px solid rgba(255,255,255,.09)}
         .brand img{width:50px;height:50px;object-fit:contain}
         .brand strong{font:700 16px/1.2 'Open Sans'; display:block;}
-        .brand small{display:block;margin-top:2px;color:#baaeb4;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
-        .nav-label{padding:22px 14px 8px;color:#82747b;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+        .brand small{display:block;margin-top:2px;color:#D8E9ED;font-size:10px;font-weight:500;letter-spacing:.08em;text-transform:uppercase}
+        .nav-label{padding:22px 14px 8px;color:#BFD9DF;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
         .nav{display:grid;gap:5px;flex-shrink:0}
-        .nav a{position:relative;display:flex;align-items:center;gap:13px;min-height:44px;padding:0 14px;border-radius:10px;color:#cfc4c9;text-decoration:none;font-weight:600;transition:.2s}
-        .nav a i{width:20px;text-align:center;font-size:15px;color:#9c8d94}
+        .nav a{position:relative;display:flex;align-items:center;gap:13px;min-height:44px;padding:0 14px;border-radius:10px;color:#E7F0F2;text-decoration:none;font-weight:600;transition:.2s}
+        .nav a i{width:20px;text-align:center;font-size:15px;color:#B7D4DA}
         .nav a:hover{background:rgba(255,255,255,.06);color:#fff}
         .nav a:hover i{color:#fff}
-        .nav a.active{background:linear-gradient(90deg,var(--primary),#713638);color:#fff;box-shadow:0 8px 20px rgba(141,68,69,.28)}
-        .nav a.active i{color:#fff}
-        .nav a.active:before{content:"";position:absolute;left:-16px;top:9px;width:4px;height:26px;border-radius:0 5px 5px 0;background:#e7a2a3}
+        .nav a.active{background:var(--accent);color:var(--text);box-shadow:0 8px 20px rgba(11,60,73,.28)}
+        .nav a.active i{color:inherit}
+        .nav a.active:before{content:"";position:absolute;left:-16px;top:9px;width:4px;height:26px;border-radius:0 5px 5px 0;background:var(--accent)}
         .side-bottom{margin-top:auto;padding-top:20px;flex-shrink:0}
         .main{min-width:0}
         .top{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 34px;background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
@@ -38,7 +38,7 @@
         .user-copy{text-align:right}
         .user-copy strong{display:block;font-size:13px}
         .user-copy span{font-size:11px;color:var(--muted)}
-        .avatar{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--primary);font-weight:800;border:1px solid #f0dddd}
+        .avatar{width:40px;font-size:12px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--soft);color:var(--primary);font-weight:800;border:1px solid #CBDADD}
         .content{padding:28px 32px 50px;max-width:1600px;margin:0 auto;width:100%}
         .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
         .card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:22px;box-shadow:var(--shadow)}
@@ -49,14 +49,15 @@
         .panel{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:15px;overflow:hidden;box-shadow:var(--shadow)}
         .panel-head{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-bottom:1px solid var(--line)}
         .panel-head h2{font:700 17px 'Open Sans';margin:0}
-        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;padding:10px 15px;background:var(--primary);color:#fff;text-decoration:none;font-weight:700;cursor:pointer;box-shadow:0 5px 14px rgba(141,68,69,.18)}
-        .btn:hover{background:var(--primary-dark)}
+        .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:9px;padding:10px 15px;background:var(--accent);color:var(--text);text-decoration:none;font-weight:700;cursor:pointer;box-shadow:0 5px 14px rgba(11,60,73,.18)}
+        .btn:hover{background:var(--accent-hover)}
         .btn.light{background:var(--soft);color:var(--primary);box-shadow:none}
+        .btn.light:hover{background:var(--line)}
         .btn.danger{background:#fff0f0;color:#a52b2b;box-shadow:none}
         .table-wrap{overflow:auto}
         table{width:100%;border-collapse:collapse}
         th,td{padding:14px 20px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
-        th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#fbfafb}
+        th{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);background:#F4F9FA}
         .status{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:99px;background:#eaf8ef;color:#287a45;font-size:11px;font-weight:700}
         .status:before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
         .empty{text-align:center;padding:56px;color:var(--muted)}
@@ -66,18 +67,18 @@
         .field.full{grid-column:1/-1}
         .field label{font-weight:700}
         .field small{color:var(--muted)}
-        input,select,textarea{width:100%;border:1px solid #ddd8df;border-radius:9px;padding:12px 13px;background:#fff;font:inherit;outline:none}
-        input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #8d44451a}
+        input,select,textarea{width:100%;border:1px solid #CBDADD;border-radius:9px;padding:12px 13px;background:#fff;font:inherit;outline:none}
+        input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px #0F4C5C1A}
         textarea{min-height:120px;resize:vertical}
         .section{padding:22px;border-bottom:1px solid var(--line)}
         .section h3{margin:0 0 17px;font:700 15px 'Open Sans';color:var(--primary)}
         .checks{display:flex;flex-wrap:wrap;gap:16px}
         .check{display:flex;align-items:center;gap:7px}
-        .check input{width:auto}
+        .check input{width:auto;accent-color:var(--primary)}
         .actions{display:flex;justify-content:flex-end;gap:10px;padding:20px 22px}
-        .help{margin-top:22px;padding:18px;border-radius:12px;background:var(--soft);color:#633839}
+        .help{margin-top:22px;padding:18px;border-radius:12px;background:var(--soft);color:#0B3C49}
         .module-link{transition:transform .2s,box-shadow .2s}
-        .module-link:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(42,25,31,.1)}
+        .module-link:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(11,60,73,.1)}
 
         @media(max-width:1100px){
             .grid{grid-template-columns:repeat(2,1fr);}
@@ -387,15 +388,15 @@
             <div class="top-left">
                 <div>
                     <h1>@yield('heading', 'Dashboard')</h1>
-                    <div class="crumb">Rigid Boxes <i class="fa-solid fa-chevron-right" style="font-size:8px;margin:0 6px"></i> Admin</div>
+                    <div class="crumb">Direct Custom Boxes <i class="fa-solid fa-chevron-right" style="font-size:8px;margin:0 6px"></i> Admin</div>
                 </div>
             </div>
             <div class="user">
                 <div class="user-copy">
                     <strong>{{ session('admin_name', 'Administrator') }}</strong>
-                    <span>{{ session('admin_email', 'admin@rigidboxes.com') }}</span>
+                    <span>{{ session('admin_email', optional(auth()->user())->email) }}</span>
                 </div>
-                <span class="avatar">RB</span>
+                <span class="avatar" aria-label="Direct Custom Boxes">DCB</span>
                 <form action="{{ route('admin.logout') }}" method="POST" style="margin-left:8px;">
                     @csrf
                     <button type="submit" class="btn light" style="padding:7px 12px;font-size:12px;cursor:pointer;" title="Logout from Admin">

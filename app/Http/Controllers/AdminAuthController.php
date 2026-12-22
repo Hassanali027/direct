@@ -4,8 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use App\Models\User;
 
 class AdminAuthController extends Controller
 {
@@ -24,29 +22,9 @@ class AdminAuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        // First attempt standard Laravel Auth
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
             session(['admin_logged_in' => true, 'admin_email' => Auth::user()->email, 'admin_name' => Auth::user()->name]);
-            return redirect()->intended(route('admin.dashboard'))->with('success', 'Welcome back, Administrator!');
-        }
-
-        // Fallback default admin credentials if DB user is not yet created
-        $defaultEmail = 'admin@rigidboxes.com';
-        $defaultPass = 'admin123';
-
-        if (strtolower($request->email) === $defaultEmail && $request->password === $defaultPass) {
-            // Auto-create or ensure the default admin user exists in DB
-            $user = User::firstOrCreate(
-                ['email' => $defaultEmail],
-                [
-                    'name' => 'Administrator',
-                    'password' => Hash::make($defaultPass),
-                ]
-            );
-            Auth::login($user, $request->boolean('remember'));
-            $request->session()->regenerate();
-            session(['admin_logged_in' => true, 'admin_email' => $user->email, 'admin_name' => $user->name]);
             return redirect()->intended(route('admin.dashboard'))->with('success', 'Welcome back, Administrator!');
         }
 

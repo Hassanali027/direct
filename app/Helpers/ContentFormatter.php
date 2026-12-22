@@ -88,6 +88,7 @@ class ContentFormatter
 
                 $img->setAttribute('alt', $generatedAlt);
             }
+            ImageAssets::prepareContentImage($img);
         }
 
         $wrapper = $dom->getElementsByTagName('div')->item(0);

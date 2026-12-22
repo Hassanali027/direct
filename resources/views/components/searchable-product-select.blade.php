@@ -27,16 +27,16 @@
 @once
 <style>
     .product-picker { position: relative; width: 100%; min-width: 0; }
-    .product-picker-trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 44px; min-height: 0; padding: 10px 14px; border: 1px solid #8d4445; border-radius: 6px; background: #fafafa; color: #333; font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.2; text-align: left; cursor: pointer; box-sizing: border-box; }
+    .product-picker-trigger { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 44px; min-height: 0; padding: 10px 14px; border: 1px solid #0F4C5C; border-radius: 6px; background: #fafafa; color: #333; font-family: 'DM Sans', sans-serif; font-size: 14px; line-height: 1.2; text-align: left; cursor: pointer; box-sizing: border-box; }
     .product-picker-label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .product-picker-chevron { width: 9px; height: 9px; flex: 0 0 9px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg) translateY(-3px); }
-    .product-picker-menu { position: absolute; z-index: 1000; top: calc(100% + 5px); left: 0; width: 100%; min-width: 260px; padding: 8px; border: 1px solid #8d4445; border-radius: 8px; background: #fff; box-shadow: 0 12px 24px rgba(0,0,0,.13); box-sizing: border-box; }
-    .product-picker-search { width: 100%; height: 42px; padding: 8px 11px; border: 1px solid #d6c0c0; border-radius: 5px; font: inherit; outline: none; box-sizing: border-box; }
-    .product-picker-search:focus { border-color: #8d4445; }
+    .product-picker-menu { position: absolute; z-index: 1000; top: calc(100% + 5px); left: 0; width: 100%; min-width: 260px; padding: 8px; border: 1px solid #0F4C5C; border-radius: 8px; background: #fff; box-shadow: 0 12px 24px rgba(0,0,0,.13); box-sizing: border-box; }
+    .product-picker-search { width: 100%; height: 42px; padding: 8px 11px; border: 1px solid #CBDADD; border-radius: 5px; font: inherit; outline: none; box-sizing: border-box; }
+    .product-picker-search:focus { border-color: #0F4C5C; }
     .product-picker-options { max-height: 250px; margin-top: 7px; overflow-y: auto; }
     .product-picker-option { display: block; width: 100%; padding: 10px 12px; border: 0; border-radius: 4px; background: transparent; color: #222; font: inherit; text-align: left; cursor: pointer; }
     .product-picker-option[hidden] { display: none; }
-    .product-picker-option:hover, .product-picker-option:focus, .product-picker-option.is-selected { background: #8d4445; color: #fff; outline: none; }
+    .product-picker-option:hover, .product-picker-option:focus, .product-picker-option.is-selected { background: #0F4C5C; color: #fff; outline: none; }
     .product-picker-empty { margin: 0; padding: 12px; color: #666; font-size: 14px; }
 </style>
 <script>

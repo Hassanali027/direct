@@ -61,7 +61,7 @@
 .site-header .mega-menu-cta { box-shadow: 0 4px 10px rgba(15, 76, 92, .22); }
 .site-header .mega-menu-cta:hover { background: #0B3C49; }
 
-/* Icons drawn with the old maroon inline */
+/* Keep navigation icon strokes consistent. */
 .site-header .mega-menu svg,
 .site-header .mobile-sidebar-content .clear-icon,
 .site-header .mobile-contact-item svg { stroke: var(--hdr-teal) !important; }

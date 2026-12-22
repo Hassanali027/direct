@@ -12,8 +12,8 @@
     'robots' => $product['robots'] ?? 'index,follow',
     'homeDesign' => true,
 ])
-    <link rel="stylesheet" href="{{ asset('css/product-v2.css') }}?v={{ @filemtime(public_path('css/product-v2.css')) ?: 1 }}">
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
+    <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/product-v2.css') }}?v={{ @filemtime(public_path('css/product-v2.css')) ?: 1 }}">
+    <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
 
     @include('components.header')
 
@@ -43,7 +43,7 @@
         }
         $pMainImg = $normalizeImg($pMainImg);
         $pGallery = array_values(array_unique(array_merge([$pMainImg], array_map($normalizeImg, $pGalleryRaw))));
-        $imgUrl = fn($img) => asset($img) . '?v=' . (@filemtime(public_path($img)) ?: 1);
+        $imgUrl = fn($img) => \App\Helpers\ImageAssets::url($img) . '?v=' . (@filemtime(public_path($img)) ?: 1);
 
         // Short description under the title.
         $descText = html_entity_decode(html_entity_decode(strip_tags($product['description'] ?? 'Custom printed boxes crafted to protect your products while showcasing your brand with premium-quality printing and luxury finishes.')));
@@ -184,15 +184,15 @@
                     <div class="pd-hero__media">
                         <div class="pd-gallery">
                             <span class="pd-stock"><span class="pd-stock__dot"></span>In Stock</span>
-                            <img id="product-main-image" src="{{ $imgUrl($pMainImg) }}" alt="{{ !empty($product['alt_text']) ? $product['alt_text'] : $pTitle }}" width="549" height="520" fetchpriority="high"
-                                onerror="this.src='https://placehold.co/600x560/eeeeee/555555?text={{ urlencode($pTitle) }}'">
+                            <img id="product-main-image" src="{{ $imgUrl($pMainImg) }}" alt="{{ !empty($product['alt_text']) ? $product['alt_text'] : $pTitle }}" fetchpriority="high"
+                                onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/600x560/eeeeee/555555?text={{ urlencode($pTitle) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes($imgUrl($pMainImg), '(max-width: 768px) 100vw, 549px', false, false, false) !!}>
                         </div>
 
                         @if (count($pGallery) > 1)
                             <div class="pd-thumbs">
                                 @foreach ($pGallery as $gi => $gImg)
                                     <button type="button" class="pd-thumb{{ $gi === 0 ? ' is-active' : '' }}" data-src="{{ $imgUrl($gImg) }}" aria-label="Show image {{ $gi + 1 }}">
-                                        <img src="{{ $imgUrl($gImg) }}" alt="" width="110" height="110" loading="lazy">
+                                        <img src="{{ $imgUrl($gImg) }}" alt="" width="110" height="110" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($imgUrl($gImg), '110px', true, true, false) !!}>
                                     </button>
                                 @endforeach
                             </div>
@@ -200,19 +200,19 @@
 
                         <ul class="pd-steps">
                             <li>
-                                <img src="{{ asset('images/customize-your-packaging.svg') }}" alt="" width="40" height="40" loading="lazy">
+                                <img src="{{ \App\Helpers\ImageAssets::url('images/customize-your-packaging.svg') }}" alt="" width="40" height="40" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/customize-your-packaging.svg'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                                 Customize your packaging
                             </li>
                             <li>
-                                <img src="{{ asset('images/quote.svg') }}" alt="" width="40" height="40" loading="lazy">
+                                <img src="{{ \App\Helpers\ImageAssets::url('images/quote.svg') }}" alt="" width="40" height="40" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/quote.svg'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                                 Request a quote
                             </li>
                             <li>
-                                <img src="{{ asset('images/review.svg') }}" alt="" width="40" height="40" loading="lazy">
+                                <img src="{{ \App\Helpers\ImageAssets::url('images/review.svg') }}" alt="" width="40" height="40" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/review.svg'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                                 Review and approve
                             </li>
                             <li>
-                                <img src="{{ asset('images/shipping.svg') }}" alt="" width="40" height="40" loading="lazy">
+                                <img src="{{ \App\Helpers\ImageAssets::url('images/shipping.svg') }}" alt="" width="40" height="40" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/shipping.svg'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                                 Production and shipping
                             </li>
                         </ul>
@@ -353,7 +353,7 @@
                         <div class="pd-custom__cards" id="pd-opt-{{ $oi }}" role="tabpanel" @if ($oi > 0) hidden @endif>
                             @foreach ($items as [$name, $file])
                                 <figure class="pd-opt">
-                                    <img src="{{ asset('uploads/' . $file . '.webp') }}" alt="{{ $name }}" width="200" height="200" loading="lazy">
+                                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/' . $file . '.webp') }}" alt="{{ $name }}" width="200" height="200" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/' . $file . '.webp'), '(max-width: 768px) 45vw, 200px', true, true, false) !!}>
                                     <figcaption>{{ $name }}</figcaption>
                                 </figure>
                             @endforeach
@@ -394,8 +394,8 @@
                             @endphp
                             <a href="{{ url('/' . $rpSlug) }}/" class="hv-product">
                                 <span class="hv-product__img">
-                                    <img src="{{ asset($rpImg) }}" alt="{{ !empty($rp['alt_text']) ? $rp['alt_text'] : $rp['title'] }}" width="232" height="232" loading="lazy"
-                                        onerror="this.src='https://placehold.co/232x232/eeeeee/555555?text={{ urlencode($rp['title']) }}'">
+                                    <img src="{{ \App\Helpers\ImageAssets::url($rpImg) }}" alt="{{ !empty($rp['alt_text']) ? $rp['alt_text'] : $rp['title'] }}" width="232" height="232" loading="lazy"
+                                        onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/232x232/eeeeee/555555?text={{ urlencode($rp['title']) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($rpImg), '(max-width: 768px) 45vw, 232px', true, true, false) !!}>
                                 </span>
                                 <span class="hv-product__title">{{ $rp['title'] }}</span>
                             </a>
@@ -414,7 +414,11 @@
             var main = document.getElementById('product-main-image');
             document.querySelectorAll('.pd-thumb').forEach(function (thumb) {
                 thumb.addEventListener('click', function () {
-                    if (main) main.src = thumb.dataset.src;
+                    if (main) {
+                        main.removeAttribute('srcset');
+                        main.removeAttribute('sizes');
+                        main.src = thumb.dataset.src;
+                    }
                     document.querySelectorAll('.pd-thumb').forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
                 });
             });

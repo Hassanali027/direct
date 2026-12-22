@@ -39,7 +39,7 @@
             
             <div class="form-group" style="margin-bottom:15px;">
                 <label class="form-label" style="display:block; margin-bottom:5px; font-weight:bold;">Meta Keywords</label>
-                <input type="text" name="about_meta_keywords" class="form-input" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:4px;" value="{{ old('about_meta_keywords', $settings['about_meta_keywords'] ?? '') }}" placeholder="e.g. about rigid boxes, custom packaging company">
+                <input type="text" name="about_meta_keywords" class="form-input" style="width:100%; padding:10px; border:1px solid #ddd; border-radius:4px;" value="{{ old('about_meta_keywords', $settings['about_meta_keywords'] ?? '') }}" placeholder="e.g. about custom boxes, custom packaging company">
             </div>
             
             <div class="form-group" style="margin-bottom:15px;">
@@ -57,7 +57,7 @@
         </div>
 
         <div style="margin-top: 30px;">
-            <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-size: 16px; background-color: #8D4445; color: white; border: none; border-radius: 4px; cursor: pointer;">Save Settings</button>
+            <button type="submit" class="btn btn-primary" style="padding: 10px 24px; font-size: 16px; background-color: #0F4C5C; color: white; border: none; border-radius: 4px; cursor: pointer;">Save Settings</button>
         </div>
     </form>
 </div>

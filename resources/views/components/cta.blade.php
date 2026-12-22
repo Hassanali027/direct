@@ -23,7 +23,7 @@
     .cta-text-card {
         width: 100%;
         min-height: 449px;
-        background: linear-gradient(177.63deg, #DB9E9F 1.99%, #8D4445 93.3%);
+        background: linear-gradient(177.63deg, #216374 1.99%, #0F4C5C 93.3%);
         border-radius: 40px;
         padding: 47px 86px 47px 640px;
         box-sizing: border-box;
@@ -88,7 +88,7 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        background: #fff;
+        background: #FB8500;
         color: var(--section-text-color);
         font-family: 'DM Sans', sans-serif;
         font-size: 15px;
@@ -105,7 +105,7 @@
     }
 
     .cta-btn:hover {
-        opacity: 0.9;
+        background: #E27600;
     }
 
     .cta-image-wrapper {
@@ -162,7 +162,7 @@
             margin: 0 !important;
             padding: 24px 0 0 !important;
             overflow: hidden;
-            background: linear-gradient(177.63deg, #BD7678 0%, #8D4445 100%);
+            background: linear-gradient(177.63deg, #216374 0%, #0F4C5C 100%);
             border-radius: 0 !important;
             box-sizing: border-box !important;
         }
@@ -243,8 +243,8 @@
     <div class="cta-container">
         <div class="cta-banner">
             <div class="cta-text-card">
-                <img src="{{ asset('uploads/cta-ellipse-1.png') }}" alt="CTA background ellipse left" class="cta-ellipse cta-ellipse-1">
-                <img src="{{ asset('uploads/cta-ellipse-2.png') }}" alt="CTA background ellipse right" class="cta-ellipse cta-ellipse-2">
+                <img src="{{ \App\Helpers\ImageAssets::url('uploads/cta-ellipse-1.png') }}" alt="CTA background ellipse left" class="cta-ellipse cta-ellipse-1" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/cta-ellipse-1.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
+                <img src="{{ \App\Helpers\ImageAssets::url('uploads/cta-ellipse-2.png') }}" alt="CTA background ellipse right" class="cta-ellipse cta-ellipse-2" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/cta-ellipse-2.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 <span class="cta-heading" style="display: block;">Get Your Custom Packaging<br>Today</span>
                 <p class="cta-desc">Deliver elegance, protection, and a memorable unboxing experience with fully customized rigid box solutions.</p>
                 <a href="/request-quote/" class="cta-btn">
@@ -255,7 +255,7 @@
                 </a>
             </div>
             <div class="cta-image-wrapper">
-                <img src="{{ asset('uploads/cta-category.webp') }}" alt="Image Frame" onerror="this.src='https://placehold.co/512x355/2a2a2a/888888?text=Custom+Packaging'">
+                <img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-cta.webp') }}" alt="Image Frame" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/512x355/2a2a2a/888888?text=Custom+Packaging'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-cta.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
             </div>
         </div>
     </div>

@@ -32,7 +32,7 @@
                         </p>
                         <p class="hv-review__text">{{ $review['text'] }}</p>
                         <div class="hv-review__author">
-                            <img src="{{ asset($review['img']) }}" alt="" width="64" height="64" loading="lazy">
+                            <img src="{{ \App\Helpers\ImageAssets::url($review['img']) }}" alt="" width="64" height="64" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($review['img']), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                             <div>
                                 <p class="hv-review__name">{{ $review['name'] }}</p>
                                 <p class="hv-review__role">{{ $review['role'] }}</p>

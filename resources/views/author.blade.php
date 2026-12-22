@@ -2,7 +2,7 @@
 <html lang="en">
 
 <head>
-    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     @include('components.canonical')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,7 +11,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
+    <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
     <style>
         /* ==========================================================================
            AUTHOR PAGE - RESPONSIVE DESIGN SYSTEM
@@ -38,13 +38,13 @@
 
         :root {
             /* Colors */
-            --color-hero-bg: #F8EEEC;
+            --color-hero-bg: #E7F0F2;
             --color-content-bg: #FFFFFF;
             --color-text-primary: #000000;
             --color-text-secondary: #666666;
             --color-border: #E5E5E5;
-            --color-link: #8D4445;
-            --color-link-hover: #5F2D2F;
+            --color-link: #0F4C5C;
+            --color-link-hover: #0B3C49;
 
             /* Spacing */
             --container-max-width: 1240px;
@@ -353,7 +353,7 @@
         .blog-card:hover .card-heading,
         .card-heading:hover,
         .card-heading a:hover {
-            color: #8d4445 !important;
+            color: #0F4C5C !important;
         }
             -webkit-box-orient: vertical;
             overflow: hidden;
@@ -761,8 +761,8 @@
                 <div class="hero-content">
                     <div class="author-image-wrapper">
                         @if(!empty($author['image']))
-                            @php $img = \Illuminate\Support\Str::startsWith($author['image'], ['http', 'storage/', 'uploads/', 'images/']) ? asset($author['image']) : asset('storage/'.$author['image']); @endphp
-                            <img src="{{ $img }}" alt="{{ $author['title'] }}" class="author-image" onerror="this.style.display='none'" loading="lazy">
+                            @php $img = \Illuminate\Support\Str::startsWith($author['image'], ['http', 'storage/', 'uploads/', 'images/']) ? \App\Helpers\ImageAssets::url($author['image']) : \App\Helpers\ImageAssets::url('storage/'.$author['image']); @endphp
+                            <img src="{{ $img }}" alt="{{ $author['title'] }}" class="author-image" onerror="this.style.display='none'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($img, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                         @endif
                     </div>
                     <div class="author-info">
@@ -807,8 +807,8 @@
                         @foreach($blogs as $item)
                         <article class="blog-card" onclick="window.location.href='{{ url('/blog/' . $item['slug']) }}/';" style="cursor: pointer;">
                             <div class="card-image-wrapper">
-                                @php $blogImg = !empty($item['image']) ? (\Illuminate\Support\Str::startsWith($item['image'], ['http', 'storage/', 'uploads/', 'images/']) ? asset($item['image']) : asset('storage/'.$item['image'])) : asset('images/below-hero.png'); @endphp
-                                <img src="{{ $blogImg }}" alt="{{ $item['title'] }}" class="card-image" onerror="this.src='{{ asset('images/below-hero.png') }}'" loading="lazy">
+                                @php $blogImg = !empty($item['image']) ? (\Illuminate\Support\Str::startsWith($item['image'], ['http', 'storage/', 'uploads/', 'images/']) ? \App\Helpers\ImageAssets::url($item['image']) : \App\Helpers\ImageAssets::url('storage/'.$item['image'])) : \App\Helpers\ImageAssets::url('images/below-hero.png'); @endphp
+                                <img src="{{ $blogImg }}" alt="{{ $item['title'] }}" class="card-image" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($blogImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                             </div>
                             <div class="card-content">
                                 <h3 class="card-heading"><a href="{{ url('/blog/' . $item['slug']) }}/" style="color:inherit; text-decoration:none;" onclick="event.stopPropagation();">{{ $item['title'] }}</a></h3>

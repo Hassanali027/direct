@@ -2,24 +2,28 @@
     $breadcrumb = 'ABOUT US';
     $subTitle = 'ABOUT US';
     $mainTitle = 'More Than Boxes,<br><span class="gold-text">We Build Experiences.</span>';
-    $description = "At The Rigid Boxes, we believe packaging is more than protection <br class=\"desktop-br\"> it's the first impression, the unboxing moment, and the story <br class=\"desktop-br\"> behind every brand.";
+    $description = "At Direct Custom Boxes, we believe packaging is more than protection <br class=\"desktop-br\"> it's the first impression, the unboxing moment, and the story <br class=\"desktop-br\"> behind every brand.";
 
-    if (isset($page) && $page == 'whyChooseUs') {
+    $isWhyChooseUs = ($page ?? null) === 'whyChooseUs';
+
+    if ($isWhyChooseUs) {
         $breadcrumb = 'WHY CHOOSE US';
         $subTitle = 'WHY CHOOSE US';
         $description = 'From premium materials to precision craftsmanship, every box is designed to protect your products, strengthen your brand, and create unforgettable unboxing experiences.';
-        $desktopBg = asset('uploads/whychoose-us-banner.png');
-        $mobileBg  = asset('uploads/whychoose-us-banner-mobile-view.png');
+        $desktopBg = \App\Helpers\ImageAssets::url('uploads/dcb-approved-why-choose-us-desktop.webp');
+        $mobileBg  = \App\Helpers\ImageAssets::url('uploads/dcb-approved-why-choose-us-mobile.webp');
     } else {
-        $desktopBg = asset('uploads/about-us-banner.webp');
-        $mobileBg  = asset('uploads/whychoose-us-banner-mobile-view.png');
+        $desktopBg = \App\Helpers\ImageAssets::url('uploads/dcb-approved-about-us-desktop.webp');
+        $mobileBg  = \App\Helpers\ImageAssets::url('uploads/dcb-approved-why-choose-us-mobile.webp');
     }
 @endphp
 
+<link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/dcb-approved-images.css') }}?v={{ filemtime(public_path('css/dcb-approved-images.css')) }}">
+
 <style>
     .inner-hero-section {
-        background-color: #8D4445;
-        background-image: url('{{ $desktopBg }}');
+        background-color: #0F4C5C;
+
         background-size: cover;
         background-position: center center;
         background-repeat: no-repeat;
@@ -80,7 +84,7 @@
     }
 
     .inner-hero-title span.gold-text {
-        color: #DDA77B;
+        color: #FB8500;
     }
 
     .inner-hero-desc {
@@ -89,14 +93,15 @@
         color: #f0f0f0;
     }
 
-    @media (max-width: 1100px) {
+    @media (max-width: 768px) {
+
         .inner-hero-section {
             background-image: none !important;
-            background: #6C2223;
+            background: #0B3C49;
         }
         
         .inner-hero-container {
-            background-image: url('{{ $mobileBg }}') !important;
+
             background-position: bottom center !important;
             background-size: 100% auto !important;
             background-repeat: no-repeat;
@@ -145,7 +150,11 @@
     }
 </style>
 
-<section class="inner-hero-section">
+<section class="inner-hero-section dcb-approved-hero">
+    <picture class="dcb-banner-art" aria-hidden="true">
+        <source media="(max-width: 768px)" srcset="{{ \App\Helpers\ImageAssets::srcset($mobileBg) }}" sizes="100vw" width="1024" height="1536">
+        <img src="{{ $desktopBg }}" alt="" width="2172" height="724" fetchpriority="high" decoding="async" {!! \App\Helpers\ImageAssets::attributes($desktopBg, '100vw', true, true, false) !!}>
+    </picture>
     <div class="inner-hero-container">
         <div class="inner-hero-content">
 

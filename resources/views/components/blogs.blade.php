@@ -3,7 +3,7 @@
        BLOGS / INSIGHTS SECTION
     ───────────────────────────────────────── */
     .blogs-section {
-        background: var(--background-color, #FAF8F8);
+        background: var(--background-color, #FFFDF7);
         padding: 35px 0;
         font-family: 'DM Sans', sans-serif;
     }
@@ -43,7 +43,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        background: var(--primary-color, #8D4445);
+        background: var(--primary-color, #0F4C5C);
         color: #fff;
         font-weight: 700;
         font-size: 16px;
@@ -56,7 +56,7 @@
     }
 
     .view-all-blogs-btn:hover {
-        background: #5F2D2F;
+        background: #0B3C49;
         color: #fff;
     }
 
@@ -152,7 +152,7 @@
     }
 
     .blog-card:hover .blog-card__title {
-        color: var(--primary-color, #8D4445);
+        color: var(--primary-color, #0F4C5C);
     }
 
     .blog-card__desc {
@@ -178,7 +178,7 @@
         gap: 6px;
         font-size: 15px;
         font-weight: 700;
-        color: var(--primary-color, #8D4445);
+        color: var(--primary-color, #0F4C5C);
         text-decoration: none;
         transition: color 0.3s;
         position: relative;
@@ -186,7 +186,7 @@
     }
 
     .blog-card:hover .blog-card__readmore {
-        color: var(--primary-color, #8D4445);
+        color: var(--primary-color, #0F4C5C);
     }
 
     /* Responsive */
@@ -310,14 +310,14 @@
             width: 10px;
             height: 10px;
             border-radius: 50%;
-            border: 1.5px solid #8D4445;
+            border: 1.5px solid #0F4C5C;
             background: transparent;
             cursor: pointer;
             transition: background 0.3s, border-color 0.3s;
         }
 
         .blog-dot.active {
-            background: #8D4445;
+            background: #0F4C5C;
         }
 
         .mobile-btn-wrap {
@@ -369,12 +369,12 @@
                         $bDate = !empty($blog->publish_date) ? date('M d, Y', strtotime($blog->publish_date)) : (!empty($blog->created_at) ? date('M d, Y', strtotime($blog->created_at)) : 'Nov 15, 2024');
                         $bExcerpt = $blog->excerpt ?? 'Explore how eco-friendly rigid boxes are transforming luxury packaging with sustainable';
                         $bSlug = $blog->slug ?? 'blog-detail';
-                        $bImg = !empty($blog->image) ? asset($blog->image) : asset('uploads/industry-custom-luxury-box.jfif');
+                        $bImg = !empty($blog->image) ? \App\Helpers\ImageAssets::url($blog->image) : \App\Helpers\ImageAssets::url('uploads/industry-custom-luxury-box.jfif');
                         $bUrl = url('/blog/' . $bSlug) . '/';
                     @endphp
                     <article class="blog-card" onclick="window.location.href='{{ $bUrl }}';" style="cursor: pointer;">
                         <div class="blog-card__image-container">
-                            <img src="{{ $bImg }}" alt="{{ $bTitle }}" class="blog-card__image" onerror="this.src='https://placehold.co/400x240/dddddd/555555?text=Blog+Image'">
+                            <img src="{{ $bImg }}" alt="{{ $bTitle }}" class="blog-card__image" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/400x240/dddddd/555555?text=Blog+Image'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($bImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                         </div>
                         <div class="blog-card__content">
                             <div class="blog-card__meta">
@@ -396,7 +396,7 @@
                 <!-- Card 1 Fallback -->
                 <article class="blog-card">
                     <div class="blog-card__image-container">
-                        <img src="{{ asset('uploads/industry-custom-luxury-box.jfif') }}" alt="Sustainable Packaging Trends" class="blog-card__image" onerror="this.src='https://placehold.co/400x240/dddddd/555555?text=Blog+Image'">
+                        <img src="{{ \App\Helpers\ImageAssets::url('uploads/industry-custom-luxury-box.jfif') }}" alt="Sustainable Packaging Trends" class="blog-card__image" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/400x240/dddddd/555555?text=Blog+Image'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/industry-custom-luxury-box.jfif'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                     </div>
                     <div class="blog-card__content">
                         <div class="blog-card__meta">

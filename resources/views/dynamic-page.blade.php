@@ -7,7 +7,7 @@
 @include('components.htmlboilerplate', ['title' => $title, 'metaDescription' => $metaDescription, 'metaKeywords' => $metaKeywords, 'robots' => $robots])
 <style>
     .dynamic-hero {
-        background-color: #ffffff;
+        background-color: var(--background-color);
         padding: 40px 24px 30px;
         text-align: center;
         border-bottom: 1px solid #eaeaea;
@@ -82,7 +82,7 @@
     }
     .dynamic-container a,
     .dynamic-container a * {
-        color: var(--primary-color, #8D4445) !important;
+        color: var(--primary-color, #0F4C5C) !important;
         text-decoration: underline !important;
     }
     .dynamic-container a:hover,

@@ -6,7 +6,7 @@
         width: 100%;
         max-width: 100%;
         box-sizing: border-box;
-        background: var(--header-gradient, linear-gradient(278.74deg, #AB5A5B 0.2%, #8D4445 44.25%, #5B2829 88.3%));
+        background: var(--header-gradient, linear-gradient(278.74deg, #216374 0.2%, #0F4C5C 44.25%, #0B3C49 88.3%));
         color: #fff;
         position: relative;
         overflow: hidden;
@@ -89,7 +89,7 @@
     }
 
     .hero-title .highlight {
-        color: #D4A872;
+        color: #FB8500;
     }
 
     .hero-description {
@@ -107,7 +107,7 @@
         display: inline-block;
         background: #fff;
         font-family: 'DM Sans', sans-serif;
-        color: var(--primary-color, #8D4445);
+        color: var(--primary-color, #0F4C5C);
         padding: 12px 20px;
         font-size: 16px;
         font-weight: 700;
@@ -117,7 +117,7 @@
     }
 
     .hero-btn:hover {
-        background: var(--secondary-color, #F8EEEC);
+        background: var(--secondary-color, #E7F0F2);
         transform: translateY(-2px);
     }
 
@@ -376,7 +376,7 @@
                 $hImg = !empty($settings['hero_image']) ? $settings['hero_image'] : (!empty($category['hero_image']) ? $category['hero_image'] : 'uploads/Home-Banner.webp');
                 $hImgPath = \Illuminate\Support\Str::startsWith($hImg, ['storage/', 'uploads/', 'images/']) ? $hImg : 'storage/' . $hImg;
             @endphp
-            <img src="{{ asset($hImgPath) }}?v={{ @filemtime(public_path($hImgPath)) ?: 1 }}" alt="{{ strip_tags($settings['hero_title'] ?? ($category['hero_title'] ?? 'Custom Rigid Packaging Boxes')) }}" width="1208" height="832" fetchpriority="high" onerror="this.src='{{ asset('uploads/Home-Banner.webp') }}'">
+            <img src="{{ \App\Helpers\ImageAssets::url($hImgPath) }}?v={{ @filemtime(public_path($hImgPath)) ?: 1 }}" alt="{{ strip_tags($settings['hero_title'] ?? ($category['hero_title'] ?? 'Custom Rigid Packaging Boxes')) }}" width="1208" height="832" fetchpriority="high" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('uploads/Home-Banner.webp') }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($hImgPath), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
         </div>
     </section>
 </div>

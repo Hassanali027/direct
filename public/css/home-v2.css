@@ -502,8 +502,8 @@
     align-items: center;
 }
 
-.home-v2 .hv-why-card--pink   { background: #FCEEF0; grid-column: 1; grid-row: 1 / 3; }
-.home-v2 .hv-why-card--rose   { background: #FFE7E3; grid-column: 2; grid-row: 1 / 3; }
+.home-v2 .hv-why-card--mist   { background: #F0F7F8; grid-column: 1; grid-row: 1 / 3; }
+.home-v2 .hv-why-card--light-teal   { background: #E7F0F2; grid-column: 2; grid-row: 1 / 3; }
 .home-v2 .hv-why-card--blue   { background: #EAF2FA; grid-column: 3 / 5; grid-row: 1; }
 .home-v2 .hv-why-card--green  { background: #EFFEF0; grid-column: 3; grid-row: 2 / 4; }
 .home-v2 .hv-why-card--skin   { background: #FFF4E6; grid-column: 4; grid-row: 2 / 4; }
@@ -810,7 +810,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: center 80%;
+    object-position: center;
     transition: transform .4s ease;
 }
 
@@ -952,7 +952,7 @@
     padding-top: 20px;
 }
 
-.home-v2 .hv-quote__info .hv-h2 { max-width: 330px; margin-bottom: 26px; }
+.home-v2 .hv-quote__info .hv-h2 { max-width: 100%; margin-bottom: 26px; }
 
 .home-v2 .hv-quote__text {
     font-size: 16px;

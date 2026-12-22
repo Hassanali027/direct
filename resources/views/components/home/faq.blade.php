@@ -7,7 +7,7 @@
 <section class="hv-faq">
     <div class="hv-wrap hv-faq__grid">
         <div class="hv-faq__img">
-            <img src="{{ asset('uploads/premium-rigid-boxes-showcase.webp') }}" alt="Premium custom rigid boxes" width="480" height="514" loading="lazy">
+            <img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-faq.webp') }}" alt="Premium custom rigid boxes" width="480" height="514" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-faq.webp'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
         </div>
         <div class="hv-faq__list">
             <h2 class="hv-h2">Frequently Asked Questions</h2>

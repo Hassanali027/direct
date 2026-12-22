@@ -90,7 +90,7 @@
         transition: all 0.3s;
     }
     .faq-categories button.active, .faq-categories button:hover {
-        background-color: var(--primary-color, #8D4445);
+        background-color: var(--primary-color, #0F4C5C);
         color: #fff;
     }
 
@@ -115,7 +115,7 @@
         display: block;
         width: 100%;
         text-align: center;
-        background-color: var(--primary-color, #8D4445);
+        background-color: var(--primary-color, #0F4C5C);
         color: #fff;
         padding: 12px;
         border-radius: 6px;
@@ -149,7 +149,7 @@
         bottom: 0;
         width: 60px;
         height: 3px;
-        background-color: var(--primary-color, #8D4445);
+        background-color: var(--primary-color, #0F4C5C);
     }
     .faq-accordion {
         display: flex;
@@ -184,7 +184,7 @@
         transition: transform 0.3s;
     }
     .faq-item.active .faq-item-header {
-        background-color: var(--primary-color, #8D4445);
+        background-color: var(--primary-color, #0F4C5C);
         color: #fff;
     }
     .faq-item.active .faq-item-icon {

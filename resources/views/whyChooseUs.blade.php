@@ -1,4 +1,7 @@
-@include('components.htmlboilerplate')
+@include('components.htmlboilerplate', [
+    'preloadHeroDesktop' => 'uploads/dcb-approved-why-choose-us-desktop.webp',
+    'preloadHeroMobile' => 'uploads/dcb-approved-why-choose-us-mobile.webp',
+])
 <style>
     /* =========================================
        Global Box Sizing (Fixes 100% overflow)
@@ -126,7 +129,7 @@
 
     .trust-card {
         background: #FFFFFF;
-        border: 0.5px solid #8D4445;
+        border: 0.5px solid #0F4C5C;
         border-radius: 12px;
         padding: 24px 20px;
         text-align: center;
@@ -139,7 +142,7 @@
 
     .trust-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 10px 20px rgba(141, 68, 69, 0.1);
+        box-shadow: 0 10px 20px rgba(15, 76, 92, 0.1);
     }
 
     .trust-icon {
@@ -475,7 +478,7 @@
     <div class="container">
         <div class="why-us-content">
             <div class="why-us-image">
-                <img src="{{ asset('uploads/craftmenship.png') }}" alt="Why Us" loading="lazy">
+                <img src="{{ \App\Helpers\ImageAssets::url('uploads/craftmenship.png') }}" alt="Why Us" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/craftmenship.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
             </div>
             <div class="why-us-text">
                 <h2>Craftsmanship Meets Scalable Precision</h2>
@@ -495,7 +498,7 @@
         <div class="trust-us-grid">
             <div class="trust-card">
                 <span class="trust-icon">
-                    <img src="{{ asset('uploads/no-die-plate-charges.svg') }}" alt="No Die & Plate Charges" loading="lazy">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/no-die-plate-charges.svg') }}" alt="No Die & Plate Charges" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/no-die-plate-charges.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 </span>
                 <h3>No Die & Plate Charges</h3>
                 <p>No added tooling fees, just straightforward pricing</p>
@@ -503,7 +506,7 @@
 
             <div class="trust-card">
                 <span class="trust-icon">
-                    <img src="{{ asset('uploads/customer-satisfaction.svg') }}" alt="Customer Satisfaction" loading="lazy">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/customer-satisfaction.svg') }}" alt="Customer Satisfaction" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/customer-satisfaction.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 </span>
                 <h3>Customer Satisfaction</h3>
                 <p>Built on trust, quality, and long term partnerships.</p>
@@ -511,7 +514,7 @@
 
             <div class="trust-card">
                 <span class="trust-icon">
-                    <img src="{{ asset('uploads/low-minimum-order-quantity.svg') }}" alt="Low Minimum Order Quantity" loading="lazy">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/low-minimum-order-quantity.svg') }}" alt="Low Minimum Order Quantity" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/low-minimum-order-quantity.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 </span>
                 <h3>Low Minimum Order Quantity</h3>
                 <p>Flexible quantities to suit every business stage.</p>
@@ -519,7 +522,7 @@
 
             <div class="trust-card">
                 <span class="trust-icon">
-                    <img src="{{ asset('uploads/free-shipping.svg') }}" alt="Free Shipping" loading="lazy">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/free-shipping.svg') }}" alt="Free Shipping" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/free-shipping.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 </span>
                 <h3>Free Shipping</h3>
                 <p>No shipping costs, no last-minute surprises.</p>
@@ -527,7 +530,7 @@
 
             <div class="trust-card">
                 <span class="trust-icon">
-                    <img src="{{ asset('uploads/free-graphic-design.svg') }}" alt="Free Graphic Design">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/free-graphic-design.svg') }}" alt="Free Graphic Design" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/free-graphic-design.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 </span>
                 <h3>Free Graphic Design</h3>
                 <p>Professional designs at no extra cost.</p>
@@ -535,7 +538,7 @@
 
             <div class="trust-card">
                 <span class="trust-icon">
-                    <img src="{{ asset('uploads/fast-turn-around.svg') }}" alt="Fast Turnaround Time">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/fast-turn-around.svg') }}" alt="Fast Turnaround Time" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/fast-turn-around.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 </span>
                 <h3>Fast Turnaround Time</h3>
                 <p>Quick production with consistent quality.</p>
@@ -550,7 +553,7 @@
         <div class="sustainable-wrapper">
             <div class="sustainable-content">
                 <div class="sustainable-badge">
-                    <img src="{{ asset('uploads/ethically-manufactured.svg') }}" alt="Ethically Manufactured" width="20" height="20">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/ethically-manufactured.svg') }}" alt="Ethically Manufactured" width="20" height="20" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/ethically-manufactured.svg'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                     <span>ETHICALLY MANUFACTURED</span>
                 </div>
                 <h2>Sustainable Packaging</h2>
@@ -562,7 +565,7 @@
                 </div>
             </div>
             <div class="sustainable-image">
-                <img src="{{ asset('uploads/sustainable-packaging.png') }}" alt="Sustainable Packaging">
+                <img src="{{ \App\Helpers\ImageAssets::url('uploads/sustainable-packaging.png') }}" alt="Sustainable Packaging" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/sustainable-packaging.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
             </div>
         </div>
     </div>

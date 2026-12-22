@@ -28,7 +28,7 @@
                 </ul>
 
                 <div class="hv-quote__visual">
-                    <img src="{{ asset('uploads/quote-boxes.webp') }}" alt="Custom printed gift boxes with ribbon" width="470" height="361" loading="lazy">
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/quote-boxes.webp') }}" alt="Custom printed gift boxes with ribbon" width="470" height="361" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/quote-boxes.webp'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                 </div>
             </div>
 

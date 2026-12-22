@@ -2,13 +2,13 @@
 <html lang="en">
 <head>
     @php
-        $articleTitle = trim((string) ($blog['meta_title'] ?? '')) ?: ($blog['title'] ?? 'Packaging Blog | The Rigid Boxes');
+        $articleTitle = trim((string) ($blog['meta_title'] ?? '')) ?: ($blog['title'] ?? 'Packaging Blog | Direct Custom Boxes');
         $articleDescriptionSource = $blog['meta_description'] ?? $blog['excerpt'] ?? $blog['content'] ?? '';
         $articleDescription = preg_replace('/\s+/', ' ', trim(strip_tags(html_entity_decode((string) $articleDescriptionSource))));
         $articleKeywords = trim((string) ($blog['meta_keywords'] ?? ''));
         $articleSubtitle = preg_replace('/\s+/', ' ', trim(strip_tags(html_entity_decode($blog['excerpt'] ?? ''))));
     @endphp
-    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     @include('components.canonical')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -22,14 +22,14 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <style>
         :root {
-            --color-primary: #8d4445;
-            --color-primary-dark: #692f31;
-            --color-primary-soft: #f8eeee;
+            --color-primary: #0F4C5C;
+            --color-primary-dark: #0B3C49;
+            --color-primary-soft: #E7F0F2;
             --color-ink: #111827;
             --color-copy: #374151;
             --color-muted: #6b7280;
             --color-line: #e5e7eb;
-            --color-page: #ffffff;
+            --color-page: #FFFDF7;
             --font-heading: 'Open Sans', sans-serif;
             --font-body: 'DM Sans', sans-serif;
             --section-width: 1240px;
@@ -279,34 +279,34 @@
 
         .article-body a,
         .article-body a * {
-            color: #5b2829 !important;
+            color: #0B3C49 !important;
             text-decoration: underline !important;
-            text-decoration-color: #5b2829 !important;
+            text-decoration-color: #0B3C49 !important;
         }
 
         .article-body a:hover,
         .article-body a:hover * {
-            color: #5b2829 !important;
+            color: #0B3C49 !important;
             text-decoration: underline !important;
-            text-decoration-color: #5b2829 !important;
+            text-decoration-color: #0B3C49 !important;
         }
 
         .article-body ul li a,
         .article-body ol li a,
         .article-body ul li a *,
         .article-body ol li a * {
-            color: #5b2829 !important;
+            color: #0B3C49 !important;
             text-decoration: underline !important;
-            text-decoration-color: #5b2829 !important;
+            text-decoration-color: #0B3C49 !important;
         }
 
         .article-body ul li a:hover,
         .article-body ol li a:hover,
         .article-body ul li a:hover *,
         .article-body ol li a:hover * {
-            color: #5b2829 !important;
+            color: #0B3C49 !important;
             text-decoration: underline !important;
-            text-decoration-color: #5b2829 !important;
+            text-decoration-color: #0B3C49 !important;
         }
 
         .article-body h2 {
@@ -344,7 +344,7 @@
 
         /* Callout Box / Key Insight */
         .callout-box {
-            background: #FAF5F5;
+            background: #FFFDF7;
             border-left: 4px solid var(--color-primary);
             padding: 18px 22px;
             border-radius: 0 12px 12px 0;
@@ -392,14 +392,14 @@
         /* Author Biography Card */
         .author-card {
             margin-bottom: 40px;
-            background: #FAF8F8;
+            background: #FFFDF7;
             border-radius: 16px;
             padding: 24px;
             margin-top: 0;
             display: flex;
             gap: 24px;
             align-items: flex-start;
-            border: 1px solid #F0EAEB;
+            border: 1px solid #E7F0F2;
             width: 100%;
         }
 
@@ -665,8 +665,8 @@
 
         .newsletter-widget .newsletter-btn {
             height: 44px;
-            background: #ffffff;
-            color: var(--color-primary);
+            background: #FB8500;
+            color: #0B0B0B;
             border: none;
             border-radius: 6px;
             font-size: 13px;
@@ -677,7 +677,7 @@
         }
 
         .newsletter-widget .newsletter-btn:hover {
-            background: var(--color-primary-soft);
+            background: #E27600;
         }
 
         /* Share Blog Widget */
@@ -795,7 +795,7 @@
             margin-top: auto;
             font-size: 14px;
             font-weight: 700;
-            color: #8d4445 !important;
+            color: #0F4C5C !important;
             display: inline-flex;
             align-items: center;
             gap: 6px;
@@ -805,7 +805,7 @@
 
         .related-card-btn:hover, .related-card:hover .related-card-btn {
             gap: 10px;
-            color: #8d4445 !important;
+            color: #0F4C5C !important;
         }
 
         .related-card:hover .related-card-title {
@@ -920,14 +920,14 @@
             }
 
             .mobile-toc-item a:hover {
-                background: #f7eeee;
+                background: #E7F0F2;
                 color: var(--color-primary);
             }
 
             .mobile-toc-item.active a {
                 color: var(--color-primary);
                 font-weight: 700;
-                background: #f7eeee;
+                background: #E7F0F2;
             }
 
             .author-share-row {
@@ -1189,19 +1189,19 @@
                     }
                     $authorDesc = $authorDesc ?: 'Written by the Rigid Box Pro Team, specialists in custom rigid boxes and luxury packaging solutions. We share industry insights, design inspiration, and expert guidance to help brands create packaging that leaves a lasting impression.';
 
-                    $authorImg = $authorImgPath ? (\Illuminate\Support\Str::startsWith($authorImgPath, ['http', 'storage/', 'uploads/', 'images/']) ? asset($authorImgPath) : asset('storage/'.$authorImgPath)) : asset('images/ahmed-khan.png'); 
+                    $authorImg = $authorImgPath ? (\Illuminate\Support\Str::startsWith($authorImgPath, ['http', 'storage/', 'uploads/', 'images/']) ? \App\Helpers\ImageAssets::url($authorImgPath) : \App\Helpers\ImageAssets::url('storage/'.$authorImgPath)) : \App\Helpers\ImageAssets::url('images/ahmed-khan.png');
                     $publishDate = !empty($blog['publish_date']) ? date('M j, Y', strtotime($blog['publish_date'])) : (!empty($blog['created_at']) ? date('M j, Y', strtotime($blog['created_at'])) : 'Mar 3, 2026');
                     $rawReadTime = trim((string) ($blog['read_time'] ?? ''));
                     $readTime = $rawReadTime !== '' ? (ctype_digit($rawReadTime) ? $rawReadTime . ' min read' : $rawReadTime) : '4 min read';
                 @endphp
                 @if($authorSlug)
                     <a href="{{ url('/author/' . $authorSlug) }}/" class="author-info" style="text-decoration:none; color:inherit;">
-                        <img src="{{ $authorImg }}" alt="{{ $authorName }}" class="author-avatar-sm" onerror="this.src='{{ asset('images/ahmed-khan.png') }}'" loading="lazy">
+                        <img src="{{ $authorImg }}" alt="{{ $authorName }}" class="author-avatar-sm" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/ahmed-khan.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($authorImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                         <span class="author-name">{{ $authorName }}</span>
                     </a>
                 @else
                     <div class="author-info">
-                        <img src="{{ $authorImg }}" alt="{{ $authorName }}" class="author-avatar-sm" onerror="this.src='{{ asset('images/ahmed-khan.png') }}'" loading="lazy">
+                        <img src="{{ $authorImg }}" alt="{{ $authorName }}" class="author-avatar-sm" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/ahmed-khan.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($authorImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                         <span class="author-name">{{ $authorName }}</span>
                     </div>
                 @endif
@@ -1227,14 +1227,14 @@
                     : 'storage/' . ltrim($featuredImagePath, '/');
 
                 $featuredImage = ($isRemoteImage || file_exists(public_path($publicImagePath)))
-                    ? ($isRemoteImage ? $featuredImagePath : asset($publicImagePath))
-                    : asset('images/below-hero.png');
+                    ? ($isRemoteImage ? $featuredImagePath : \App\Helpers\ImageAssets::url($publicImagePath))
+                    : \App\Helpers\ImageAssets::url('images/below-hero.png');
             }
-            $featuredImage = $featuredImage ?: asset('images/below-hero.png');
+            $featuredImage = $featuredImage ?: \App\Helpers\ImageAssets::url('images/below-hero.png');
             $featuredImageAlt = $blog['alt_text'] ?? $blog['title'] ?? 'Rigid box packaging';
         @endphp
         <div class="featured-image-wrap">
-            <img src="{{ $featuredImage }}" alt="{{ $featuredImageAlt }}" class="featured-image" onerror="this.onerror=null; this.src='{{ asset('images/below-hero.png') }}'" loading="lazy">
+            <img src="{{ $featuredImage }}" alt="{{ $featuredImageAlt }}" class="featured-image" onerror="this.onerror=null; this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'" fetchpriority="high" decoding="async" {!! \App\Helpers\ImageAssets::attributes($featuredImage, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
         </div>
 
         <!-- Mobile-only collapsible table of contents -->
@@ -1303,10 +1303,10 @@
                 <div class="author-card">
                     @if($authorSlug)
                         <a href="{{ url('/author/' . $authorSlug) }}/" style="text-decoration:none; color:inherit; display:flex;">
-                            <img src="{{ $authorImg }}" alt="{{ $authorName }}" class="author-card-avatar" onerror="this.src='{{ asset('images/ahmed-khan.png') }}'" loading="lazy">
+                            <img src="{{ $authorImg }}" alt="{{ $authorName }}" class="author-card-avatar" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/ahmed-khan.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($authorImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                         </a>
                     @else
-                        <img src="{{ $authorImg }}" alt="{{ $authorName }}" class="author-card-avatar" onerror="this.src='{{ asset('images/ahmed-khan.png') }}'">
+                        <img src="{{ $authorImg }}" alt="{{ $authorName }}" class="author-card-avatar" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/ahmed-khan.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($authorImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                     @endif
                     <div class="author-card-details">
                         <div class="author-card-tag">WRITTEN BY</div>
@@ -1375,10 +1375,10 @@
                                         ? $rbImagePath
                                         : ($rbImagePath ? 'storage/' . ltrim($rbImagePath, '/') : null);
                                     $rbImg = ($rbIsRemoteImage || ($rbPublicImagePath && file_exists(public_path($rbPublicImagePath))))
-                                        ? ($rbIsRemoteImage ? $rbImagePath : asset($rbPublicImagePath))
-                                        : asset('images/below-hero.png');
+                                        ? ($rbIsRemoteImage ? $rbImagePath : \App\Helpers\ImageAssets::url($rbPublicImagePath))
+                                        : \App\Helpers\ImageAssets::url('images/below-hero.png');
                                 @endphp
-                                <img src="{{ $rbImg }}" alt="{{ $rb->title }}" class="recent-article-img" onerror="this.src='{{ asset('images/below-hero.png') }}'">
+                                <img src="{{ $rbImg }}" alt="{{ $rb- loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($rbImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>title }}" class="recent-article-img" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'">
                                 <div class="recent-article-info">
                                     <a href="{{ url('/blog/' . $rb->slug) }}/" class="recent-article-title">{{ $rb->title }}</a>
                                     <span class="recent-article-date">{{ date('M d, Y', strtotime($rb->created_at)) }}</span>
@@ -1432,11 +1432,11 @@
                             ? $rbImagePath
                             : ($rbImagePath ? 'storage/' . ltrim($rbImagePath, '/') : null);
                         $rbImg = ($rbIsRemoteImage || ($rbPublicImagePath && file_exists(public_path($rbPublicImagePath))))
-                            ? ($rbIsRemoteImage ? $rbImagePath : asset($rbPublicImagePath))
-                            : asset('images/below-hero.png');
+                            ? ($rbIsRemoteImage ? $rbImagePath : \App\Helpers\ImageAssets::url($rbPublicImagePath))
+                            : \App\Helpers\ImageAssets::url('images/below-hero.png');
                     @endphp
                     <a href="{{ url('/blog/' . $rb->slug) }}/" style="display:block;" onclick="event.stopPropagation();">
-                        <img src="{{ $rbImg }}" alt="{{ $rb->title }}" class="related-card-img" onerror="this.src='{{ asset('images/below-hero.png') }}'">
+                        <img src="{{ $rbImg }}" alt="{{ $rb- loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($rbImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>title }}" class="related-card-img" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'">
                     </a>
                     <div class="related-card-body">
                         <div class="related-card-meta">

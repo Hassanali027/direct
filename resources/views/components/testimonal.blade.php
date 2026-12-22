@@ -1,6 +1,6 @@
 <style>
     .testimonial-section {
-        background: var(--secondary-color, #FAF8F8);
+        background: var(--secondary-color, #FFFDF7);
         padding: 20px 0 5px;
         position: relative;
         font-family: 'DM Sans', sans-serif;
@@ -163,7 +163,7 @@
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--primary-color, #8D4445);
+        color: var(--primary-color, #0F4C5C);
         box-shadow: 0 4px 10px rgba(0,0,0,0.2);
         z-index: 4;
     }
@@ -172,7 +172,7 @@
     .nav-btn {
         width: 48px;
         height: 48px;
-        background: var(--primary-color, #8D4445);
+        background: var(--primary-color, #0F4C5C);
         border-radius: 50%;
         display: flex;
         align-items: center;
@@ -186,7 +186,7 @@
     }
 
     .nav-btn:hover {
-        background: #5F2D2F;
+        background: #0B3C49;
         transform: scale(1.05);
     }
 
@@ -210,8 +210,8 @@
     }
 
     .page-dot.active {
-        background: var(--primary-color, #8D4445);
-        border-color: var(--primary-color, #8D4445);
+        background: var(--primary-color, #0F4C5C);
+        border-color: var(--primary-color, #0F4C5C);
     }
 
     .page-dot.desktop-hide {
@@ -388,7 +388,7 @@
                     <!-- Slide 1 -->
                     <div class="testimonial-card-wrap">
                         <div class="testimonial-card">
-                            <img src="{{ asset('uploads/elisa_grant.png') }}" alt="Elisa Grant" class="testimonial-img" width="160" height="250" loading="lazy" onerror="this.src='https://placehold.co/160x230/333/fff?text=Elisa'">
+                            <img src="{{ \App\Helpers\ImageAssets::url('uploads/elisa_grant.png') }}" alt="Elisa Grant" class="testimonial-img" width="160" height="250" loading="lazy" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/160x230/333/fff?text=Elisa'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/elisa_grant.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                             <div class="testimonial-content">
                                 <div class="testimonial-stars">
                                     ★ ★ ★ ★ ★ <span>5.0 rating</span>
@@ -406,7 +406,7 @@
                     <!-- Slide 2 -->
                     <div class="testimonial-card-wrap">
                         <div class="testimonial-card">
-                            <img src="{{ asset('uploads/marcus_vance.png') }}" alt="Marcus Vance" class="testimonial-img" width="160" height="250" loading="lazy" onerror="this.src='https://placehold.co/160x230/444/fff?text=Marcus'">
+                            <img src="{{ \App\Helpers\ImageAssets::url('uploads/marcus_vance.png') }}" alt="Marcus Vance" class="testimonial-img" width="160" height="250" loading="lazy" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/160x230/444/fff?text=Marcus'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/marcus_vance.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                             <div class="testimonial-content">
                                 <div class="testimonial-stars">
                                     ★ ★ ★ ★ ★ <span>5.0 rating</span>
@@ -424,7 +424,7 @@
                     <!-- Slide 3 -->
                     <div class="testimonial-card-wrap">
                         <div class="testimonial-card">
-                            <img src="{{ asset('uploads/sophia_loren.png') }}" alt="Sophia Loren" class="testimonial-img" width="160" height="250" loading="lazy" onerror="this.src='https://placehold.co/160x230/555/fff?text=Sophia'">
+                            <img src="{{ \App\Helpers\ImageAssets::url('uploads/sophia_loren.png') }}" alt="Sophia Loren" class="testimonial-img" width="160" height="250" loading="lazy" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/160x230/555/fff?text=Sophia'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/sophia_loren.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                             <div class="testimonial-content">
                                 <div class="testimonial-stars">
                                     ★ ★ ★ ★ ★ <span>5.0 rating</span>
@@ -442,7 +442,7 @@
                     <!-- Slide 4 -->
                     <div class="testimonial-card-wrap">
                         <div class="testimonial-card">
-                            <img src="{{ asset('uploads/david_miller.png') }}" alt="David Miller" class="testimonial-img" width="160" height="250" loading="lazy" onerror="this.src='https://placehold.co/160x230/666/fff?text=David'">
+                            <img src="{{ \App\Helpers\ImageAssets::url('uploads/david_miller.png') }}" alt="David Miller" class="testimonial-img" width="160" height="250" loading="lazy" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/160x230/666/fff?text=David'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/david_miller.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                             <div class="testimonial-content">
                                 <div class="testimonial-stars">
                                     ★ ★ ★ ★ ★ <span>5.0 rating</span>

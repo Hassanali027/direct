@@ -207,7 +207,7 @@
         cursor: pointer;
     }
     .quote-file-button:hover {
-        background: #6e3031;
+        background: #0B3C49;
     }
     .quote-file-control input {
         position: absolute;
@@ -515,8 +515,8 @@
     .quote-submit-btn {
         width: 284px;
         height: 50px;
-        background: var(--primary-color);
-        color: #fff;
+        background: #FB8500;
+        color: #0B0B0B;
         border: none;
         border-radius: 4px;
         padding: 12px 20px;
@@ -529,7 +529,7 @@
     }
 
     .quote-submit-btn:hover {
-        opacity: 0.88;
+        background-color: #E27600;
     }
 
     /* ── Right column: steps ── */
@@ -845,7 +845,7 @@
                             <option>Semi Matte</option>
                         </select>
                     </div>
-                    <button type="button" class="video-guide-btn" data-video="{{ asset('uploads/paper-coating.mp4') }}" data-video-title="Paper Coating Guide">
+                    <button type="button" class="video-guide-btn" data-video="{{ \App\Helpers\ImageAssets::url('uploads/paper-coating.mp4') }}" data-video-title="Paper Coating Guide">
                         <span class="vg-play"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l6 4-6 4z"/></svg></span>
                         Watch Video Guide
                     </button>
@@ -869,7 +869,7 @@
                             <option>No Printing Required</option>
                         </select>
                     </div>
-                    <button type="button" class="video-guide-btn" data-video="{{ asset('uploads/paper-stock.mp4') }}" data-video-title="Paper Stock Guide">
+                    <button type="button" class="video-guide-btn" data-video="{{ \App\Helpers\ImageAssets::url('uploads/paper-stock.mp4') }}" data-video-title="Paper Stock Guide">
                         <span class="vg-play"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l6 4-6 4z"/></svg></span>
                         Watch Video Guide
                     </button>
@@ -890,7 +890,7 @@
                             <option>4/4 color</option>
                         </select>
                     </div>
-                    <button type="button" class="video-guide-btn" data-video="{{ asset('uploads/colors.mp4') }}" data-video-title="Color Guide">
+                    <button type="button" class="video-guide-btn" data-video="{{ \App\Helpers\ImageAssets::url('uploads/colors.mp4') }}" data-video-title="Color Guide">
                         <span class="vg-play"><svg viewBox="0 0 10 10" fill="currentColor"><path d="M2 1l6 4-6 4z"/></svg></span>
                         Watch Video Guide
                     </button>

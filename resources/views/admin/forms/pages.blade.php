@@ -151,7 +151,7 @@
                 block_formats: 'Paragraph=p; Heading 1=h1; Heading 2=h2; Heading 3=h3; Heading 4=h4; Heading 5=h5; Heading 6=h6; Preformatted=pre',
                 branding: false,
                 promotion: false,
-                content_style: 'body { font-family:"DM Sans",sans-serif; font-size:14px; line-height:1.6; color:#000000; } a, a * { color: #8D4445 !important; text-decoration: underline !important; } table { border-collapse: collapse; }'
+                content_style: 'body { font-family:"DM Sans",sans-serif; font-size:14px; line-height:1.6; color:#000000; } a, a * { color: #0F4C5C !important; text-decoration: underline !important; } table { border-collapse: collapse; }'
             });
         }
     });

@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="icon" href="{{ asset('images/favicon-direct-custom-boxes.png') }}" type="image/png">
+    <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
     @include('components.canonical')
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact The Rigid Boxes for premium custom packaging solutions.">
+    <meta name="description" content="Contact Direct Custom Boxes for premium custom packaging solutions.">
     <title>Contact Us</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-:root { --contact-primary:#8d4445; --contact-dark:#2d2d2d; --contact-muted:#5d5d5d; --contact-pale:#f8eeee; --contact-page:#faf8f8; --container-width:1280px; --margin-sides:55px; }
+:root { --contact-primary:#0F4C5C; --contact-dark:#2d2d2d; --contact-muted:#5d5d5d; --contact-pale:#E7F0F2; --contact-page:#FFFDF7; --container-width:1280px; --margin-sides:55px; }
 * { box-sizing:border-box; } html { scroll-behavior:smooth; }
 body.contact-page { margin:0; color:var(--contact-dark); background:var(--contact-page); font-family:'DM Sans',sans-serif; }
 /* Uses the same outer container as the Product page hero. */
@@ -40,18 +40,18 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
 .contact-details { display:grid; grid-template-columns:1fr; max-width:545px; gap:20px; }
 .detail-item { display:flex; align-items:flex-start; gap:12px; color:#3e3e3e; font-size:14px; font-style:normal; line-height:1.45; text-decoration:none; }
 .detail-item i { width:18px; padding-top:2px; color:var(--contact-primary); font-size:17px; text-align:center; }
-.detail-icon { flex:0 0 18px; width:18px; height:18px; margin-top:1px; object-fit:contain; }
+.detail-icon { flex:0 0 18px; width:18px; height:18px; margin-top:1px; background:var(--contact-primary); mask:var(--contact-icon) center / contain no-repeat; }
 .address-mobile { display:none; }
-.contact-form { padding:30px 34px 24px; border-radius:5px; border-bottom:6px solid var(--contact-primary); background:var(--contact-pale); box-shadow:0 8px 18px rgba(67,30,30,.04); }
+.contact-form { padding:30px 34px 24px; border-radius:5px; border-bottom:6px solid var(--contact-primary); background:var(--contact-pale); box-shadow:0 8px 18px rgba(15, 76, 92, .04); }
 .contact-form label { display:block; margin:0 0 6px; color:#2c2c2c; font-size:12px; font-weight:700; }
 .contact-form label:not(:first-child) { margin-top:12px; }.contact-form em { color:var(--contact-primary); font-style:normal; }
 .contact-form input,.contact-form textarea { display:block; width:100%; border:1px solid #e5e2e2; border-radius:6px; outline:none; background:#fff; color:var(--contact-dark); font:13px 'DM Sans',sans-serif; }
 .contact-form input { height:43px; padding:0 14px; }.contact-form textarea { min-height:96px; padding:13px 14px; resize:vertical; }
-.contact-form input:focus,.contact-form textarea:focus { border-color:var(--contact-primary); box-shadow:0 0 0 3px rgba(141,68,69,.1); }
-.contact-form button { display:block; width:min(100%,280px); height:46px; margin:22px auto 0; border:0; border-radius:3px; background:var(--contact-primary); color:#fff; cursor:pointer; font:700 14px 'DM Sans',sans-serif; transition:background .2s ease,transform .2s ease; }
-.contact-form button:hover { background:#6e3435; transform:translateY(-1px); }
+.contact-form input:focus,.contact-form textarea:focus { border-color:var(--contact-primary); box-shadow:0 0 0 3px rgba(15, 76, 92, .1); }
+.contact-form button { display:block; width:min(100%,280px); height:46px; margin:22px auto 0; border:0; border-radius:3px; background: #FB8500; color: #0B0B0B; cursor:pointer; font:700 14px 'DM Sans',sans-serif; transition:background .2s ease,transform .2s ease; }
+.contact-form button:hover { background: #E27600; transform:translateY(-1px); }
 .map-section { padding:8px 0 56px; }.map-frame { position:relative; height:410px; overflow:hidden; border:1px solid #dedede; border-radius:4px; background:#e5ece2; }
-.map-frame iframe { position:absolute; top:-60px; left:0; width:100%; height:calc(100% + 110px); border:0; filter:saturate(.78) contrast(.93); }.map-pin { position:absolute; top:48%; left:50%; transform:translate(-50%,-100%); display:grid; width:38px; height:38px; place-items:center; border-radius:50% 50% 50% 0; background:#d84735; color:#fff; font-size:19px; box-shadow:0 3px 10px rgba(0,0,0,.3); pointer-events:none; }
+.map-frame iframe { position:absolute; top:-60px; left:0; width:100%; height:calc(100% + 110px); border:0; filter:saturate(.78) contrast(.93); }.map-pin { position:absolute; top:48%; left:50%; transform:translate(-50%,-100%); display:grid; width:38px; height:38px; place-items:center; border-radius:50% 50% 50% 0; background:#FB8500; color:#0B0B0B; font-size:19px; box-shadow:0 3px 10px rgba(0,0,0,.3); pointer-events:none; }
 .faq-section { padding:0 0 72px; }.faq-section h2 { margin-bottom:20px; text-align:center; font-size:28px; line-height:1.3; }
 .contact-faq { margin-bottom:12px; overflow:hidden; border:1px solid #bababa; border-radius:5px; background:#fffdfd; }.contact-faq button { display:flex; width:100%; min-height:57px; align-items:center; justify-content:space-between; gap:20px; padding:14px 22px; border:0; background:transparent; color:#292929; cursor:pointer; font:500 13px 'DM Sans',sans-serif; text-align:left; }.contact-faq button i { font-size:14px; transition:transform .2s ease; }.contact-faq p { display:none; margin:0; padding:0 22px 18px; color:var(--contact-muted); font-size:13px; line-height:1.6; }.contact-faq.is-open { border-color:var(--contact-primary); }.contact-faq.is-open p { display:block; }.contact-faq.is-open button i { transform:rotate(45deg); color:var(--contact-primary); }
 @media (max-width:900px) { .contact-hero { padding-top:30px; }.contact-grid { grid-template-columns:1fr; gap:38px; }.contact-intro h1 { font-size:38px; line-height:1.3; max-width:100%; }.intro-copy { max-width:100%; }.contact-form { max-width:650px; width:100%; }.map-frame { height:340px; } }
@@ -126,7 +126,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
     position: absolute;
     z-index: 0;
     content: '';
-    background: #8d4445;
+    background: #0F4C5C;
     pointer-events: none;
 }
 .contact-form::before {
@@ -178,7 +178,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
 }
 /* Figma typography for the contact-page eyebrow. */
 .eyebrow {
-    color:#8d4445;
+    color:#0F4C5C;
     font-family:'Open Sans', sans-serif;
     font-size:16px;
     font-weight:700;
@@ -293,7 +293,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
 }
 .contact-faq.is-open { border-color:#D6D6D6; }
 .contact-faq.is-open button {
-    background:#8d4445;
+    background:#0F4C5C;
     color:#fff;
 }
 .contact-faq.is-open button i {
@@ -301,7 +301,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
     color:#fff;
 }
     </style>
-    <link rel="stylesheet" href="{{ asset('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
+    <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
 </head>
 <body class="contact-page">
     @include('components.header')
@@ -320,12 +320,12 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
                         <p class="intro-copy">Get in touch with our packaging experts for fast and reliable support. We help you choose the right packaging solutions based on your product, branding, and budget requirements.</p>
                         <div class="contact-details">
                             @if(!empty($siteSettings['company_phone']))
-                            <a href="tel:{{ $siteSettings['company_phone'] }}" class="detail-item"><img src="{{ asset('images/contact-phone-icon.png') }}" alt="Phone Icon" class="detail-icon" loading="lazy"><span>{{ $siteSettings['company_phone'] }}</span></a>
+                            <a href="tel:{{ $siteSettings['company_phone'] }}" class="detail-item"><span class="detail-icon" aria-hidden="true" style="--contact-icon: url('{{ \App\Helpers\ImageAssets::url('images/contact-phone-icon.png') }}')"></span><span>{{ $siteSettings['company_phone'] }}</span></a>
                             @endif
                             @if(!empty($siteSettings['company_email']))
-                            <a href="mailto:{{ $siteSettings['company_email'] }}" class="detail-item"><img src="{{ asset('images/envelope 2.png') }}" alt="Envelope Icon" class="detail-icon" loading="lazy"><span>{{ $siteSettings['company_email'] }}</span></a>
+                            <a href="mailto:{{ $siteSettings['company_email'] }}" class="detail-item"><span class="detail-icon" aria-hidden="true" style="--contact-icon: url('{{ \App\Helpers\ImageAssets::url('images/envelope 2.png') }}')"></span><span>{{ $siteSettings['company_email'] }}</span></a>
                             @endif
-                            <div class="detail-item"><img src="{{ asset('images/calendar 1.png') }}" alt="Calendar Icon" class="detail-icon" loading="lazy"><span>Monday - Sunday</span></div>
+                            <div class="detail-item"><span class="detail-icon" aria-hidden="true" style="--contact-icon: url('{{ \App\Helpers\ImageAssets::url('images/calendar 1.png') }}')"></span><span>Monday - Sunday</span></div>
                             @php
                                 $rawAddress = $siteSettings['company_address'] ?? '';
                                 $cleanAddress = strip_tags(str_replace(['<br>', '<br/>', '<br />'], ' ', $rawAddress));
@@ -333,7 +333,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
                                 $mobileAddress = str_replace([' Chicago', ', Chicago'], ['<br>Chicago', '<br>Chicago'], $mobileAddress);
                             @endphp
                             @if(!empty($rawAddress))
-                            <address class="detail-item contact-address"><img src="{{ asset('images/marker 1.png') }}" alt="Location Marker Icon" class="detail-icon" loading="lazy"><span class="address-desktop">{!! $rawAddress !!}</span><span class="address-mobile">{!! $mobileAddress !!}</span></address>
+                            <address class="detail-item contact-address"><span class="detail-icon" aria-hidden="true" style="--contact-icon: url('{{ \App\Helpers\ImageAssets::url('images/marker 1.png') }}')"></span><span class="address-desktop">{!! $rawAddress !!}</span><span class="address-mobile">{!! $mobileAddress !!}</span></address>
                             @endif
                         </div>
                     </div>
@@ -356,7 +356,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
             </div>
         </section>
         <section class="map-section"><div class="container contact-container"><div class="map-frame">
-            <iframe title="The Rigid Boxes location map" src="https://www.openstreetmap.org/export/embed.html?bbox=-95.621%2C29.737%2C-95.592%2C29.757&amp;layer=mapnik&amp;marker=29.7469%2C-95.6066" loading="lazy"></iframe>
+            <iframe title="Direct Custom Boxes location map" src="https://www.openstreetmap.org/export/embed.html?bbox=-95.621%2C29.737%2C-95.592%2C29.757&amp;layer=mapnik&amp;marker=29.7469%2C-95.6066" loading="lazy"></iframe>
             <span class="map-pin" aria-hidden="true"><i class="fa-solid fa-location-dot"></i></span>
         </div></div></section>
         <section class="faq-section"><div class="container contact-container faq-container">

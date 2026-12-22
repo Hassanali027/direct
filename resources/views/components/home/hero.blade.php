@@ -22,9 +22,9 @@
             </div>
         </div>
         <div class="hv-hero__img">
-            <img src="{{ asset($heroImgPath) }}?v={{ @filemtime(public_path($heroImgPath)) ?: 1 }}"
-                alt="{{ strip_tags(html_entity_decode($heroTitle)) }}" width="1208" height="832" fetchpriority="high"
-                onerror="this.onerror=null;this.src='{{ asset('uploads/Home-Banner.webp') }}'">
+            <img src="{{ \App\Helpers\ImageAssets::url($heroImgPath) }}?v={{ @filemtime(public_path($heroImgPath)) ?: 1 }}"
+                alt="{{ strip_tags(html_entity_decode($heroTitle)) }}" fetchpriority="high"
+                onerror="this.onerror=null;this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('uploads/Home-Banner.webp') }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($heroImgPath), '(max-width: 992px) 90vw, 46vw', false, false, false) !!}>
         </div>
     </div>
 </section>

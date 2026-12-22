@@ -1,11 +1,11 @@
 @include('components.htmlboilerplate', [
     'title' => 'Search Results',
-    'metaDescription' => 'Search results for your queried products at The Rigid Boxes.',
+    'metaDescription' => 'Search results for your queried products at Direct Custom Boxes.',
     'metaKeywords' => 'search, products, packaging, rigid boxes',
 ])
 
 <style>
-    html, body { max-width: 100%; overflow-x: clip; background-color: #F6F8FA; } /* Light background for the whole page */
+    html, body { max-width: 100%; overflow-x: clip; background-color: #FFFDF7; }
 
     .search-page-container {
         max-width: 1200px;
@@ -320,11 +320,11 @@
                         @foreach($categories as $category)
                             @php
                                 $cImg = !empty($category['image']) ? $category['image'] : 'images/placeholder.jpg';
-                                $cImgUrl = \Illuminate\Support\Str::startsWith($cImg, ['storage/', 'uploads/', 'images/']) ? asset($cImg) : asset('storage/' . $cImg);
+                                $cImgUrl = \Illuminate\Support\Str::startsWith($cImg, ['storage/', 'uploads/', 'images/']) ? \App\Helpers\ImageAssets::url($cImg) : \App\Helpers\ImageAssets::url('storage/' . $cImg);
                             @endphp
                             <a href="{{ url('/' . $category['slug']) }}/" class="item-card">
                                 <div class="item-image-wrapper">
-                                    <img src="{{ $cImgUrl }}" alt="{{ $category['title'] }}">
+                                    <img src="{{ $cImgUrl }}" alt="{{ $category['title'] }}" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($cImgUrl, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                                 </div>
                                 <div class="item-title">{{ $category['title'] }}</div>
                             </a>
@@ -360,15 +360,15 @@
                                     $pGalleryRaw = is_string($product['images']) ? (json_decode($product['images'], true) ?: []) : (array) $product['images'];
                                 }
                                 $pImg = !empty($product['image']) ? $product['image'] : (!empty($pGalleryRaw) ? $pGalleryRaw[0] : 'images/placeholder.jpg');
-                                $pImgUrl = \Illuminate\Support\Str::startsWith($pImg, ['storage/', 'uploads/', 'images/']) ? asset($pImg) : asset('storage/' . $pImg);
+                                $pImgUrl = \Illuminate\Support\Str::startsWith($pImg, ['storage/', 'uploads/', 'images/']) ? \App\Helpers\ImageAssets::url($pImg) : \App\Helpers\ImageAssets::url('storage/' . $pImg);
                                 $pHoverImg = !empty($product['hover_image']) ? $product['hover_image'] : '';
-                                $pHoverUrl = $pHoverImg ? (\Illuminate\Support\Str::startsWith($pHoverImg, ['storage/', 'uploads/', 'images/']) ? asset($pHoverImg) : asset('storage/' . $pHoverImg)) : '';
+                                $pHoverUrl = $pHoverImg ? (\Illuminate\Support\Str::startsWith($pHoverImg, ['storage/', 'uploads/', 'images/']) ? \App\Helpers\ImageAssets::url($pHoverImg) : \App\Helpers\ImageAssets::url('storage/' . $pHoverImg)) : '';
                             @endphp
                             <a href="{{ url('/' . $product['slug']) }}/" class="item-card">
                                 <div class="item-image-wrapper">
-                                    <img src="{{ $pImgUrl }}" alt="{{ !empty($product['alt_text']) ? $product['alt_text'] : $product['title'] }}" class="main-img" loading="lazy">
+                                    <img src="{{ $pImgUrl }}" alt="{{ !empty($product['alt_text']) ? $product['alt_text'] : $product['title'] }}" class="main-img" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($pImgUrl, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                                     @if($pHoverUrl)
-                                        <img src="{{ $pHoverUrl }}" alt="{{ !empty($product['hover_alt_text']) ? $product['hover_alt_text'] : (!empty($product['alt_text']) ? $product['alt_text'] . ' Hover' : $product['title'] . ' Hover') }}" class="hover-img" loading="lazy">
+                                        <img src="{{ $pHoverUrl }}" alt="{{ !empty($product['hover_alt_text']) ? $product['hover_alt_text'] : (!empty($product['alt_text']) ? $product['alt_text'] . ' Hover' : $product['title'] . ' Hover') }}" class="hover-img" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($pHoverUrl, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                                     @endif
                                 </div>
                                 <div class="item-title">{{ $product['title'] }}</div>
@@ -401,10 +401,10 @@
                         @foreach($blogs as $blog)
                             @php
                                 $bImg = !empty($blog['image']) ? $blog['image'] : 'images/placeholder.jpg';
-                                $bImgUrl = \Illuminate\Support\Str::startsWith($bImg, ['storage/', 'uploads/', 'images/']) ? asset($bImg) : asset('storage/' . $bImg);
+                                $bImgUrl = \Illuminate\Support\Str::startsWith($bImg, ['storage/', 'uploads/', 'images/']) ? \App\Helpers\ImageAssets::url($bImg) : \App\Helpers\ImageAssets::url('storage/' . $bImg);
                             @endphp
                             <a href="{{ url('/blog/' . $blog['slug']) }}/" class="blog-item">
-                                <img src="{{ $bImgUrl }}" alt="{{ $blog['title'] }}" class="blog-item-img">
+                                <img src="{{ $bImgUrl }}" alt="{{ $blog['title'] }}" class="blog-item-img" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($bImgUrl, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                                 <div class="blog-item-content">
                                     <div class="blog-item-title">{{ $blog['title'] }}</div>
                                     <div class="blog-item-excerpt">
