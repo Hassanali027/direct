@@ -154,7 +154,7 @@
         
         <div style="margin-bottom:30px;">
             <h3 style="font-size:18px; margin-bottom:15px; padding-bottom:8px; border-bottom:1px solid #eaeaea;">Company Information</h3>
-            <p style="font-size:13px; color:#666; margin-bottom:15px;">These details will automatically update across the Header, Footer, and Contact pages.</p>
+            <p style="font-size:13px; color:#666; margin-bottom:15px;">Contact details feed the Header, Footer, Contact page, and automatic LocalBusiness schema. Coordinates and opening hours are used in the schema.</p>
             
             <div class="form-group">
                 <label class="form-label">Company Email</label>
@@ -168,8 +168,29 @@
             
             <div class="form-group">
                 <label class="form-label">Company Address</label>
-                <textarea name="company_address" class="form-input" rows="3">{{ old('company_address', $settings['company_address'] ?? '') }}</textarea>
+                <textarea name="company_address" class="form-input" rows="3" required>{{ old('company_address', $settings['company_address'] ?? '') }}</textarea>
                 <small style="color:#666; font-size:12px;">You can use &lt;br&gt; to add line breaks.</small>
+                @error('company_address')<div role="alert">{{ $message }}</div>@enderror
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="company_latitude">Latitude</label>
+                <input type="number" step="any" min="-90" max="90" id="company_latitude" name="company_latitude" class="form-input" value="{{ old('company_latitude', $settings['company_latitude'] ?? '') }}">
+                @error('company_latitude')<div role="alert">{{ $message }}</div>@enderror
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="company_longitude">Longitude</label>
+                <input type="number" step="any" min="-180" max="180" id="company_longitude" name="company_longitude" class="form-input" value="{{ old('company_longitude', $settings['company_longitude'] ?? '') }}">
+                <small>Enter both coordinates together.</small>
+                @error('company_longitude')<div role="alert">{{ $message }}</div>@enderror
+            </div>
+
+            <div class="form-group">
+                <label class="form-label" for="company_opening_hours">Opening Hours</label>
+                <textarea id="company_opening_hours" name="company_opening_hours" class="form-input" rows="3" maxlength="500" placeholder="Mo-Fr 09:00-17:00">{{ old('company_opening_hours', $settings['company_opening_hours'] ?? '') }}</textarea>
+                <small>Enter one range per line using 24-hour time, e.g. Mo-Fr 09:00-17:00 or Sa 10:00-14:00.</small>
+                @error('company_opening_hours')<div role="alert">{{ $message }}</div>@enderror
             </div>
         </div>
 

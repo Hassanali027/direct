@@ -5,6 +5,12 @@
     field names, and all product text, images, specs and FAQs still come
     from the admin panel.
 --}}
+@php
+    // Breadcrumb: the product's category, linked when that category has a page.
+    $productCatId = DB::table('admin_category_product')->where('product_id', $product['id'] ?? 0)->value('category_id');
+    $productCategory = $productCatId ? DB::table('admin_categories')->where('id', $productCatId)->where('status', 'published')->first() : null;
+    $catHasPage = $productCategory && !in_array($productCategory->slug, \App\Models\AdminCategory::GROUP_SLUGS, true);
+@endphp
 @include('components.htmlboilerplate', [
     'title' => $product['meta_title'] ?? $product['title'] ?? 'Custom Packaging',
     'metaDescription' => $product['meta_description'] ?? '',
@@ -19,11 +25,6 @@
 
     @php
         $pTitle = $product['title'] ?? 'Custom Packaging Box';
-
-        // Breadcrumb: the product's category, linked when that category has a page.
-        $productCatId = DB::table('admin_category_product')->where('product_id', $product['id'] ?? 0)->value('category_id');
-        $productCategory = $productCatId ? DB::table('admin_categories')->where('id', $productCatId)->where('status', 'published')->first() : null;
-        $catHasPage = $productCategory && !in_array($productCategory->slug, \App\Models\AdminCategory::GROUP_SLUGS, true);
 
         // Gallery, in the order chosen in admin, with each image's alt text and caption.
         $pGallery = \App\Support\ProductImages::forProduct($product);

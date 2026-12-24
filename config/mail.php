@@ -2,6 +2,8 @@
 
 return [
 
+    'support_address' => 'support@directcustomboxes.com',
+
     /*
     |--------------------------------------------------------------------------
     | Default Mailer

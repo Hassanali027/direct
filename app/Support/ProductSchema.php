@@ -18,7 +18,7 @@ class ProductSchema
 
     /** Days: [min, max]. */
     private const HANDLING_DAYS = [1, 2];
-    private const TRANSIT_DAYS = [3, 4];
+    private const TRANSIT_DAYS = [7, 8];
     private const RETURN_DAYS = 180;
 
     /** SKU for products without one of their own, e.g. DCB0054. */

@@ -1,6 +1,6 @@
 @include('components.htmlboilerplate', [
-    'title' => 'Search Results',
-    'metaDescription' => 'Search results for your queried products at Direct Custom Boxes.',
+    'title' => config('seo.search.title'),
+    'metaDescription' => config('seo.search.description'),
     'metaKeywords' => 'search, products, packaging, rigid boxes',
 ])
 

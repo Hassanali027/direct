@@ -11,8 +11,8 @@ class AdminAboutUsController extends Controller
     {
         $defaults = [
             'about_page_title' => 'About Us',
-            'about_meta_title' => '',
-            'about_meta_description' => '',
+            'about_meta_title' => config('seo.about.title'),
+            'about_meta_description' => config('seo.about.description'),
             'about_meta_keywords' => '',
             'about_robots' => 'index,follow'
         ];
@@ -58,6 +58,11 @@ class AdminAboutUsController extends Controller
             'about_meta_description' => 'nullable|string',
             'about_meta_keywords' => 'nullable|string|max:255',
             'about_robots' => 'nullable|string|max:50',
+            'about_schema' => ['nullable', 'string', function ($attribute, $value, $fail) {
+                if (\App\Support\ManualSchema::parse($value) === null) {
+                    $fail('Enter valid JSON-LD. You can paste JSON or a JSON-LD script.');
+                }
+            }],
         ]);
 
         $settings = $this->getSettings();
@@ -66,6 +71,7 @@ class AdminAboutUsController extends Controller
         $settings['about_meta_description'] = $request->input('about_meta_description');
         $settings['about_meta_keywords'] = $request->input('about_meta_keywords');
         $settings['about_robots'] = $request->input('about_robots', 'index,follow');
+        $settings['about_schema'] = $request->input('about_schema');
 
         foreach ($settings as $key => $value) {
             $isJson = is_array($value);

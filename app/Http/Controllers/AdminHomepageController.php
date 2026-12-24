@@ -17,8 +17,8 @@ class AdminHomepageController extends Controller
     public function loadSettings(): array
     {
         $defaults = [
-            'meta_title' => 'Custom Printed Boxes & Packaging - Direct Custom Boxes',
-            'meta_description' => 'Custom printed rigid packaging boxes at wholesale rates. Premium luxury boxes for retail, cosmetic, and gift packaging.',
+            'meta_title' => config('seo.home.title'),
+            'meta_description' => config('seo.home.description'),
             'meta_keywords' => '',
             'schema' => '',
             'hero_title' => 'Custom Printed Boxes & Packaging Manufacturer',
@@ -27,10 +27,7 @@ class AdminHomepageController extends Controller
             'featured_categories' => [],
             'bestseller_products' => [],
             'content_section' => '<h2>Why Choose Direct Custom Boxes</h2><p>We craft high quality luxury packaging for all industries.</p>',
-            'faqs' => [
-                ['question' => 'What is the Minimum Order Quantity (MOQ)?', 'answer' => 'Our minimum order quantity starts from 100 units.'],
-                ['question' => 'Do you provide free design support?', 'answer' => 'Yes, our expert design team provides 100% free design support.']
-            ]
+            'faqs' => config('homepage_faqs'),
         ];
 
         // 1. Try reading from MySQL database table `homepage_contents`
@@ -82,7 +79,11 @@ class AdminHomepageController extends Controller
             'meta_title' => 'nullable|string|max:255',
             'meta_description' => 'nullable|string|max:1000',
             'meta_keywords' => 'nullable|string|max:1000',
-            'schema' => 'nullable|json',
+            'schema' => ['nullable', 'string', function ($attribute, $value, $fail) {
+                if (\App\Support\ManualSchema::parse($value) === null) {
+                    $fail('Enter valid JSON-LD. You can paste JSON or a JSON-LD script.');
+                }
+            }],
             'hero_title' => 'nullable|string|max:255',
             'hero_description' => 'nullable|string',
             'hero_image' => 'nullable|image|mimes:jpeg,png,jpg,webp,svg|max:5120',

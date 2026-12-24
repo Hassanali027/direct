@@ -14,6 +14,7 @@ class Kernel extends HttpKernel
      * @var array<int, class-string|string>
      */
     protected $middleware = [
+        \App\Http\Middleware\RedirectCanonicalHost::class,
         \App\Http\Middleware\HandleSeoRedirects::class,
         \App\Http\Middleware\RedirectTrailingSlash::class,
         // \App\Http\Middleware\TrustHosts::class,

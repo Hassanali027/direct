@@ -319,7 +319,7 @@ class PageSeoSeeder extends Seeder
     private array $homepageContentMeta = [
         'about_us_page' => [
             'about_meta_title' => 'About The Rigid Boxes | Custom Packaging Makers',
-            'about_meta_description' => 'Learn about The Rigid Boxes, a custom packaging partner for 500+ brands. Premium materials, in-house design and fast, reliable worldwide delivery.',
+            'about_meta_description' => 'Direct Custom Boxes serves 1,000+ brands across industries with custom packaging, in-house design, premium materials and worldwide delivery.',
         ],
         'faq_page' => [
             'faq_meta_title' => 'FAQs | Custom Rigid Box Packaging Answers',

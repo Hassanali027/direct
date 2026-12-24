@@ -26,12 +26,14 @@ class FrequentlyAskedQuestionController extends Controller
             }
         }
         
-        $title = $settings['faq_meta_title'] ?? ($settings['faq_page_title'] ?? 'Frequently Asked Questions');
-        $metaDescription = $settings['faq_meta_description'] ?? '';
+        $metadata = \App\Helpers\SeoMetadata::forStatic('faq', $settings['faq_meta_title'] ?? null, $settings['faq_meta_description'] ?? null);
+        ['title' => $title, 'metaDescription' => $metaDescription] = $metadata;
         $metaKeywords = $settings['faq_meta_keywords'] ?? '';
         $robots = $settings['faq_robots'] ?? 'index,follow';
         
-        return view("faqpage", compact('settings', 'title', 'metaDescription', 'metaKeywords', 'robots'));
+        $schema = $settings['faq_schema'] ?? null;
+
+        return view("faqpage", compact('settings', 'title', 'metaDescription', 'metaKeywords', 'robots', 'schema'));
     }
 }
 

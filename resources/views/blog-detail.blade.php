@@ -2,14 +2,14 @@
 <html lang="en">
 <head>
     @php
-        $articleTitle = trim((string) ($blog['meta_title'] ?? '')) ?: ($blog['title'] ?? 'Packaging Blog | Direct Custom Boxes');
+        $articleTitle = \App\Helpers\SeoMetadata::text($blog['meta_title'] ?? null) ?: \App\Helpers\SeoMetadata::text($blog['title'] ?? null) ?: config('seo.blog.title');
         $articleDescriptionSource = $blog['meta_description'] ?? $blog['excerpt'] ?? $blog['content'] ?? '';
-        $articleDescription = preg_replace('/\s+/', ' ', trim(strip_tags(html_entity_decode((string) $articleDescriptionSource))));
+        $articleDescription = \App\Helpers\SeoMetadata::text((string) $articleDescriptionSource) ?: config('seo.blog.description');
         $articleKeywords = trim((string) ($blog['meta_keywords'] ?? ''));
         $articleSubtitle = preg_replace('/\s+/', ' ', trim(strip_tags(html_entity_decode($blog['excerpt'] ?? ''))));
     @endphp
     <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
-    @include('components.canonical')
+    @include('components.canonical', ['title' => $articleTitle, 'metaDescription' => $articleDescription])
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $articleTitle }}</title>

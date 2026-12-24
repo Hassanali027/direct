@@ -80,21 +80,11 @@ class SitemapController extends Controller
         );
     }
 
-    protected function getBaseUrl(): string
-    {
-        $configured = rtrim((string) config('app.url'), '/');
-        if (!empty($configured) && !in_array(parse_url($configured, PHP_URL_HOST), ['localhost', '127.0.0.1'])) {
-            return $configured;
-        }
-        return rtrim(url('/'), '/');
-    }
-
     /** 
      * Original XML sitemap: 100% unchanged standard page URL sitemap.
      */
     public function xml()
     {
-        $baseUrl = $this->getBaseUrl();
         $categories = DB::table('admin_categories')
             ->where('status', 'published')
             ->whereNotIn('slug', AdminCategory::GROUP_SLUGS)
@@ -132,11 +122,11 @@ class SitemapController extends Controller
             $lastModified = null,
             string $changeFrequency = 'monthly',
             string $priority = '0.5'
-        ) use (&$urls, $baseUrl, $defaultLastModified) {
+        ) use (&$urls, $defaultLastModified) {
             $lastModifiedTimestamp = $lastModified ? strtotime((string) $lastModified) : false;
 
             $urls[] = [
-                'loc' => $path === '' ? $baseUrl : $baseUrl . '/' . trim($path, '/') . '/',
+                'loc' => \App\Helpers\SeoMetadata::canonicalUrl($path),
                 'lastmod' => $lastModifiedTimestamp
                     ? date('Y-m-d', $lastModifiedTimestamp)
                     : $defaultLastModified,
@@ -241,7 +231,7 @@ class SitemapController extends Controller
         if ($resolved = $this->resolveImageUrl($heroImage, $baseUrl)) {
             $homeImages[] = [
                 'loc' => $resolved,
-                'title' => 'The Rigid Boxes - Custom Luxury Packaging',
+                'title' => 'Direct Custom Boxes - Custom Luxury Packaging',
                 'caption' => 'Leading custom packaging manufacturer delivering premium boxes and packaging solutions'
             ];
         }
@@ -259,11 +249,11 @@ class SitemapController extends Controller
             [
                 'slug' => 'about-us',
                 'lastmod' => $this->latestDate($this->settingsChanged(['about_us_page']), $this->viewChanged('aboutUs')),
-                'title' => 'About The Rigid Boxes',
+                'title' => 'About Direct Custom Boxes',
                 'changefreq' => 'monthly',
                 'priority' => '0.6',
                 'images' => [
-                    ['path' => 'uploads/born-from-passion.png', 'title' => 'Born From Passion - The Rigid Boxes', 'caption' => 'The Rigid Boxes craftsmanship and heritage'],
+                    ['path' => 'uploads/born-from-passion.png', 'title' => 'Born From Passion - Direct Custom Boxes', 'caption' => 'Direct Custom Boxes craftsmanship and heritage'],
                     ['path' => 'uploads/year-of-expertise.png', 'title' => 'Years of Packaging Expertise', 'caption' => 'Industry-leading box manufacturing expertise'],
                     ['path' => 'uploads/circular-future.png', 'title' => 'Sustainable Packaging Future', 'caption' => '100% recyclable, eco-friendly rigid packaging']
                 ]
@@ -271,7 +261,7 @@ class SitemapController extends Controller
             [
                 'slug' => 'why-choose-us',
                 'lastmod' => $this->viewChanged('whyChooseUs'),
-                'title' => 'Why Choose The Rigid Boxes',
+                'title' => 'Why Choose Direct Custom Boxes',
                 'changefreq' => 'monthly',
                 'priority' => '0.6',
                 'images' => [
@@ -344,7 +334,7 @@ class SitemapController extends Controller
             $pImages = [];
             $seen = [];
             $title = $p->title ?? 'Custom Packaging Box';
-            $caption = !empty($p->alt_text) ? $p->alt_text : ($title . ' - The Rigid Boxes');
+            $caption = !empty($p->alt_text) ? $p->alt_text : ($title . ' - Direct Custom Boxes');
 
             $add = function(?string $img) use (&$pImages, &$seen, $baseUrl, $title, $caption) {
                 if ($loc = $this->resolveImageUrl($img, $baseUrl)) {
@@ -460,7 +450,7 @@ class SitemapController extends Controller
      */
     public function imagesXml()
     {
-        $baseUrl = $this->getBaseUrl();
+        $baseUrl = config('seo.origin');
         $allData = $this->getImageSitemapData($baseUrl);
 
         // Filter only URLs that contain one or more images

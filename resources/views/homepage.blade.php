@@ -2,14 +2,15 @@
 <html lang="en">
 
 <head>
+    @php
+        $pageMeta = \App\Helpers\SeoMetadata::forStatic('home', $settings['meta_title'] ?? null, $settings['meta_description'] ?? null);
+    @endphp
     <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
-    @include('components.canonical')
+    @include('components.canonical', $pageMeta)
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ !empty($settings['meta_title']) ? $settings['meta_title'] : 'Custom Printed Boxes' }}
-    </title>
-    <meta name="description"
-        content="{{ !empty($settings['meta_description']) ? $settings['meta_description'] : 'Custom printed rigid packaging boxes at wholesale rates. Premium luxury boxes for retail, cosmetic, and gift packaging.' }}">
+    <title>{{ $pageMeta['title'] }}</title>
+    <meta name="description" content="{{ $pageMeta['metaDescription'] }}">
     @if(!empty($settings['meta_keywords']))
         <meta name="keywords" content="{{ $settings['meta_keywords'] }}">
     @endif

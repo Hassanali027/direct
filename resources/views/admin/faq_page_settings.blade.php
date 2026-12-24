@@ -115,6 +115,13 @@
                 <label class="form-label">Meta Description</label>
                 <textarea name="faq_meta_description" class="form-input" rows="3" placeholder="Enter Meta Description">{{ old('faq_meta_description', $settings['faq_meta_description'] ?? '') }}</textarea>
             </div>
+
+            <div class="form-group">
+                <label class="form-label" for="faq_schema">Custom Schema JSON-LD</label>
+                <textarea class="form-input" id="faq_schema" name="faq_schema" rows="6">{{ old('faq_schema', $settings['faq_schema'] ?? '') }}</textarea>
+                <small>Leave blank for automatic schema. Custom JSON-LD replaces the automatic schema.</small>
+                @error('faq_schema')<div role="alert">{{ $message }}</div>@enderror
+            </div>
             
             <div class="form-group">
                 <label class="form-label">Meta Robots</label>

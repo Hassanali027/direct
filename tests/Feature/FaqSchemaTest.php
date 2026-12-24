@@ -66,7 +66,7 @@ class FaqSchemaTest extends TestCase
         $this->assertSame('How fast do you deliver?', $faqNodes[0]['mainEntity'][2]['name']);
     }
 
-    public function test_category_and_product_faqs_auto_generate_schema_even_with_custom_schema(): void
+    public function test_custom_category_schema_replaces_generated_schema_including_faq(): void
     {
         $customSchema = json_encode([
             '@context' => 'https://schema.org',
@@ -86,10 +86,8 @@ class FaqSchemaTest extends TestCase
         ])->render();
 
         $schemas = $this->extractSchemas($html);
-        $this->assertCount(2, $schemas);
+        $this->assertCount(1, $schemas);
         $this->assertSame('CollectionPage', $schemas[0]['@type'] ?? '');
-        $this->assertSame('FAQPage', $schemas[1]['@type'] ?? '');
-        $this->assertSame('Are rigid boxes customizable?', $schemas[1]['mainEntity'][0]['name']);
     }
 
     public function test_homepage_faqs_continue_to_auto_generate_faqpage_schema(): void

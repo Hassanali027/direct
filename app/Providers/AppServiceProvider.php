@@ -66,7 +66,7 @@ class AppServiceProvider extends ServiceProvider
 
                 // Load Global Settings for Header/Footer
                 $defaults = [
-                    'company_email' => '',
+                    'company_email' => config('mail.support_address'),
                     'company_phone' => '',
                     'company_address' => '4000 N Montrose Ave<br>550 Chicago, IL 60641',
                     'footer_categories' => [],
@@ -105,7 +105,7 @@ class AppServiceProvider extends ServiceProvider
             } catch (\Exception $e) {
                 $view->with('navCategories', []);
                 $view->with('siteSettings', array_merge([
-                    'company_email' => '',
+                    'company_email' => config('mail.support_address'),
                     'company_phone' => '',
                     'company_address' => '4000 N Montrose Ave<br>550 Chicago, IL 60641',
                     'footer_categories' => [],

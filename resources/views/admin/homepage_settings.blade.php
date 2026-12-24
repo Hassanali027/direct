@@ -176,7 +176,8 @@
                 <div class="field full">
                     <label for="schema">Homepage Schema JSON-LD</label>
                     <textarea id="schema" name="schema" rows="12" placeholder='{"@context":"https://schema.org","@type":"WebPage"}'>{{ old('schema', $settings['schema'] ?? '') }}</textarea>
-                    <small>Optional custom schema. Enter valid JSON-LD; it will be added to the homepage frontend.</small>
+                    <small>Leave blank for automatic schema. Custom JSON-LD replaces the automatic schema.</small>
+                    @error('schema')<div role="alert">{{ $message }}</div>@enderror
                 </div>
             </div>
         </div>

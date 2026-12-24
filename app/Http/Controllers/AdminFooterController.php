@@ -15,7 +15,7 @@ class AdminFooterController extends Controller
     public function getSettings(): array
     {
         $defaults = [
-            'company_email' => '',
+            'company_email' => config('mail.support_address'),
             'company_phone' => '',
             'company_address' => '4000 N Montrose Ave<br>550 Chicago, IL 60641',
             'footer_categories' => [],
@@ -89,7 +89,10 @@ class AdminFooterController extends Controller
         $request->validate([
             'company_email' => 'nullable|email|max:255',
             'company_phone' => 'nullable|string|max:100',
-            'company_address' => 'nullable|string',
+            'company_address' => 'required|string',
+            'company_latitude' => 'nullable|required_with:company_longitude|numeric|between:-90,90',
+            'company_longitude' => 'nullable|required_with:company_latitude|numeric|between:-180,180',
+            'company_opening_hours' => 'nullable|string|max:500',
             'footer_categories' => 'nullable|array',
             'footer_quick_links_names' => 'nullable|array',
             'footer_quick_links_urls' => 'nullable|array',
@@ -106,7 +109,10 @@ class AdminFooterController extends Controller
 
         $settings['company_email'] = $request->input('company_email') ?: '';
         $settings['company_phone'] = $request->input('company_phone') ?: '';
-        $settings['company_address'] = $request->input('company_address') ?: '';
+        $settings['company_address'] = $request->input('company_address');
+        $settings['company_latitude'] = $request->input('company_latitude');
+        $settings['company_longitude'] = $request->input('company_longitude');
+        $settings['company_opening_hours'] = $request->input('company_opening_hours');
         $settings['social_facebook'] = $request->input('social_facebook');
         $settings['social_twitter'] = $request->input('social_twitter');
         $settings['social_instagram'] = $request->input('social_instagram');

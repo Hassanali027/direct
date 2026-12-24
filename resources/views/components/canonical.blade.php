@@ -1,12 +1,5 @@
 @php
-    $canonicalPath = trim(request()->path(), '/');
-    if ($canonicalPath === '') {
-        $canonicalUrl = rtrim(url('/'), '/');
-    } elseif (strtolower($canonicalPath) === 'sitemap.xml') {
-        $canonicalUrl = rtrim(url('/sitemap.xml'), '/');
-    } else {
-        $canonicalUrl = rtrim(url('/' . $canonicalPath), '/') . '/';
-    }
+    $canonicalUrl = \App\Helpers\SeoMetadata::canonicalUrl(request()->path());
 
     $siteMetaName = 'Direct Custom Boxes';
     $pageAuthorName = $siteMetaName;
@@ -21,7 +14,8 @@
     $socialRecord = !empty($blog ?? null) ? (array) $blog : (!empty($product ?? null) ? (array) $product : (!empty($category ?? null) ? (array) $category : []));
     $socialTitle = trim((string) ($title ?? $socialRecord['meta_title'] ?? $socialRecord['title'] ?? ($author['title'] ?? null) ?? $siteMetaName)) ?: $siteMetaName;
     $socialDescriptionSource = $metaDescription ?? $socialRecord['meta_description'] ?? $socialRecord['excerpt'] ?? $socialRecord['description'] ?? $socialRecord['content'] ?? '';
-    $socialDescription = preg_replace('/\s+/', ' ', trim(strip_tags(html_entity_decode((string) $socialDescriptionSource))));
+    $socialTitle = \App\Helpers\SeoMetadata::text($socialTitle);
+    $socialDescription = \App\Helpers\SeoMetadata::text((string) $socialDescriptionSource);
     $socialDescription = $socialDescription ?: 'Custom rigid boxes and premium packaging solutions from Direct Custom Boxes.';
     $socialImagePath = $socialRecord['image'] ?? $socialRecord['hero_image'] ?? $socialRecord['banner_image'] ?? 'uploads/Home-Banner.webp';
     $socialImage = \Illuminate\Support\Str::startsWith($socialImagePath, ['http://', 'https://'])

@@ -5,9 +5,12 @@
 
     RewriteEngine On
 
-    # One address for the site: www.therigidboxes.com redirects to therigidboxes.com.
-    RewriteCond %{HTTP_HOST} ^www\.therigidboxes\.com$ [NC]
-    RewriteRule ^(.*)$ https://therigidboxes.com/$1 [R=301,L,NE]
+    # Redirect the www hostname to the canonical HTTPS domain.
+    RewriteCond %{HTTP_HOST} ^www\.directcustomboxes\.com(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteRule ^ https://directcustomboxes.com%{REQUEST_URI} [R=301,L,NE]
+    RewriteCond %{HTTP_HOST} ^www\.directcustomboxes\.com(?::[0-9]+)?$ [NC]
+    RewriteRule ^ https://directcustomboxes.com%{REQUEST_URI} [R=308,L,NE]
 
     # Remove /public from directly requested browser URLs.
     RewriteCond %{THE_REQUEST} \s/+public(?:[/?\s]) [NC]

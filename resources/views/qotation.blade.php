@@ -5,8 +5,8 @@
     preselected as the product.
 --}}
 @include('components.htmlboilerplate', [
-    'title' => 'Get Instant Quote',
-    'metaDescription' => 'Request your free custom quote for luxury rigid packaging boxes. Fast estimates & high quality custom boxes.',
+    'title' => config('seo.quote.title'),
+    'metaDescription' => config('seo.quote.description'),
     'homeDesign' => true,
 ])
 
@@ -46,7 +46,7 @@
             <div class="hv-wrap hv-quote-info__grid">
                 <div class="hv-quote-info__card">
                     <h2 class="hv-h3">Why Request a Quote?</h2>
-                    <p>No obligation. No pressure. Just a detailed proposal that helps you make an informed decision backed by 500+ successful brand partnerships.</p>
+                    <p>No obligation. No pressure. Just a detailed proposal that helps you make an informed decision backed by experience serving 1,000+ brands across industries.</p>
                 </div>
 
                 <div class="hv-quote-info__card">

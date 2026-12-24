@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
-    @include('components.canonical')
+    @include('components.canonical', \App\Helpers\SeoMetadata::forStatic('contact'))
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Contact Direct Custom Boxes for premium custom packaging solutions.">
-    <title>Contact Us</title>
+    <meta name="description" content="{{ config('seo.contact.description') }}">
+    <title>{{ config('seo.contact.title') }}</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Open+Sans:wght@300;400;600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -84,27 +84,6 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
 
 /* Remove conflicting duplicate styles - global padding set above */
 
-/* Preserve the compact two-column Figma composition on narrow landscape/tablet canvases. */
-@media (min-width: 481px) and (max-width: 600px) {
-    :root { --margin-sides: 20px; }
-    .contact-hero { padding: 5px 0 20px; }
-    .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 40px; align-items: start; }
-    .contact-intro { padding-top: 28px; }
-    .eyebrow { margin-bottom: 11px; font-size: 7px; letter-spacing: .18em; }
-    .contact-intro h1 { font-size: 16px; line-height: 1.18; }
-    .intro-copy { margin: 12px 0 17px; font-size: 7px; line-height: 1.6; }
-    .contact-details { gap: 16px 8px; }
-    .detail-item { gap: 7px; font-size: 7px; line-height: 1.35; }
-    .detail-item i { width: 10px; padding-top: 1px; font-size: 9px; } .detail-icon { width:10px; height:10px; margin-top:1px; }
-    .contact-form { padding: 12px 16px 11px; border-bottom-width: 5px; }
-    .contact-form label { margin-bottom: 3px; font-size: 6px; }
-    .contact-form label:not(:first-child) { margin-top: 6px; }
-    .contact-form input, .contact-form textarea { border-radius: 4px; font-size: 6px; }
-    .contact-form input { height: 19px; padding: 0 8px; }
-    .contact-form textarea { min-height: 43px; padding: 7px 8px; }
-    .contact-form button { width: 140px; height: 20px; margin-top: 13px; border-radius: 2px; font-size: 7px; }
-}
-
 @media (max-width: 480px) {
     .contact-hero { padding: 36px 0 28px; }
     .contact-grid { grid-template-columns: 1fr; gap: 38px; }
@@ -142,11 +121,6 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
     height: 10px;
 }
 .contact-form > * { position: relative; z-index: 1; }
-@media (min-width: 481px) and (max-width: 600px) {
-    .contact-form { --first-input-top: 22px; --first-input-left: 16px; }
-    .contact-form::before { right: -5px; bottom: -5px; width: 5px; }
-    .contact-form::after { bottom: -5px; height: 5px; }
-}
 @media (max-width: 480px) {
     .contact-form { --first-input-top: 44px; --first-input-left: 18px; }
 }
@@ -228,11 +202,11 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
 .map-section { padding-bottom:24px; }
 .faq-section { padding-bottom:32px; }
 
-/* Compact one-column mobile layout from the Contact Us design. */
-@media (max-width:480px) {
+/* Keep the contact form stacked and readable on phones and narrow landscape screens. */
+@media (max-width:600px) {
     :root { --margin-sides:20px; }
     .contact-hero { padding:40px 0; }
-    .contact-grid { grid-template-columns:1fr; gap:24px; padding-right:0; }
+    .contact-grid { grid-template-columns:minmax(0,1fr); gap:24px; }
     .contact-intro { padding-top:0; }
     .eyebrow { margin:0 0 20px; font-size:10px; line-height:12px; letter-spacing:1.5px; }
     .contact-intro h1 { width:auto; max-width:100%; font-size:24px; line-height:1.3; }
@@ -240,10 +214,11 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
     .mobile-copy-break { display:block; }
     .contact-details { grid-template-columns:1fr; row-gap:16px; column-gap:0; max-width:none; }
     .detail-item { gap:8px; color:#000; font-size:18px; font-weight:400; line-height:21.6px; }
+    .detail-item > span:last-child { min-width:0; overflow-wrap:anywhere; }
     .detail-icon { flex:0 0 25px; width:25px; height:25px; }
     .address-desktop { display:none; }
     .address-mobile { display:inline; }
-    .contact-form { width:calc(100% + 40px); max-width:none; margin:0 -20px; padding:18px 20px 20px; border-radius:0; }
+    .contact-form { width:auto; min-width:0; max-width:none; margin:0 calc(-1 * var(--margin-sides)); padding:18px var(--margin-sides) 20px; border-radius:0; }
     .contact-form label { margin-bottom:5px; font-size:12px; line-height:14px; }
     .contact-form label:not(:first-child) { margin-top:10px; }
     .contact-form input, .contact-form textarea { border-radius:4px; font-size:12px; }

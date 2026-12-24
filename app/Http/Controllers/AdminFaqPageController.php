@@ -13,8 +13,8 @@ class AdminFaqPageController extends Controller
         $defaults = [
             'faq_page_title' => 'Frequently Asked Questions',
             'faq_page_slug' => 'frequently-asked-questions',
-            'faq_meta_title' => '',
-            'faq_meta_description' => '',
+            'faq_meta_title' => config('seo.faq.title'),
+            'faq_meta_description' => config('seo.faq.description'),
             'faq_meta_keywords' => '',
             'faq_robots' => 'index,follow',
             'faq_page_sections' => []
@@ -62,6 +62,11 @@ class AdminFaqPageController extends Controller
             'faq_meta_description' => 'nullable|string',
             'faq_meta_keywords' => 'nullable|string|max:255',
             'faq_robots' => 'nullable|string|max:50',
+            'faq_schema' => ['nullable', 'string', function ($attribute, $value, $fail) {
+                if (\App\Support\ManualSchema::parse($value) === null) {
+                    $fail('Enter valid JSON-LD. You can paste JSON or a JSON-LD script.');
+                }
+            }],
             'headings' => 'nullable|array',
             'questions' => 'nullable|array',
             'answers' => 'nullable|array',
@@ -74,6 +79,7 @@ class AdminFaqPageController extends Controller
         $settings['faq_meta_description'] = $request->input('faq_meta_description');
         $settings['faq_meta_keywords'] = $request->input('faq_meta_keywords');
         $settings['faq_robots'] = $request->input('faq_robots', 'index,follow');
+        $settings['faq_schema'] = $request->input('faq_schema');
 
         // Reconstruct the sections JSON
         $sections = [];

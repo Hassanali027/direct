@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    @php
+        $title = isset($title) ? \App\Helpers\SeoMetadata::text($title) : null;
+        $metaDescription = isset($metaDescription) ? \App\Helpers\SeoMetadata::text($metaDescription) : null;
+    @endphp
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @if (!empty($preloadHeroDesktop) && !empty($preloadHeroMobile))

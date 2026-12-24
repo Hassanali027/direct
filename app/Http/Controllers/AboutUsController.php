@@ -14,11 +14,13 @@ class AboutUsController extends Controller
             $settings[$row->field_key] = $row->value;
         }
 
-        $title = $settings['about_meta_title'] ?? ($settings['about_page_title'] ?? 'About Us');
-        $metaDescription = $settings['about_meta_description'] ?? '';
+        $metadata = \App\Helpers\SeoMetadata::forStatic('about', $settings['about_meta_title'] ?? null, $settings['about_meta_description'] ?? null);
+        ['title' => $title, 'metaDescription' => $metaDescription] = $metadata;
         $metaKeywords = $settings['about_meta_keywords'] ?? '';
         $robots = $settings['about_robots'] ?? 'index,follow';
 
-        return view('aboutUs', compact('title', 'metaDescription', 'metaKeywords', 'robots'));
+        $schema = $settings['about_schema'] ?? null;
+
+        return view('aboutUs', compact('title', 'metaDescription', 'metaKeywords', 'robots', 'schema'));
     }
 }

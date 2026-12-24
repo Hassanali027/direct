@@ -1,14 +1,6 @@
-
 @php
-    $schemaSiteUrl = rtrim(url('/'), '/');
-    $schemaPath = trim(request()->path(), '/');
-    $schemaPageUrl = $canonicalUrl ?? (
-        $schemaPath === ''
-            ? $schemaSiteUrl
-            : (strtolower($schemaPath) === 'sitemap.xml'
-                ? rtrim(url('/sitemap.xml'), '/')
-                : rtrim(url('/' . $schemaPath), '/') . '/')
-    );
+    $schemaSiteUrl = \App\Helpers\SeoMetadata::canonicalUrl('/');
+    $schemaPageUrl = $canonicalUrl ?? \App\Helpers\SeoMetadata::canonicalUrl(request()->path());
     $schemaLogo = \App\Helpers\ImageAssets::url('images/direct-custom-boxes.png');
     $schemaSettings = $siteSettings ?? [];
 
@@ -52,39 +44,53 @@
         ?? ($schemaBlog['meta_description'] ?? $schemaBlog['excerpt'] ?? null)
         ?? (($settings ?? [])['meta_description'] ?? null)
         ?? 'Custom rigid boxes and premium packaging solutions designed for brands and products.';
-    $schemaPageDescription = trim(strip_tags((string) $schemaPageDescription));
+    $schemaPageName = \App\Helpers\SeoMetadata::text($schemaPageName);
+    $schemaPageDescription = \App\Helpers\SeoMetadata::text($schemaPageDescription);
 
-    $schemaAddress = trim(preg_replace('/\s+/', ' ', strip_tags(str_replace(
-        ['<br>', '<br/>', '<br />'],
-        ' ',
-        $schemaSettings['company_address'] ?? ''
-    ))));
-
-    $schemaOrganizationId = $schemaSiteUrl . '#organization';
     $schemaBusinessId = $schemaSiteUrl . '#localbusiness';
-    $schemaWebsiteId = $schemaSiteUrl . '#website';
-    $schemaWebPageId = $schemaPageUrl . '#webpage';
 
     $schemaGraph = [];
-    // LocalBusiness schema belongs to site and commerce pages, not individual blog posts.
     if (empty($schemaBlog)) {
-        $schemaGraph[] = [
+        $schemaAddress = \App\Helpers\SeoMetadata::text(
+            preg_replace('~<br\s*/?>~i', ' ', $schemaSettings['company_address'] ?? '')
+        );
+        $schemaSocialProfiles = collect($schemaSettings)
+            ->filter(fn ($value, $key) => str_starts_with($key, 'social_')
+                && is_string($value)
+                && in_array(parse_url($value, PHP_URL_SCHEME), ['https', 'http'], true)
+                && filter_var($value, FILTER_VALIDATE_URL))
+            ->unique()
+            ->values()
+            ->all();
+        $schemaLatitude = $schemaSettings['company_latitude'] ?? null;
+        $schemaLongitude = $schemaSettings['company_longitude'] ?? null;
+        $schemaOpeningHours = preg_split('/\R/u', trim($schemaSettings['company_opening_hours'] ?? ''));
+        $schemaOpeningHours = array_values(array_filter(array_map('trim', $schemaOpeningHours)));
+        $schemaHeroImage = ($settings ?? [])['hero_image'] ?? null;
+
+        $schemaGraph[] = array_filter([
             '@type' => 'LocalBusiness',
             '@id' => $schemaBusinessId,
             'name' => 'Direct Custom Boxes',
+            'alternateName' => 'DirectCustomBoxes',
             'url' => $schemaSiteUrl,
             'logo' => $schemaLogo,
-            'image' => \App\Helpers\ImageAssets::url('uploads/Home-Banner.webp'),
-            'description' => 'Custom rigid boxes and premium packaging solutions for businesses.',
-            'telephone' => $schemaSettings['company_phone'] ?? '',
-            'email' => $schemaSettings['company_email'] ?? '',
-            'priceRange' => '$$',
-            'address' => [
+            'image' => $schemaImageUrl($schemaHeroImage ?: 'uploads/Home-Banner.webp'),
+            'email' => $schemaSettings['company_email'] ?? null,
+            'description' => 'Direct Custom Boxes is a custom packaging manufacturer offering personalized boxes in custom sizes, materials, styles, printing and finishes with no minimum order requirement, free design support and free delivery.',
+            'telephone' => $schemaSettings['company_phone'] ?? null,
+            'address' => $schemaAddress === '' ? null : [
                 '@type' => 'PostalAddress',
                 'streetAddress' => $schemaAddress,
-                'addressCountry' => 'US',
             ],
-        ];
+            'sameAs' => $schemaSocialProfiles,
+            'geo' => is_numeric($schemaLatitude) && is_numeric($schemaLongitude) ? [
+                '@type' => 'GeoCoordinates',
+                'latitude' => (float) $schemaLatitude,
+                'longitude' => (float) $schemaLongitude,
+            ] : null,
+            'openingHours' => $schemaOpeningHours,
+        ], fn ($value) => $value !== null && $value !== '' && $value !== []);
     }
 
     $schemaWebPageType = 'WebPage';
@@ -137,29 +143,23 @@
         $schemaGraph[] = [
             '@type' => 'FAQPage',
             '@id' => $schemaPageUrl . '#faq',
+            'url' => $schemaPageUrl,
             'mainEntity' => $schemaFaqEntities,
         ];
     }
 
     if (!empty($schemaCategory) && !empty($products)) {
         $schemaListItems = collect($products)
-            ->take(20)
-            ->map(function ($row, $index) {
-                $row = (array) $row;
-                $slug = trim($row['slug'] ?? '', '/');
-                if ($slug === '') {
-                    return null;
-                }
-                $itemUrl = url('/' . $slug) . '/';
-                return [
-                    '@type' => 'ListItem',
-                    'position' => $index + 1,
-                    'name' => trim(strip_tags($row['title'] ?? '')),
-                    'url' => $itemUrl,
-                ];
-            })
-            ->filter()
+            ->map(fn ($row) => (array) $row)
+            ->filter(fn ($row) => !empty($row['slug']) && !empty($row['title']))
+            ->unique('slug')
             ->values()
+            ->map(fn ($row, $index) => [
+                '@type' => 'ListItem',
+                'position' => $index + 1,
+                'name' => \App\Helpers\SeoMetadata::text($row['title']),
+                'url' => \App\Helpers\SeoMetadata::canonicalUrl($row['slug']),
+            ])
             ->all();
 
         if (!empty($schemaListItems)) {
@@ -178,6 +178,34 @@
         }
     }
 
+    if (!empty($schemaCategory) || !empty($schemaProduct)) {
+        $schemaCrumbs = [
+            ['name' => 'Home', 'item' => $schemaSiteUrl],
+        ];
+
+        if (!empty($schemaProduct) && !empty($catHasPage)) {
+            $schemaCrumbs[] = [
+                'name' => $productCategory->title,
+                'item' => \App\Helpers\SeoMetadata::canonicalUrl($productCategory->slug),
+            ];
+        }
+
+        $schemaCrumbs[] = [
+            'name' => $schemaProduct['title'] ?? $schemaCategory['title'] ?? $schemaPageName,
+            'item' => $schemaPageUrl,
+        ];
+
+        $schemaGraph[] = [
+            '@type' => 'BreadcrumbList',
+            '@id' => $schemaPageUrl . '#breadcrumb',
+            'itemListElement' => array_map(
+                fn ($crumb, $index) => ['@type' => 'ListItem', 'position' => $index + 1] + $crumb,
+                $schemaCrumbs,
+                array_keys($schemaCrumbs)
+            ),
+        ];
+    }
+
     if (!empty($schemaProduct)) {
         // Same images and order as the product page.
         $schemaProductImages = array_filter(array_map(
@@ -191,12 +219,12 @@
             'name' => $schemaProduct['title'] ?? $schemaPageName,
             'url' => $schemaPageUrl,
             'image' => array_values(array_unique($schemaProductImages)),
-            'description' => trim(strip_tags(
+            'description' => \App\Helpers\SeoMetadata::text(
                 $schemaProduct['meta_description']
                 ?? $schemaProduct['long_description']
                 ?? $schemaProduct['description']
                 ?? ''
-            )),
+            ),
             'sku' => \App\Support\ProductSchema::sku($schemaProduct),
             'brand' => [
                 '@type' => 'Brand',
@@ -215,13 +243,13 @@
         $schemaGraph[] = array_filter([
             '@type' => 'BlogPosting',
             '@id' => $schemaPageUrl . '#article',
-            'headline' => $schemaBlog['title'] ?? $schemaPageName,
-            'description' => trim(strip_tags(
+            'headline' => \App\Helpers\SeoMetadata::text($schemaBlog['title'] ?? $schemaPageName),
+            'description' => \App\Helpers\SeoMetadata::text(
                 $schemaBlog['meta_description']
                 ?? $schemaBlog['excerpt']
                 ?? $schemaBlog['content']
                 ?? ''
-            )),
+            ),
             'image' => $schemaImageUrl($schemaBlog['image'] ?? null),
             'datePublished' => $schemaBlog['publish_date'] ?? $schemaBlog['created_at'] ?? null,
             'dateModified' => $schemaBlog['updated_at'] ?? $schemaBlog['publish_date'] ?? null,
@@ -246,84 +274,28 @@
             'name' => $schemaAuthor['title'] ?? $schemaPageName,
             'url' => $schemaPageUrl,
             'image' => $schemaImageUrl($schemaAuthor['image'] ?? null),
-            'description' => trim(strip_tags($schemaAuthor['description'] ?? '')),
+            'description' => \App\Helpers\SeoMetadata::text($schemaAuthor['description'] ?? ''),
             'worksFor' => ['@id' => $schemaBusinessId],
         ], fn ($value) => $value !== null && $value !== '');
     }
 
-    $schemaCustomRaw = $schemaProduct['schema']
+    $schemaCustomPayload = \App\Support\ManualSchema::parse(
+        $schemaProduct['schema']
         ?? $schemaCategory['schema']
         ?? $schemaBlog['schema']
+        ?? ($page['schema'] ?? null)
         ?? (($settings ?? [])['schema'] ?? null)
-        ?? ($schema ?? null);
-    $schemaCustomPayload = null;
+        ?? ($schema ?? null)
+    );
 
-    if (is_array($schemaCustomRaw)) {
-        $schemaCustomPayload = $schemaCustomRaw;
-    } elseif (is_string($schemaCustomRaw) && trim($schemaCustomRaw) !== '') {
-        $schemaCustomDecoded = json_decode($schemaCustomRaw, true);
-        if (json_last_error() === JSON_ERROR_NONE && is_array($schemaCustomDecoded)) {
-            $schemaCustomPayload = $schemaCustomDecoded;
-        }
-    }
-
-    // A custom schema replaces the generated schema for this page entirely.
-    // If it is removed, the generated defaults below are rendered again.
-    if ($schemaCustomPayload !== null) {
-        $schemaGraph = [];
-    }
-
-    // Exception: FAQs added separately in admin are still output even when
-    // a custom schema is pasted, unless that custom schema already has a FAQPage.
-    $schemaProductFaqPayload = null;
-    if (
-        $schemaCustomPayload !== null
-        && !empty($schemaFaqEntities)
-        && stripos(json_encode($schemaCustomPayload), 'FAQPage') === false
-    ) {
-        $schemaProductFaqPayload = [
-            '@context' => 'https://schema.org',
-            '@type' => 'FAQPage',
-            '@id' => $schemaPageUrl . '#faq',
-            'mainEntity' => $schemaFaqEntities,
-        ];
-    }
-
-    if (!empty($schemaProduct)) {
-        $allowedProductSchemas = ['Product', 'FAQPage'];
-        $schemaGraph = array_values(array_filter(
-            $schemaGraph,
-            fn ($node) => in_array($node['@type'] ?? null, $allowedProductSchemas, true)
-        ));
-    }
-
-    $schemaPayload = [
+    $schemaPayload = $schemaCustomPayload ?? [
         '@context' => 'https://schema.org',
         '@graph' => $schemaGraph,
     ];
 @endphp
-@if($schemaCustomPayload === null)
 <script type="application/ld+json">
 {!! json_encode(
     $schemaPayload,
-    JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+    JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG
 ) !!}
 </script>
-@endif
-@if($schemaCustomPayload !== null)
-<script type="application/ld+json">
-{!! json_encode(
-    $schemaCustomPayload,
-    JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-) !!}
-</script>
-@endif
-
-@if($schemaProductFaqPayload !== null)
-<script type="application/ld+json">
-{!! json_encode(
-    $schemaProductFaqPayload,
-    JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-) !!}
-</script>
-@endif

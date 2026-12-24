@@ -2,11 +2,11 @@
 <html lang="en">
 <head>
     <link rel="icon" href="{{ \App\Helpers\ImageAssets::url('images/favicon-direct-custom-boxes.png') }}" type="image/png">
-    @include('components.canonical')
+    @include('components.canonical', \App\Helpers\SeoMetadata::forStatic('sitemap'))
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sitemap | Direct Custom Boxes Custom Packaging</title>
-    <meta name="description" content="Browse the full sitemap of Direct Custom Boxes to find custom packaging categories, product boxes, blog posts and resources in one place.">
+    <title>{{ config('seo.sitemap.title') }}</title>
+    <meta name="description" content="{{ config('seo.sitemap.description') }}">
     <meta name="robots" content="index,follow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

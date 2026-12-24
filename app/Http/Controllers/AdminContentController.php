@@ -171,7 +171,7 @@ class AdminContentController extends Controller
         }
 
         if ($request->filled('schema')) {
-            $normalizedSchema = $this->normalizeSchemaInput($request->input('schema'));
+            $normalizedSchema = \App\Support\ManualSchema::parse($request->input('schema'));
 
             if ($normalizedSchema === null) {
                 return back()
@@ -179,7 +179,7 @@ class AdminContentController extends Controller
                     ->withErrors(['schema' => 'Enter valid JSON-LD. You may paste one schema, an array of schemas, or multiple complete JSON objects.']);
             }
 
-            $request->merge(['schema' => $normalizedSchema]);
+            $request->merge(['schema' => json_encode($normalizedSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE)]);
         }
         $table = ['products'=>'admin_products','categories'=>'admin_categories','blogs'=>'admin_blogs','pages'=>'admin_pages','authors'=>'admin_authors'][$module];
         $columns = [
@@ -335,35 +335,6 @@ class AdminContentController extends Controller
             'images' => json_encode(array_values(array_unique($gallery))),
             'image_details' => $details ? json_encode($details, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) : null,
         ];
-    }
-
-    /**
-     * Store Schema JSON-LD in a single valid JSON value. This also accepts
-     * multiple complete objects pasted together from a schema testing tool.
-     */
-    private function normalizeSchemaInput(string $schema): ?string
-    {
-        $schema = trim($schema);
-
-        if ($schema === '') {
-            return '';
-        }
-
-        $decoded = json_decode($schema, true);
-        if (json_last_error() === JSON_ERROR_NONE && is_array($decoded)) {
-            return json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
-        }
-
-        // Some tools copy multiple JSON-LD scripts as consecutive root objects.
-        // Convert `}{` between those documents into an array boundary.
-        $combined = '[' . preg_replace('/}\s*{/', '},{', $schema) . ']';
-        $decoded = json_decode($combined, true);
-
-        if (json_last_error() !== JSON_ERROR_NONE || !is_array($decoded) || $decoded === []) {
-            return null;
-        }
-
-        return json_encode($decoded, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }
 
     public function destroy(string $module, string $id)
