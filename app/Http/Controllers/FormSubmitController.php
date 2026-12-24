@@ -8,7 +8,6 @@ use Illuminate\Support\Facades\DB;
 use App\Mail\ContactFormMail;
 use App\Mail\QuoteFormMail;
 use App\Mail\NewsletterMail;
-use App\Mail\CustomerQuoteConfirmationMail;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use App\Helpers\SpamDetector;
@@ -17,7 +16,8 @@ use Illuminate\Validation\ValidationException;
 
 class FormSubmitController extends Controller
 {
-    private $adminEmail = 'quote@therigidboxes.com';
+    // Every form (contact, quote, newsletter) is delivered to this inbox.
+    private $adminEmail = 'quote@directcustomboxes.com';
 
     // Letters (any language), spaces, apostrophes, hyphens and dots.
     private const NAME_RULE = 'regex:/^[\pL\s\'\-.]+$/u';
@@ -107,8 +107,8 @@ class FormSubmitController extends Controller
             'phone' => ['required', 'string', 'max:20', self::PHONE_RULE],
             'company_name' => 'nullable|string|max:255',
             'website' => 'nullable|string|max:255',
-            // Only the Request-a-Quote page and the product sample-kit form
-            // show this field; when a form sends it, it must be filled in.
+            // Not every quote form shows this field; when a form sends it,
+            // it must be filled in.
             'physical_address' => 'sometimes|required|string|max:255',
             'width' => 'required|string|max:255',
             'length' => 'required|string|max:255',
@@ -169,19 +169,6 @@ class FormSubmitController extends Controller
                 Log::info('Admin Quote Form Mail Sent Successfully');
             } catch (\Exception $e) {
                 Log::error('Admin Quote Form Mail Failed: ' . $e->getMessage());
-            }
-
-            // Send confirmation email copy to customer from support@therigidboxes.com
-            if (!empty($validated['email']) && filter_var($validated['email'], FILTER_VALIDATE_EMAIL)) {
-                try {
-                    $refCode = 'RB-' . strtoupper(substr(uniqid(), -6));
-                    $validated['ref_code'] = $refCode;
-                    Mail::to($validated['email'], $validated['name'] ?: 'Customer')
-                        ->send(new CustomerQuoteConfirmationMail($validated));
-                    Log::info('Customer Quote Confirmation Sent Successfully to: ' . $validated['email']);
-                } catch (\Exception $custEx) {
-                    Log::error('Customer Quote Confirmation Mail Failed: ' . $custEx->getMessage());
-                }
             }
         }
 

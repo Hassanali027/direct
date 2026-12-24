@@ -3,6 +3,11 @@
     Posts to the same /submit-quote route with the same field names as
     components/customquote, so the backend, emails and the footer's AJAX
     handler work unchanged.
+
+    Used by the home, category and Request a Quote pages. Optional values:
+      $quoteSource   page name shown in the admin email
+      $quoteProduct  product already chosen in the picker
+      $quoteSearched search text that had no match; shows a note above the form
 --}}
 <section class="hv-quote" id="get-quote">
     <div class="hv-wrap hv-quote__grid">
@@ -42,9 +47,12 @@
         </div>
 
         <div class="hv-quote__card">
+            @if (!empty($quoteSearched))
+                <p class="hv-quote__note">We don't currently list <strong>"{{ $quoteSearched }}"</strong> on our website, but we can manufacture it to your requirements. Submit your specifications below to request a custom quote.</p>
+            @endif
             <form action="{{ url('/submit-quote') }}" method="POST" enctype="multipart/form-data" class="hv-quote__form">
                 @csrf
-                <input type="hidden" name="source" value="{{ request()->path() === '/' ? 'Homepage' : 'Category Page' }}">
+                <input type="hidden" name="source" value="{{ $quoteSource ?? (request()->path() === '/' ? 'Homepage' : 'Category Page') }}">
 
                 <div class="hv-form-row hv-form-row--2">
                     <label class="hv-field">
@@ -64,7 +72,7 @@
                     </label>
                     <div class="hv-field">
                         <span>Product *</span>
-                        @include('components.searchable-product-select', ['name' => 'box_style', 'id' => 'home-quote-product', 'placeholder' => 'Select Product'])
+                        @include('components.searchable-product-select', ['name' => 'box_style', 'id' => 'home-quote-product', 'placeholder' => 'Select Product', 'selected' => $quoteProduct ?? ''])
                     </div>
                     <label class="hv-field">
                         <span>Quantity *</span>

@@ -1602,3 +1602,53 @@
     .home-v2 .main-footer .container { padding-left: 16px; padding-right: 16px; }
     .home-v2 .hv-cycle { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   REQUEST A QUOTE PAGE (uses the home quote form above)
+   ========================================================================== */
+.home-v2 .hv-quote-hero { background: var(--hv-teal); padding: 36px 0 40px; }
+.home-v2 .hv-quote-hero .hv-crumbs { margin-bottom: 18px; }
+.home-v2 .hv-quote-hero .hv-hero__title { font-size: 42px; margin-bottom: 12px; }
+.home-v2 .hv-quote-hero .hv-hero__text { margin-bottom: 0; }
+
+.home-v2 .hv-quote__note,
+.home-v2 .hv-quote__success {
+    margin: 0 0 24px;
+    padding: 14px 16px;
+    border-left: 4px solid var(--hv-teal);
+    border-radius: 4px;
+    background: #EAF3F5;
+    color: #111;
+    font-size: 15px;
+    line-height: 1.6;
+}
+
+.home-v2 .hv-quote__success { margin: 24px 0 0; border-color: #2e7d32; background: #E8F5E9; }
+
+.home-v2 .hv-quote-info { padding: 20px 0 60px; }
+
+.home-v2 .hv-quote-info__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 22px;
+}
+
+.home-v2 .hv-quote-info__card {
+    padding: 26px 26px 24px;
+    border: 1px solid #D5E2E5;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.home-v2 .hv-quote-info__card .hv-h3 { font-size: 21px; margin-bottom: 12px; }
+.home-v2 .hv-quote-info__card p,
+.home-v2 .hv-quote-info__card li { margin: 0 0 8px; color: #222; font-size: 15px; line-height: 1.6; }
+.home-v2 .hv-quote-info__card ol { margin: 0; padding-left: 20px; }
+.home-v2 .hv-quote-info__card li::marker { color: var(--hv-orange); font-weight: 700; }
+.home-v2 .hv-quote-info__card a { color: var(--hv-teal); font-weight: 600; overflow-wrap: anywhere; }
+
+@media (max-width: 768px) {
+    .home-v2 .hv-quote-hero { padding: 24px 0 28px; }
+    .home-v2 .hv-quote-hero .hv-hero__title { font-size: 30px; }
+    .home-v2 .hv-quote-info { padding: 8px 0 40px; }
+}
