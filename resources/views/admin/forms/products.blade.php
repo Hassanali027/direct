@@ -216,27 +216,85 @@
                 <label>Long Description</label>
                 <textarea name="long_description" style="min-height:220px">{{ $v('long_description') }}</textarea>
             </div>
-            <div class="field">
-                <label>Image Alt Text</label>
+            <div class="field full">
+                <label>Default Image Alt Text</label>
                 <input name="alt_text" value="{{ $v('alt_text') }}">
+                <small>Used on product cards, and for any image below that has no alt text of its own.</small>
             </div>
-            <div class="field">
-                <label>Product Gallery</label>
-                @if($editing && !empty($item['images']))
-                    @php $imgs = is_string($item['images']) ? json_decode($item['images'], true) : $item['images']; @endphp
-                    @if(is_array($imgs))
-                        <div style="display:flex; gap:8px; margin-bottom:8px; flex-wrap:wrap">
-                            @foreach($imgs as $img)
-                                <div class="gallery-image-wrapper" style="position:relative; display:inline-block;">
-                                    <img src="{{ $resolveImg($img) }}" style="height:60px; border-radius:4px; border:1px solid #ddd; display:block;">
-                                    <span onclick="removeGalleryImage(this, '{{ addslashes($img) }}')" style="position:absolute; top:-6px; right:-6px; background:#e74c3c; color:white; border-radius:50%; width:18px; height:18px; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:bold; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,0.3); line-height:1;" title="Remove Image">&times;</span>
+            <div class="field full">
+                <label>Product Page Images</label>
+                <small>Pick the order: 1 is shown first on the product page, then 2, 3 and so on. Alt text describes the image for Google and screen readers; the caption is shown under the image.</small>
+
+                @php
+                    $imageRows = \App\Support\ProductImages::forProduct($item ?? []);
+                    $imageRows = array_map(fn($row) => $row + ['key' => $row['in_gallery'] ? 'path:' . $row['raw'] : 'featured'], $imageRows);
+                    // After a validation error keep what was typed, in the chosen order.
+                    // (New files have to be chosen again: browsers do not resend them.)
+                    if (is_array(old('image_key'))) {
+                        $rowsByKey = array_column($imageRows, null, 'key');
+                        $imageRows = [];
+                        foreach (old('image_key') as $oldIndex => $oldKey) {
+                            if (isset($rowsByKey[$oldKey])) {
+                                $imageRows[] = array_merge($rowsByKey[$oldKey], ['alt' => old('image_alt.' . $oldIndex), 'caption' => old('image_caption.' . $oldIndex)]);
+                            }
+                        }
+                    }
+                @endphp
+                <div class="pimg-list" id="productImageList">
+                    @foreach($imageRows as $row)
+                        <div class="pimg" data-featured="{{ $row['featured'] ? '1' : '0' }}">
+                            <input type="hidden" name="image_key[]" value="{{ $row['key'] }}">
+                            <div class="pimg-thumb"><img src="{{ \App\Helpers\ImageAssets::url($row['path']) }}?v={{ @filemtime(public_path($row['path'])) ?: 1 }}" alt=""></div>
+                            <div class="pimg-fields">
+                                <div class="pimg-top">
+                                    <label>Order <select class="pimg-order" aria-label="Image order"></select></label>
+                                    <span class="pimg-badge" @if(!$row['featured']) hidden @endif>Featured Image</span>
+                                    @if($row['in_gallery'])
+                                        <button type="button" class="pimg-remove">Remove</button>
+                                    @endif
                                 </div>
-                            @endforeach
+                                <label>Alt text <input name="image_alt[]" maxlength="255" value="{{ $row['alt'] }}" placeholder="e.g. Rigid gift box with gold foil logo"></label>
+                                <label>Caption <input name="image_caption[]" maxlength="500" value="{{ $row['caption'] }}" placeholder="Shown under the image (optional)"></label>
+                            </div>
                         </div>
-                    @endif
-                @endif
-                <input type="hidden" name="existing_images" value="{{ json_encode($imgs ?? []) }}">
-                <input type="file" name="images[]" accept="image/*" multiple>
+                    @endforeach
+                </div>
+                <template id="productImageTemplate">
+                    <div class="pimg" data-featured="0">
+                        <input type="hidden" name="image_key[]" value="">
+                        <div class="pimg-thumb"><img src="" alt=""></div>
+                        <div class="pimg-fields">
+                            <div class="pimg-top">
+                                <label>Order <select class="pimg-order" aria-label="Image order"></select></label>
+                                <span class="pimg-badge" hidden>Featured Image</span>
+                                <span class="pimg-new">New</span>
+                                <button type="button" class="pimg-remove">Remove</button>
+                            </div>
+                            <label>Alt text <input name="image_alt[]" maxlength="255" placeholder="e.g. Rigid gift box with gold foil logo"></label>
+                            <label>Caption <input name="image_caption[]" maxlength="500" placeholder="Shown under the image (optional)"></label>
+                        </div>
+                    </div>
+                </template>
+
+                <label for="productGalleryInput" style="margin-top:8px;">Add images</label>
+                <input type="file" id="productGalleryInput" name="images[]" accept="image/*" multiple>
+                <small>You can choose several at once. Changes are saved with the Save button.</small>
+
+                <style>
+                    .pimg-list { display:grid; grid-template-columns:repeat(auto-fill, minmax(min(420px, 100%), 1fr)); gap:14px; }
+                    .pimg { display:flex; gap:14px; padding:12px; border:1px solid var(--line, #d1d5db); border-radius:10px; background:#fff; }
+                    .pimg-thumb { flex:0 0 110px; height:110px; border-radius:8px; background:#f3f4f6; overflow:hidden; }
+                    .pimg-thumb img { width:100%; height:100%; object-fit:cover; display:block; }
+                    .pimg-fields { flex:1; min-width:0; display:grid; gap:8px; }
+                    .pimg-fields label { display:block; font-size:13px; }
+                    .pimg-fields label > input { width:100%; margin-top:4px; }
+                    .pimg-top { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+                    .pimg-top label { display:flex; align-items:center; gap:8px; }
+                    .pimg-top select { width:auto; min-width:70px; padding:6px 10px; }
+                    .pimg-badge, .pimg-new { padding:3px 8px; border-radius:6px; background:var(--soft, #eaf3f5); color:var(--primary, #0F4C5C); font-size:12px; font-weight:700; }
+                    .pimg-badge[hidden] { display:none; }
+                    .pimg-remove { margin-left:auto; border:0; background:none; color:#c0392b; font-size:13px; font-weight:700; cursor:pointer; }
+                </style>
             </div>
         </div>
     </div>
@@ -303,12 +361,13 @@
             <div class="field full">
                 <label>Schema JSON-LD</label>
                 <textarea name="schema" placeholder='{"@context":"https://schema.org"}'>{{ $v('schema') }}</textarea>
+                <small>Leave empty to generate the product schema automatically. A custom schema takes priority.</small>
             </div>
         </div>
     </div>
 
     <div class="section">
-        <h3>⭐ Schema Rating, Reviews &amp; Price <small style="font-weight:400; color:var(--muted, #6b7280);">(signs like $ are added automatically into the schema)</small></h3>
+        <h3>Schema Rating, Reviews, Prices &amp; SKU</h3>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
             <div class="field">
                 <label>Rating Value (★)</label>
@@ -319,13 +378,21 @@
                 <div class="schema-prefix-input"><span>💬</span><input name="review_count" value="{{ $v('review_count') }}" placeholder="27" inputmode="numeric"></div>
             </div>
             <div class="field">
-                <label>Price (USD $)</label>
-                <div class="schema-prefix-input"><span>$</span><input name="price" value="{{ $v('price') }}" placeholder="0.17" inputmode="decimal"></div>
+                <label>Regular Price (USD $)</label>
+                <div class="schema-prefix-input"><span>$</span><input name="price" value="{{ $v('price') }}" placeholder="0.25" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+                <label>Sale Price (USD $)</label>
+                <div class="schema-prefix-input"><span>$</span><input name="sale_price" value="{{ $v('sale_price') }}" placeholder="0.10" inputmode="decimal"></div>
+            </div>
+            <div class="field">
+                <label>SKU</label>
+                <input name="sku" maxlength="100" value="{{ $v('sku') }}" placeholder="{{ $editing ? \App\Support\ProductSchema::defaultSku($item['id']) : 'Made automatically' }}">
             </div>
         </div>
         <small style="display:block; margin-top:10px; color:var(--muted, #6b7280);">
-            Rating and Review Count appear in the product schema only when both are filled. Price adds the offer (price, shipping and returns). Leave empty to skip.
-            A product with its own Schema JSON-LD above uses that schema instead.
+            Enter both rating and review count to include the rating. Prices are optional: with both filled in, the regular price is shown as crossed out and the sale price as the current one.
+            If SKU is empty, one is made from the product number. These values are used in the automatic schema; a custom schema takes priority.
         </small>
         <style>
             .schema-prefix-input { display:flex; align-items:stretch; }
@@ -426,18 +493,102 @@
         updateMultiselectDisplay(containerId);
     }
 
-    function removeGalleryImage(btn, imgPath) {
-        if (!confirm('Are you sure you want to remove this image?')) return;
-        const wrapper = btn.closest('.gallery-image-wrapper');
-        const input = document.querySelector('input[name="existing_images"]');
-        if (input && wrapper) {
-            let existing = [];
-            try { existing = JSON.parse(input.value); } catch(e) {}
-            existing = existing.filter(img => img !== imgPath);
-            input.value = JSON.stringify(existing);
-            wrapper.remove();
+    /* Product page images: order, alt text and caption per image. The rows are
+       sent in the order they appear here; new files keep the same order. */
+    const productImages = (function () {
+        const list = document.getElementById('productImageList');
+        const template = document.getElementById('productImageTemplate');
+        const galleryInput = document.getElementById('productGalleryInput');
+        const featuredInput = document.querySelector('input[type="file"][name="image"]');
+        const files = new Map();
+
+        const cards = () => Array.from(list.querySelectorAll('.pimg'));
+        const keyOf = (card) => card.querySelector('input[name="image_key[]"]');
+        const featuredCard = () => cards().find((card) => keyOf(card).value === 'featured');
+
+        function refresh() {
+            const all = cards();
+            const upload = new DataTransfer();
+            all.forEach((card, index) => {
+                const select = card.querySelector('.pimg-order');
+                select.innerHTML = all.map((_, i) => '<option value="' + i + '">' + (i + 1) + '</option>').join('');
+                select.value = String(index);
+                if (files.has(card)) {
+                    keyOf(card).value = 'new:' + upload.items.length;
+                    upload.items.add(files.get(card));
+                }
+            });
+            galleryInput.files = upload.files;
         }
-    }
+
+        function addCard(file, first) {
+            const card = template.content.firstElementChild.cloneNode(true);
+            card.querySelector('img').src = URL.createObjectURL(file);
+            first ? list.prepend(card) : list.append(card);
+            return card;
+        }
+
+        list.addEventListener('change', function (event) {
+            if (!event.target.matches('.pimg-order')) return;
+            const card = event.target.closest('.pimg');
+            const others = cards().filter((other) => other !== card);
+            list.insertBefore(card, others[Number(event.target.value)] || null);
+            refresh();
+            card.querySelector('.pimg-order').focus();
+        });
+
+        list.addEventListener('click', function (event) {
+            if (!event.target.matches('.pimg-remove')) return;
+            const card = event.target.closest('.pimg');
+            if (!files.has(card) && !confirm('Are you sure you want to remove this image?')) return;
+            files.delete(card);
+            if (card.dataset.featured === '1') {
+                // Still the featured image: only its gallery copy is removed.
+                keyOf(card).value = 'featured';
+                event.target.remove();
+            } else {
+                card.remove();
+            }
+            refresh();
+        });
+
+        galleryInput.addEventListener('change', function () {
+            Array.from(galleryInput.files).forEach((file) => files.set(addCard(file, false), file));
+            refresh();
+        });
+
+        function clearFeatured() {
+            cards().filter((card) => card.dataset.featured === '1').forEach((card) => {
+                if (keyOf(card).value === 'featured') {
+                    card.remove();
+                } else {
+                    card.dataset.featured = '0';
+                    card.querySelector('.pimg-badge').hidden = true;
+                }
+            });
+            refresh();
+        }
+
+        featuredInput.addEventListener('change', function () {
+            const file = featuredInput.files[0];
+            if (!file) return;
+            let card = featuredCard();
+            if (card) {
+                card.querySelector('img').src = URL.createObjectURL(file);
+                return;
+            }
+            clearFeatured();
+            card = addCard(file, true);
+            keyOf(card).value = 'featured';
+            card.dataset.featured = '1';
+            card.querySelector('.pimg-badge').hidden = false;
+            card.querySelector('.pimg-remove').remove();
+            refresh();
+        });
+
+        refresh();
+        return { clearFeatured };
+    })();
 
     function removeSingleImage(btn, fieldName) {
         if (!confirm('Are you sure you want to remove this image?')) return;
@@ -452,6 +603,7 @@
         }
         hidden.value = '1';
         wrapper.style.display = 'none';
+        if (fieldName === 'image') productImages.clearFeatured();
     }
 
     function addFaqRow() {

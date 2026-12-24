@@ -25,24 +25,17 @@
         $productCategory = $productCatId ? DB::table('admin_categories')->where('id', $productCatId)->where('status', 'published')->first() : null;
         $catHasPage = $productCategory && !in_array($productCategory->slug, \App\Models\AdminCategory::GROUP_SLUGS, true);
 
-        // Gallery: main image first, then the gallery images (same rules as before).
-        $normalizeImg = function ($img) {
-            if (empty($img)) return '';
-            return \Illuminate\Support\Str::startsWith($img, ['storage/', 'uploads/', 'images/']) ? $img : 'storage/' . $img;
-        };
-        $pGalleryRaw = [];
-        if (!empty($product['images'])) {
-            $pGalleryRaw = is_string($product['images']) ? (json_decode($product['images'], true) ?: []) : (array) $product['images'];
+        // Gallery, in the order chosen in admin, with each image's alt text and caption.
+        $pGallery = \App\Support\ProductImages::forProduct($product);
+        if (empty($pGallery)) {
+            $pGallery = [['path' => 'uploads/Gift-Boxes.webp', 'alt' => '', 'caption' => '']];
         }
-        if (!empty($product['image'])) {
-            $pMainImg = $product['image'];
-        } elseif (!empty($pGalleryRaw)) {
-            $pMainImg = $pGalleryRaw[0];
-        } else {
-            $pMainImg = 'uploads/Gift-Boxes.webp';
+        $pDefaultAlt = !empty($product['alt_text']) ? $product['alt_text'] : $pTitle;
+        foreach ($pGallery as $gi => $gImg) {
+            $pGallery[$gi]['alt'] = $gImg['alt'] !== '' ? $gImg['alt'] : $pDefaultAlt;
         }
-        $pMainImg = $normalizeImg($pMainImg);
-        $pGallery = array_values(array_unique(array_merge([$pMainImg], array_map($normalizeImg, $pGalleryRaw))));
+        $pMain = $pGallery[0];
+        $pMainImg = $pMain['path'];
         $imgUrl = fn($img) => \App\Helpers\ImageAssets::url($img) . '?v=' . (@filemtime(public_path($img)) ?: 1);
 
         // Short description under the title.
@@ -184,15 +177,16 @@
                     <div class="pd-hero__media">
                         <div class="pd-gallery">
                             <span class="pd-stock"><span class="pd-stock__dot"></span>In Stock</span>
-                            <img id="product-main-image" src="{{ $imgUrl($pMainImg) }}" alt="{{ !empty($product['alt_text']) ? $product['alt_text'] : $pTitle }}" fetchpriority="high"
+                            <img id="product-main-image" src="{{ $imgUrl($pMainImg) }}" alt="{{ $pMain['alt'] }}" fetchpriority="high"
                                 onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/600x560/eeeeee/555555?text={{ urlencode($pTitle) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes($imgUrl($pMainImg), '(max-width: 768px) 100vw, 549px', false, false, false) !!}>
                         </div>
+                        <p class="pd-caption" id="product-main-caption" aria-live="polite" @if ($pMain['caption'] === '') hidden @endif>{{ $pMain['caption'] }}</p>
 
                         @if (count($pGallery) > 1)
                             <div class="pd-thumbs">
                                 @foreach ($pGallery as $gi => $gImg)
-                                    <button type="button" class="pd-thumb{{ $gi === 0 ? ' is-active' : '' }}" data-src="{{ $imgUrl($gImg) }}" aria-label="Show image {{ $gi + 1 }}">
-                                        <img src="{{ $imgUrl($gImg) }}" alt="" width="110" height="110" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($imgUrl($gImg), '110px', true, true, false) !!}>
+                                    <button type="button" class="pd-thumb{{ $gi === 0 ? ' is-active' : '' }}" data-src="{{ $imgUrl($gImg['path']) }}" data-alt="{{ $gImg['alt'] }}" data-caption="{{ $gImg['caption'] }}" aria-label="Show image {{ $gi + 1 }}: {{ $gImg['alt'] }}">
+                                        <img src="{{ $imgUrl($gImg['path']) }}" alt="{{ $gImg['alt'] }}" width="110" height="110" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($imgUrl($gImg['path']), '110px', true, true, false) !!}>
                                     </button>
                                 @endforeach
                             </div>
@@ -389,7 +383,7 @@
                                     $rpGallery = !empty($rp['images']) ? (is_string($rp['images']) ? (json_decode($rp['images'], true) ?: []) : (array) $rp['images']) : [];
                                     $rpImg = $rpGallery[0] ?? 'uploads/Gift-Boxes.webp';
                                 }
-                                $rpImg = $normalizeImg($rpImg);
+                                $rpImg = \App\Support\ProductImages::normalize($rpImg);
                                 $rpSlug = $rp['slug'] ?? \Illuminate\Support\Str::slug($rp['title']);
                             @endphp
                             <a href="{{ url('/' . $rpSlug) }}/" class="hv-product">
@@ -412,12 +406,18 @@
         (function () {
             /* Gallery thumbnails */
             var main = document.getElementById('product-main-image');
+            var caption = document.getElementById('product-main-caption');
             document.querySelectorAll('.pd-thumb').forEach(function (thumb) {
                 thumb.addEventListener('click', function () {
                     if (main) {
                         main.removeAttribute('srcset');
                         main.removeAttribute('sizes');
                         main.src = thumb.dataset.src;
+                        main.alt = thumb.dataset.alt;
+                    }
+                    if (caption) {
+                        caption.textContent = thumb.dataset.caption;
+                        caption.hidden = !thumb.dataset.caption;
                     }
                     document.querySelectorAll('.pd-thumb').forEach(function (t) { t.classList.toggle('is-active', t === thumb); });
                 });
