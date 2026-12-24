@@ -350,25 +350,3 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 </script>
-<script>
-    (function() {
-        var chatLoaded = false;
-        function loadLiveChat() {
-            if (chatLoaded) return;
-            chatLoaded = true;
-            var s = document.createElement('script');
-            s.src = 'https://tcbconnect.com/widget.js';
-            s.setAttribute('data-livechat-key', 'wk_a3c5abc8b9a7');
-            s.async = true;
-            document.body.appendChild(s);
-        }
-        ['scroll', 'touchstart', 'mousemove', 'click'].forEach(function(e) {
-            window.addEventListener(e, loadLiveChat, { once: true, passive: true });
-        });
-        if ('requestIdleCallback' in window) {
-            window.requestIdleCallback(function() { setTimeout(loadLiveChat, 3500); });
-        } else {
-            window.addEventListener('load', function() { setTimeout(loadLiveChat, 3500); });
-        }
-    })();
-</script>
