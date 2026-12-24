@@ -372,10 +372,12 @@
             <div class="field">
                 <label>Rating Value (★)</label>
                 <div class="schema-prefix-input"><span>★</span><input name="rating_value" value="{{ $v('rating_value') }}" placeholder="4.8" inputmode="decimal"></div>
+                @error('rating_value')<small role="alert" style="color:#9c2828">{{ $message }}</small>@enderror
             </div>
             <div class="field">
                 <label>Review Count</label>
                 <div class="schema-prefix-input"><span>💬</span><input name="review_count" value="{{ $v('review_count') }}" placeholder="27" inputmode="numeric"></div>
+                @error('review_count')<small role="alert" style="color:#9c2828">{{ $message }}</small>@enderror
             </div>
             <div class="field">
                 <label>Regular Price (USD $)</label>
@@ -384,6 +386,7 @@
             <div class="field">
                 <label>Sale Price (USD $)</label>
                 <div class="schema-prefix-input"><span>$</span><input name="sale_price" value="{{ $v('sale_price') }}" placeholder="0.10" inputmode="decimal"></div>
+                @error('sale_price')<small role="alert" style="color:#9c2828">{{ $message }}</small>@enderror
             </div>
             <div class="field">
                 <label>SKU</label>

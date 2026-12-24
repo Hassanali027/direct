@@ -149,8 +149,8 @@ class AdminContentController extends Controller
                 $request->merge([$schemaField => $clean === '' ? null : $clean]);
             }
             $request->validate([
-                'rating_value' => 'nullable|numeric|min:1|max:5',
-                'review_count' => 'nullable|integer|min:1',
+                'rating_value' => 'nullable|required_with:review_count|numeric|min:1|max:5',
+                'review_count' => 'nullable|required_with:rating_value|integer|min:1',
                 'price' => 'nullable|numeric|min:0.01|max:99999999',
                 'sale_price' => 'nullable|numeric|min:0.01|max:99999999' . ($request->filled('price') ? '|lt:price' : ''),
                 'sku' => ['nullable', 'string', 'max:100', Rule::unique('admin_products', 'sku')->ignore(ctype_digit($id) ? (int) $id : null)],
@@ -158,6 +158,8 @@ class AdminContentController extends Controller
                 'image_alt.*' => 'nullable|string|max:255',
                 'image_caption.*' => 'nullable|string|max:500',
             ], [
+                'rating_value.required_with' => 'Enter a Rating Value when you enter a Review Count.',
+                'review_count.required_with' => 'Enter a Review Count when you enter a Rating Value.',
                 'rating_value.*' => 'Rating Value must be a number from 1 to 5, e.g. 4.8.',
                 'review_count.*' => 'Review Count must be a whole number, e.g. 27.',
                 'price.*' => 'Regular Price must be a number, e.g. 0.25.',

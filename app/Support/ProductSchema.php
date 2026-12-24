@@ -45,8 +45,8 @@ class ProductSchema
 
         return [
             '@type' => 'AggregateRating',
-            'ratingValue' => rtrim(rtrim(number_format($rating, 1, '.', ''), '0'), '.'),
-            'reviewCount' => (string) $reviews,
+            'ratingValue' => $rating,
+            'reviewCount' => $reviews,
         ];
     }
 
@@ -87,7 +87,8 @@ class ProductSchema
         $regular = (float) ($product['price'] ?? 0);
         $sale = (float) ($product['sale_price'] ?? 0);
         $onSale = $regular > 0 && $sale > 0 && $sale < $regular;
-        $current = $onSale || $regular <= 0 ? $sale : $regular;
+        $useSalePrice = $onSale || $regular <= 0;
+        $current = $useSalePrice ? $sale : $regular;
         if ($current <= 0) {
             return [];
         }
@@ -104,7 +105,7 @@ class ProductSchema
             $prices[] = $price('Regular Price', $regular) + ['priceType' => 'https://schema.org/StrikethroughPrice'];
         }
         $updated = strtotime((string) ($product['updated_at'] ?? '')) ?: time();
-        $prices[] = $price($onSale ? 'Sale Price' : 'Price', $current) + [
+        $prices[] = $price($useSalePrice ? 'Sale Price' : 'Price', $current) + [
             'validFrom' => date('Y-m-d', $updated),
             // Always the end of next year, so the price never shows as expired.
             'validThrough' => (date('Y') + 1) . '-12-31',
