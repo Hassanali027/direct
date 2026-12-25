@@ -39,6 +39,12 @@
         $pMainImg = $pMain['path'];
         $imgUrl = fn($img) => \App\Helpers\ImageAssets::url($img) . '?v=' . (@filemtime(public_path($img)) ?: 1);
 
+        // Smaller copies of an image, or '' when it has none.
+        $imgSrcset = function ($img) {
+            $srcset = \App\Helpers\ImageAssets::srcset($img);
+            return preg_match('/ \d+w/', $srcset) ? $srcset : '';
+        };
+
         // Short description under the title.
         $descText = html_entity_decode(html_entity_decode(strip_tags($product['description'] ?? 'Custom printed boxes crafted to protect your products while showcasing your brand with premium-quality printing and luxury finishes.')));
         $descLimit = 260;
@@ -186,7 +192,7 @@
                         @if (count($pGallery) > 1)
                             <div class="pd-thumbs">
                                 @foreach ($pGallery as $gi => $gImg)
-                                    <button type="button" class="pd-thumb{{ $gi === 0 ? ' is-active' : '' }}" data-src="{{ $imgUrl($gImg['path']) }}" data-alt="{{ $gImg['alt'] }}" data-caption="{{ $gImg['caption'] }}" aria-label="Show image {{ $gi + 1 }}: {{ $gImg['alt'] }}">
+                                    <button type="button" class="pd-thumb{{ $gi === 0 ? ' is-active' : '' }}" data-src="{{ $imgUrl($gImg['path']) }}" data-srcset="{{ $imgSrcset($gImg['path']) }}" data-alt="{{ $gImg['alt'] }}" data-caption="{{ $gImg['caption'] }}" aria-label="Show image {{ $gi + 1 }}: {{ $gImg['alt'] }}">
                                         <img src="{{ $imgUrl($gImg['path']) }}" alt="{{ $gImg['alt'] }}" width="110" height="110" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($imgUrl($gImg['path']), '110px', true, true, false) !!}>
                                     </button>
                                 @endforeach
@@ -411,8 +417,13 @@
             document.querySelectorAll('.pd-thumb').forEach(function (thumb) {
                 thumb.addEventListener('click', function () {
                     if (main) {
-                        main.removeAttribute('srcset');
-                        main.removeAttribute('sizes');
+                        if (thumb.dataset.srcset) {
+                            main.sizes = '(max-width: 768px) 100vw, 549px';
+                            main.srcset = thumb.dataset.srcset;
+                        } else {
+                            main.removeAttribute('srcset');
+                            main.removeAttribute('sizes');
+                        }
                         main.src = thumb.dataset.src;
                         main.alt = thumb.dataset.alt;
                     }

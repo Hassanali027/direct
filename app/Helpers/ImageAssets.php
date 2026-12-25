@@ -2,6 +2,8 @@
 
 namespace App\Helpers;
 
+use App\Support\ResponsiveUploads;
+
 class ImageAssets
 {
     private static $byOutputPath;
@@ -38,7 +40,7 @@ class ImageAssets
 
     public static function srcset($path): string
     {
-        $entry = self::entry((string) $path);
+        $entry = self::entry((string) $path) ?? ResponsiveUploads::entry((string) $path);
         if (!$entry || empty($entry['variants'])) {
             return self::url($path);
         }
@@ -52,7 +54,8 @@ class ImageAssets
 
     public static function attributes($path, string $sizes, bool $hasWidth = false, bool $hasHeight = false, bool $hasSrcset = false): string
     {
-        $entry = self::entry((string) $path);
+        // Images uploaded in admin are not in the config; they get their own copies.
+        $entry = self::entry((string) $path) ?? ResponsiveUploads::entry((string) $path);
         if (!$entry) {
             return '';
         }

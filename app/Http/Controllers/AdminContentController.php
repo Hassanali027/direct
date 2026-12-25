@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 use App\Helpers\ContentFormatter;
 use App\Support\ProductImages;
+use App\Support\ResponsiveUploads;
 
 class AdminContentController extends Controller
 {
@@ -231,6 +232,7 @@ class AdminContentController extends Controller
                     }
                     $file->move($uploadPath, $fileName);
                     $payload[$field] = 'storage/uploads/' . $fileName;
+                    ResponsiveUploads::queue($payload[$field]);
                 }
             }
         }
@@ -253,6 +255,7 @@ class AdminContentController extends Controller
                         $baseName = pathinfo($file->getClientOriginalName(), PATHINFO_FILENAME);
                         $fileName = $baseName . '.' . $ext;
                         $file->move($uploadPath, $fileName);
+                        ResponsiveUploads::queue('storage/uploads/' . $fileName);
                         return 'storage/uploads/' . $fileName;
                     })
                     ->all();

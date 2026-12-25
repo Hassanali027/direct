@@ -585,11 +585,11 @@
 
 .home-v2 .hv-product:hover .hv-product__img img { transform: scale(1.05); }
 
-/* Category page: all products in a centred grid, second photo on hover */
+/* Category page: all products in a grid, second photo on hover */
 .home-v2 .hv-products__grid {
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 34px 20px;
 }
 
@@ -604,6 +604,11 @@
 }
 
 .home-v2 .hv-product:hover .hv-product__hover { opacity: 1; }
+
+/* Touch screens have no hover: the second photo is not downloaded there. */
+@media (hover: none) {
+    .home-v2 .hv-product__hover { display: none; }
+}
 
 .home-v2 .hv-product__title {
     display: block;
@@ -1651,4 +1656,66 @@
     .home-v2 .hv-quote-hero { padding: 24px 0 28px; }
     .home-v2 .hv-quote-hero .hv-hero__title { font-size: 30px; }
     .home-v2 .hv-quote-info { padding: 8px 0 40px; }
+}
+
+/* ==========================================================================
+   COMPACT SECTIONS (desktop): each of these fits a laptop screen, under the
+   header, without scrolling. Tablet and mobile keep the rules above.
+   ========================================================================== */
+@media (min-width: 1101px) {
+    /* Why choose us */
+    .home-v2 .hv-why { padding: 18px 0 16px; }
+    .home-v2 .hv-why .hv-h2,
+    .home-v2 .hv-process .hv-h2,
+    .home-v2 .hv-reviews .hv-h2 { font-size: 30px; margin-bottom: 8px; }
+    .home-v2 .hv-why .hv-lead { line-height: 1.5; margin-bottom: 16px; }
+    .home-v2 .hv-why__grid { gap: 10px; grid-template-rows: minmax(126px, auto) minmax(136px, auto) minmax(126px, auto); }
+    .home-v2 .hv-why-card { padding: 18px 16px 12px; }
+    .home-v2 .hv-why-card__title { font-size: 18px; margin-bottom: 6px; }
+    .home-v2 .hv-why-card__text { line-height: 1.35; }
+    .home-v2 .hv-why-card:not(.hv-why-card--wide) .hv-why-card__text { margin-bottom: 10px; }
+    .home-v2 .hv-why-card:not(.hv-why-card--wide) .hv-why-card__img { height: 128px; }
+    .home-v2 .hv-why-card--wide { padding: 8px 24px; }
+    .home-v2 .hv-why__grid .hv-why-card--wide .hv-why-card__img { height: 110px; }
+
+    /* Process */
+    .home-v2 .hv-process { padding: 20px 0 22px; }
+    .home-v2 .hv-process .hv-h2 { margin-bottom: 14px; }
+    .home-v2 .hv-process__grid { gap: 56px; }
+    .home-v2 .hv-cycle { height: 400px; }
+    .home-v2 .hv-cycle--4 .hv-step { min-height: 104px; padding: 12px 14px; }
+    .home-v2 .hv-cycle--4 .hv-step--2,
+    .home-v2 .hv-cycle--4 .hv-step--4 { top: 148px; }
+    .home-v2 .hv-cycle--4 .hv-step--3 { top: 296px; }
+    .home-v2 .hv-step__num { margin-bottom: 6px; }
+    .home-v2 .hv-process__intro { font-size: 15px !important; line-height: 1.5; margin-bottom: 0; }
+    .home-v2 .hv-process__point { margin-top: 12px; }
+    .home-v2 .hv-process__point h4 { font-size: 17px; margin-bottom: 2px; }
+    .home-v2 .hv-process__point p { font-size: 15px !important; line-height: 1.45; }
+    .home-v2 .hv-process__cta { margin-top: 14px; }
+
+    /* Testimonials */
+    .home-v2 .hv-reviews { padding: 18px 0; }
+    .home-v2 .hv-reviews .hv-lead { line-height: 1.5; margin-bottom: 0; }
+    .home-v2 .hv-reviews__viewport { padding: 32px 0 18px; }
+    .home-v2 .hv-review { min-height: 290px; padding: 22px 32px 24px; border-radius: 24px; }
+    .home-v2 .hv-review.is-center { margin-top: -20px; padding-bottom: 44px; }
+    .home-v2 .hv-review__brand { font-size: 20px !important; margin-bottom: 12px; }
+    .home-v2 .hv-review__stars { margin-bottom: 10px; }
+    .home-v2 .hv-review__text { line-height: 1.6; margin-bottom: 16px; }
+    .home-v2 .hv-review__author { gap: 14px; }
+    .home-v2 .hv-review__author img { width: 52px; height: 52px; }
+
+    /* Blogs */
+    .home-v2 .blogs-section { padding: 20px 0 22px; }
+    .home-v2 .blogs-header { align-items: center; }
+    .home-v2 .blogs-header-text { max-width: 940px; }
+    .home-v2 .blogs-title { font-size: 30px; margin-bottom: 6px; }
+    .home-v2 .blogs-subtitle { max-width: 860px; }
+    .home-v2 .blog-card__image-container { aspect-ratio: auto; height: 190px; }
+    .home-v2 .blog-card__image { aspect-ratio: auto; }
+    .home-v2 .blog-card__content { padding: 14px 20px; }
+    .home-v2 .blog-card__meta { margin-bottom: 6px; }
+    .home-v2 .blog-card__title { font-size: 19px; margin-bottom: 6px; }
+    .home-v2 .blog-card__desc { font-size: 15px !important; margin-bottom: 8px; }
 }

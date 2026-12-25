@@ -178,7 +178,7 @@
                         <a href="{{ $prodUrl }}" class="hv-product">
                             <span class="hv-product__img">
                                 <img src="{{ \App\Helpers\ImageAssets::url($pImg) }}" alt="{{ !empty($prod['alt_text']) ? $prod['alt_text'] : $prod['title'] }}" width="232" height="232" loading="lazy"
-                                    onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/232x232/eeeeee/555555?text={{ urlencode($prod['title']) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($pImg), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
+                                    onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/232x232/eeeeee/555555?text={{ urlencode($prod['title']) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($pImg), '(max-width: 768px) 50vw, 232px', true, true, false) !!}>
                             </span>
                             <span class="hv-product__title">{{ $prod['title'] }}</span>
                         </a>

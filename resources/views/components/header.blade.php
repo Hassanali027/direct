@@ -1053,8 +1053,17 @@
             activeType = type;
             hasMegaLis.forEach(l => setActive(l, l === li));
             renderMegaGrid(type);
+            megaMenuGrid.scrollTop = 0;
+            fitMenu();
             megaMenu.classList.add('is-open');
         }
+
+        // Keep the whole menu on screen; a longer list scrolls inside it.
+        function fitMenu() {
+            const top = megaMenu.offsetParent ? megaMenu.offsetParent.getBoundingClientRect().bottom : 80;
+            megaMenu.style.setProperty('--mega-max', Math.max(220, window.innerHeight - top - 16) + 'px');
+        }
+        window.addEventListener('resize', fitMenu);
 
         function closeMenu() {
             clearTimeout(hoverTimeout);

@@ -69,10 +69,10 @@
                         <a href="{{ url('/' . $pSlug) }}/" class="hv-product">
                             <span class="hv-product__img">
                                 <img src="{{ \App\Helpers\ImageAssets::url($pImg) }}?v={{ @filemtime(public_path($pImg)) ?: 1 }}" alt="{{ !empty($p['alt_text']) ? $p['alt_text'] : $p['title'] }}" width="292" height="292" loading="lazy"
-                                    onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/284x322/dddddd/555555?text={{ urlencode($p['title']) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($pImg), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
+                                    onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='https://placehold.co/284x322/dddddd/555555?text={{ urlencode($p['title']) }}'" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($pImg), '(max-width: 768px) 50vw, 292px', true, true, false) !!}>
                                 @if ($pHoverImg && $pHoverImg !== $pImg)
-                                    <img src="{{ \App\Helpers\ImageAssets::url($pHoverImg) }}?v={{ @filemtime(public_path($pHoverImg)) ?: 1 }}" alt="" class="hv-product__hover" width="292" height="292" loading="lazy"
-                                        onerror="this.remove()" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($pHoverImg), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
+                                    <img src="{{ \App\Helpers\ImageAssets::url($pHoverImg) }}?v={{ @filemtime(public_path($pHoverImg)) ?: 1 }}" alt="" class="hv-product__hover" width="292" height="292" loading="lazy" fetchpriority="low"
+                                        onerror="this.remove()" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url($pHoverImg), '(max-width: 768px) 50vw, 292px', true, true, false) !!}>
                                 @endif
                             </span>
                             <span class="hv-product__title">{{ $p['title'] }}</span>
