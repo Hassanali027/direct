@@ -543,7 +543,6 @@
         list.addEventListener('click', function (event) {
             if (!event.target.matches('.pimg-remove')) return;
             const card = event.target.closest('.pimg');
-            if (!files.has(card) && !confirm('Are you sure you want to remove this image?')) return;
             files.delete(card);
             if (card.dataset.featured === '1') {
                 // Still the featured image: only its gallery copy is removed.
