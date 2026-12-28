@@ -242,17 +242,30 @@
                     <button type="button" class="pd-more pd-more--block" id="descMoreBtn" hidden>Read More</button>
                 </div>
 
+                @php
+                    $specificationLabels = [
+                        'box_style' => 'Box Style',
+                        'dimensions' => 'Dimensions',
+                        'moq' => 'MOQ',
+                        'material' => 'Material Stock',
+                        'printing' => 'Printing',
+                        'finishing' => 'Finishing',
+                        'turnaround' => 'Turnaround',
+                    ];
+                    $savedSpecifications = array_filter(
+                        $specificationLabels,
+                        fn ($field) => filled($product[$field] ?? null),
+                        ARRAY_FILTER_USE_KEY
+                    );
+                @endphp
                 <div class="pd-panel" id="content-specs" role="tabpanel" hidden>
-                    <table class="pd-specs">
-                        <tr><th scope="row">Box Style</th><td>{{ $product['box_style'] ?? 'Custom Box Style' }}</td></tr>
-                        <tr><th scope="row">Dimensions</th><td>{{ $product['dimensions'] ?? 'Custom Sizes Available' }}</td></tr>
-                        <tr><th scope="row">MOQ</th><td>No MOQ</td></tr>
-                        <tr><th scope="row">Material Stock</th><td>{{ $product['material'] ?? 'Premium Rigid Board / Cardstock' }}</td></tr>
-                        <tr><th scope="row">Printing</th><td>{{ $product['printing'] ?? 'CMYK / PMS Color Printing' }}</td></tr>
-                        <tr><th scope="row">Finishing</th><td>{{ $product['finishing'] ?? 'Soft-Touch Matte, Foil Stamping & Spot UV' }}</td></tr>
-                        <tr><th scope="row">Included Options</th><td>Die Cutting, Window Patching, Custom Inserts</td></tr>
-                        <tr><th scope="row">Turnaround</th><td>{{ $product['turnaround'] ?? '8 - 10 Business Days' }}</td></tr>
-                    </table>
+                    @if ($savedSpecifications)
+                        <table class="pd-specs">
+                            @foreach ($savedSpecifications as $field => $label)
+                                <tr><th scope="row">{{ $label }}</th><td>{{ $product[$field] }}</td></tr>
+                            @endforeach
+                        </table>
+                    @endif
                 </div>
 
                 @if (count($pFaqs) > 0)

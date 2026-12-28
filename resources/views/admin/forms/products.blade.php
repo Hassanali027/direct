@@ -301,6 +301,7 @@
 
     <div class="section">
         <h3>Product Specifications</h3>
+        <p class="muted">Leave any field blank to omit it from the product page.</p>
         <div class="form-grid">
             @foreach(['box_style' => 'Box Style', 'material' => 'Material / Stock', 'printing' => 'Printing Method', 'finishing' => 'Finishing', 'dimensions' => 'Dimensions', 'moq' => 'Minimum Order Quantity', 'turnaround' => 'Turnaround Time'] as $key => $label)
                 <div class="field">
