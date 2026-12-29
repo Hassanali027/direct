@@ -57,6 +57,18 @@ class AdminHomepageController extends Controller
         if (file_exists($path)) {
             $data = json_decode(file_get_contents($path), true);
             if (is_array($data)) {
+                foreach (['meta_title', 'meta_description', 'meta_keywords', 'hero_title', 'hero_description', 'content_section'] as $field) {
+                    if (isset($data[$field]) && is_string($data[$field])) {
+                        $data[$field] = \App\Support\MinimumOrderCopy::replace($data[$field], $field);
+                    }
+                }
+                if (isset($data['schema']) && is_string($data['schema'])) {
+                    $data['schema'] = \App\Support\MinimumOrderCopy::json($data['schema']);
+                }
+                if (isset($data['faqs']) && is_array($data['faqs'])) {
+                    $data['faqs'] = \App\Support\MinimumOrderCopy::structured($data['faqs']);
+                }
+
                 return array_merge($defaults, $data);
             }
         }

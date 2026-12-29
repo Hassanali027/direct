@@ -514,9 +514,9 @@
 
             <div class="trust-card">
                 <span class="trust-icon">
-                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/low-minimum-order-quantity.svg') }}" alt="Low Minimum Order Quantity" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/low-minimum-order-quantity.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
+                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/low-minimum-order-quantity.svg') }}" alt="Minimum Order of 50 Units" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/low-minimum-order-quantity.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                 </span>
-                <h3>Low Minimum Order Quantity</h3>
+                <h3>Minimum Order of 50 Units</h3>
                 <p>Flexible quantities to suit every business stage.</p>
             </div>
 

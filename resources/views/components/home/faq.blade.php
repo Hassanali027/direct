@@ -1,45 +1,52 @@
-{{-- Home page FAQ (new design). Questions still come from the admin panel (settings['faqs']). --}}
+{{-- The homepage and category pages share the admin-managed FAQ accordion. --}}
 @php
     $hvFaqs = (($settings ?? [])['faqs'] ?? []) ?: [];
-    $hvFaqs = is_array($hvFaqs) ? array_values(array_filter($hvFaqs, fn($f) => !empty($f['question']))) : [];
+    $hvFaqs = is_array($hvFaqs) ? array_values(array_filter($hvFaqs, fn ($faq) => !empty($faq['question']))) : [];
 @endphp
-@if (count($hvFaqs) > 0)
-<section class="hv-faq">
-    <div class="hv-wrap hv-faq__grid">
-        <div class="hv-faq__img">
-            <img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-update-faq.webp') }}" alt="Premium custom rigid boxes" width="480" height="514" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-update-faq.webp'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
-        </div>
-        <div class="hv-faq__list">
-            <h2 class="hv-h2">Frequently Asked Questions</h2>
-            @foreach ($hvFaqs as $i => $faq)
-                <div class="hv-faq__item{{ $i === 0 ? ' is-open' : '' }}">
-                    <button type="button" class="hv-faq__q" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}">
-                        <span>{{ $faq['question'] }}</span>
-                        <span class="hv-faq__sign" aria-hidden="true"></span>
-                    </button>
-                    <div class="hv-faq__a">
-                        <p>{{ $faq['answer'] ?? '' }}</p>
+@if ($hvFaqs)
+    @php
+        $faqColumns = array_chunk($hvFaqs, (int) ceil(count($hvFaqs) / 2), true);
+    @endphp
+    <section class="hv-faq">
+        <div class="hv-wrap hv-faq__list">
+            <h2 class="hv-h2 hv-center">Frequently Asked Questions</h2>
+            <div class="hv-faq__columns">
+                @foreach ($faqColumns as $column)
+                    <div class="hv-faq__column">
+                        @foreach ($column as $i => $faq)
+                            <div class="hv-faq__item{{ $i === 0 ? ' is-open' : '' }}">
+                                <button type="button" class="hv-faq__q" aria-expanded="{{ $i === 0 ? 'true' : 'false' }}">
+                                    <span>{{ $faq['question'] }}</span>
+                                    <span class="hv-faq__sign" aria-hidden="true"></span>
+                                </button>
+                                <div class="hv-faq__a">
+                                    <p>{{ $faq['answer'] ?? '' }}</p>
+                                </div>
+                            </div>
+                        @endforeach
                     </div>
-                </div>
-            @endforeach
+                @endforeach
+            </div>
         </div>
-    </div>
-</section>
+    </section>
 
-<script>
-    document.querySelectorAll('.hv-faq__q').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-            var item = btn.closest('.hv-faq__item');
-            var open = item.classList.contains('is-open');
-            document.querySelectorAll('.hv-faq__item.is-open').forEach(function (other) {
-                other.classList.remove('is-open');
-                other.querySelector('.hv-faq__q').setAttribute('aria-expanded', 'false');
+    @once
+        <script>
+            document.addEventListener('click', function (event) {
+                const button = event.target.closest('.hv-faq .hv-faq__q');
+                if (!button) return;
+
+                const item = button.closest('.hv-faq__item');
+                const open = item.classList.contains('is-open');
+                button.closest('.hv-faq').querySelectorAll('.hv-faq__item.is-open').forEach(function (other) {
+                    other.classList.remove('is-open');
+                    other.querySelector('.hv-faq__q').setAttribute('aria-expanded', 'false');
+                });
+                if (!open) {
+                    item.classList.add('is-open');
+                    button.setAttribute('aria-expanded', 'true');
+                }
             });
-            if (!open) {
-                item.classList.add('is-open');
-                btn.setAttribute('aria-expanded', 'true');
-            }
-        });
-    });
-</script>
+        </script>
+    @endonce
 @endif

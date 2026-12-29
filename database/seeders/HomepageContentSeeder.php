@@ -77,7 +77,7 @@ class HomepageContentSeeder extends Seeder
                 'section' => 'list',
                 'field_key' => 'faqs',
                 'value' => json_encode([
-                    ['question' => 'What is the Minimum Order Quantity (MOQ)?', 'answer' => 'Our minimum order quantity starts from 100 units.'],
+                    ['question' => 'What is the Minimum Order Quantity (MOQ)?', 'answer' => 'Our minimum order quantity is 50 units.'],
                     ['question' => 'Do you provide free design support?', 'answer' => 'Yes, our expert design team provides 100% free design support.']
                 ]),
                 'value_type' => 'json',

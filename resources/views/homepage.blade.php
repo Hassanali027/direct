@@ -117,8 +117,8 @@
                     </div>
                     <div class="hv-why-card hv-why-card--blue hv-why-card--wide">
                         <div class="hv-why-card__copy">
-                            <h3 class="hv-why-card__title">No Minimum Orders</h3>
-                            <p class="hv-why-card__text">Order exactly what your business needs, from small quantities to bulk packaging, without minimum order restrictions.</p>
+                            <h3 class="hv-why-card__title">Minimum Order of 50 Units</h3>
+                            <p class="hv-why-card__text">Start with 50 units and scale up to bulk quantities as your business grows.</p>
                         </div>
                         <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-low-moq.png') }}" alt="Small order of custom boxes" width="666" height="375" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-low-moq.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
                     </div>

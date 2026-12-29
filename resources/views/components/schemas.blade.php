@@ -77,7 +77,7 @@
             'logo' => $schemaLogo,
             'image' => $schemaImageUrl($schemaHeroImage ?: 'uploads/Home-Banner.webp'),
             'email' => $schemaSettings['company_email'] ?? null,
-            'description' => 'Direct Custom Boxes is a custom packaging manufacturer offering personalized boxes in custom sizes, materials, styles, printing and finishes with no minimum order requirement, free design support and free delivery.',
+            'description' => 'Direct Custom Boxes is a custom packaging manufacturer offering personalized boxes in custom sizes, materials, styles, printing and finishes with a minimum order of 50 units, free design support and free delivery.',
             'telephone' => $schemaSettings['company_phone'] ?? null,
             'address' => $schemaAddress === '' ? null : [
                 '@type' => 'PostalAddress',

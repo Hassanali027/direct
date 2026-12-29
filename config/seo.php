@@ -17,7 +17,7 @@ return [
     ],
     'why_choose_us' => [
         'title' => 'Why Choose Direct Custom Boxes?',
-        'description' => 'See how Direct Custom Boxes helps brands choose materials, refine artwork and order custom packaging with low minimums and reliable delivery.',
+        'description' => 'See how Direct Custom Boxes helps brands choose materials, refine artwork and order custom packaging with a 50-unit minimum and reliable delivery.',
     ],
     'contact' => [
         'title' => 'Contact Direct Custom Boxes | Packaging Support',

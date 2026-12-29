@@ -843,6 +843,14 @@
 
         <!-- Mega Menu Panel -->
         <div class="mega-menu" id="megaMenu">
+            <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+                <defs>
+                    <filter id="mega-menu-icon-orange" color-interpolation-filters="sRGB">
+                        <feFlood style="flood-color:var(--hdr-orange, #FB8500)"/>
+                        <feComposite in2="SourceAlpha" operator="in"/>
+                    </filter>
+                </defs>
+            </svg>
             <div class="mega-menu-grid" id="megaMenuGrid"></div>
             
             <div class="mega-menu-footer">

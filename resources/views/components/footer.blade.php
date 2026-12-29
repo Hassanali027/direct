@@ -25,7 +25,7 @@
                         <img src="{{ \App\Helpers\ImageAssets::url('images/direct-custom-boxes-light.webp') }}" alt="Direct Custom Boxes" class="logo-image" width="386" height="157" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('images/direct-custom-boxes-light.webp'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}>
                     </div>
                     <p class="brand-description">
-                        DirectCustomBoxes is a custom packaging manufacturer with 10 years of industry experience. We manufacture personalized boxes with high-quality materials, professional printing and structural customization. Our customers benefit from no minimum orders, free graphic design support, no additional die-cutting charges, free delivery and 24/7 customer assistance.
+                        DirectCustomBoxes is a custom packaging manufacturer with 10 years of industry experience. We manufacture personalized boxes with high-quality materials, professional printing and structural customization. Orders start at 50 units and include free graphic design support, no additional die-cutting charges, free delivery and 24/7 customer assistance.
                     </p>
                     <div class="social-links">
                         @if(!empty($siteSettings['social_facebook']))

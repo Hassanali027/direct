@@ -21,7 +21,7 @@ The company focuses on premium rigid packaging and custom product boxes for indu
 ## Customization, Ordering, and Manufacturing
 
 - **Custom manufacturing:** Services include structural design, prototype development, printing, die-cutting, lamination, foil stamping, embossing, debossing, folding, gluing, assembly, and shipping.
-- **Minimum order quantity:** The company states that it has no minimum order quantity (MOQ). Single-piece samples, short production runs, and large-volume orders may be requested. Some materials, styles, printing methods, and finishes may require higher quantities; single-piece orders may have a higher unit cost.
+- **Minimum order quantity:** Production orders start at 50 units. Ask the packaging team about samples or requirements for your chosen box.
 - **Quotation requirements:** An accurate quote may require internal box dimensions (Length x Width x Depth), material, quantity, printing requirements, finishing options, box structure, assembly requirements, shipping destination, and preferred production timeline.
 - **Artwork and design:** Customers may provide production-ready artwork or request design assistance. Artwork requirements can include high-resolution images, outlined or embedded fonts, CMYK or Pantone color information where applicable, safe margins, and bleed areas.
 - **Proofs and samples:** Digital proofs, structural samples, and printed samples upon request are available for review. Production begins after approval of the final digital proof or physical sample.
