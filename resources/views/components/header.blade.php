@@ -846,8 +846,14 @@
             <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
                 <defs>
                     <filter id="mega-menu-icon-orange" color-interpolation-filters="sRGB">
-                        <feFlood style="flood-color:var(--hdr-orange, #FB8500)"/>
+                        {{-- Use dark linework as the mask so light fills and interior details stay visible. --}}
+                        <feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.30 -1.02 -.10 0 1.26"/>
                         <feComposite in2="SourceAlpha" operator="in"/>
+                        <feComponentTransfer result="ink">
+                            <feFuncA type="gamma" amplitude="1" exponent=".51" offset="0"/>
+                        </feComponentTransfer>
+                        <feFlood style="flood-color:var(--hdr-orange, #FB8500)"/>
+                        <feComposite in2="ink" operator="in"/>
                     </filter>
                 </defs>
             </svg>
@@ -976,12 +982,19 @@
 
 <script>
     (function() {
-        const giftBoxSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#0F4C5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        const giftBoxSvg = `<svg viewBox="0 0 24 24" fill="none" stroke="#0F4C5C" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="8" width="18" height="4" rx="1"></rect>
             <path d="M12 8v13"></path>
             <path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path>
             <path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path>
         </svg>`;
+
+        // These three source images are product photos. Use matching line icons in the menu.
+        const materialIconPaths = new Map([
+            ['custom-cardboard-boxes-icon.webp', '<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M7.5 5l9 4v4"/>'],
+            ['custom-corrugated-boxes-icon.webp', '<path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10M15 14l1.5-1.8 1.5.4 1.5-1.8M15 17l1.5-1.8 1.5.4 1.5-1.8"/>'],
+            ['custom-kraft-boxes-icon.webp', '<path d="M6 3h11l3 3v12l-4 3H6zM6 3l3 3h11M9 6v4M15 16c-3 0-4-2-4-4 2 0 4 1 4 4zm0 0c0-3 1-5 4-5 0 3-1 5-4 5zm0 0v2"/>'],
+        ]);
 
         // Build megaData dynamically from DB categories
         @php
@@ -1040,9 +1053,10 @@
                 const title = typeof item === 'string' ? item : item.title;
                 const slug = typeof item === 'string' ? title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : item.slug;
                 const icon = typeof item === 'object' ? item.icon : '';
-                const iconHtml = icon
-                    ? `<img src="${icon}" alt="${title}" loading="lazy">`
-                    : giftBoxSvg;
+                const materialPath = materialIconPaths.get(icon.split('?')[0].split('/').pop());
+                const iconHtml = materialPath
+                    ? `<svg viewBox="0 0 24 24" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${materialPath}</svg>`
+                    : (icon ? `<img src="${icon}" alt="" loading="lazy">` : giftBoxSvg);
                 return `<a href="/${slug}/" class="mega-menu-item">
                     <div class="mega-menu-icon">${iconHtml}</div>
                     <span>${title}</span>

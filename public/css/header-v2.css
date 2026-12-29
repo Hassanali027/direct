@@ -79,9 +79,12 @@
 
 .site-header .mega-menu-footer { flex-shrink: 0; margin-top: 16px; }
 
-.site-header .mega-menu-icon > img,
-.site-header .mega-menu-icon > svg {
+.site-header .mega-menu-icon > img {
     filter: url(#mega-menu-icon-orange);
+}
+
+.site-header .mega-menu .mega-menu-icon > svg {
+    stroke: var(--hdr-orange) !important;
 }
 
 .site-header .mega-menu-item:hover { background: #EAF3F5; }
