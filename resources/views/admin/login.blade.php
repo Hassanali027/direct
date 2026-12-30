@@ -85,9 +85,6 @@
         }
 
         .toggle-password:hover { background: var(--teal-light); }
-        .form-options { margin-bottom: 22px; }
-        .remember-me { display: inline-flex; align-items: center; gap: 8px; color: var(--muted); cursor: pointer; }
-        .remember-me input { width: 16px; height: 16px; margin: 0; accent-color: var(--teal); }
 
         .btn-submit {
             display: flex;
@@ -107,7 +104,7 @@
         }
 
         .btn-submit:hover { background: var(--orange-hover); }
-        button:focus-visible, .remember-me input:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+        button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
 
         .alert { display: flex; align-items: center; gap: 9px; padding: 11px 13px; margin-bottom: 18px; border: 1px solid; border-radius: 10px; font-size: 14px; }
         .alert-danger { background: #FFF0F0; color: #972323; border-color: #F2CDCD; }
@@ -168,13 +165,6 @@
                             <i class="fa-regular fa-eye" id="toggleIcon"></i>
                         </button>
                     </div>
-                </div>
-
-                <div class="form-options">
-                    <label class="remember-me">
-                        <input type="checkbox" name="remember" checked>
-                        <span>Remember me</span>
-                    </label>
                 </div>
 
                 <button type="submit" class="btn-submit">

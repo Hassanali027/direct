@@ -22,7 +22,8 @@ class AdminAuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        if (Auth::attempt($credentials, $request->boolean('remember'))) {
+        // Admins stay signed in until they log out, whatever the session lifetime is.
+        if (Auth::attempt($credentials, true)) {
             $request->session()->regenerate();
             session(['admin_logged_in' => true, 'admin_email' => Auth::user()->email, 'admin_name' => Auth::user()->name]);
             return redirect()->intended(route('admin.dashboard'))->with('success', 'Welcome back, Administrator!');
