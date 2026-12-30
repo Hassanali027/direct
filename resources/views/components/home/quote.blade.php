@@ -16,6 +16,8 @@
             <h2 class="hv-h2">Let's Make Your Next Packaging Project Happen</h2>
             <p class="hv-quote__text">Have your box dimensions ready, or still deciding which material to use? Share your requirements with our packaging experts. We will help you compare suitable options and prepare a quotation based on your product, quantity and budget.</p>
 
+            <p class="hv-quote__text"><strong>Delivery estimates</strong><br>{{ \App\Support\DeliveryTimes::SUMMARY }}</p>
+
             <div class="hv-quote__middle">
                 <ul class="hv-quote__perks">
                     <li>

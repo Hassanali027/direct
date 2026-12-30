@@ -25,7 +25,7 @@ The company focuses on premium rigid packaging and custom product boxes for indu
 - **Quotation requirements:** An accurate quote may require internal box dimensions (Length x Width x Depth), material, quantity, printing requirements, finishing options, box structure, assembly requirements, shipping destination, and preferred production timeline.
 - **Artwork and design:** Customers may provide production-ready artwork or request design assistance. Artwork requirements can include high-resolution images, outlined or embedded fonts, CMYK or Pantone color information where applicable, safe margins, and bleed areas.
 - **Proofs and samples:** Digital proofs, structural samples, and printed samples upon request are available for review. Production begins after approval of the final digital proof or physical sample.
-- **Production estimates:** The terms page lists standard orders at 8-10 business days and rush orders at 4-6 business days, with additional charges for rush orders. Timelines may vary by order size, customization, and seasonal demand.
+- **Production estimates:** Super Rush: 4-6 business days; Rush: 6-7 business days; Standard: 8-12 business days; Economy: 22-26 business days. Additional charges may apply to rush orders. Timelines may vary by order size, customization, and seasonal demand.
 - **Branding and finishing:** Website information references foil stamping, embossing, debossing, protective laminations, coatings, magnetic closures, fitted inserts, and spot UV. Availability depends on the product and project requirements.
 
 ## Packaging by Material
