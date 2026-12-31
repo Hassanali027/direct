@@ -101,43 +101,43 @@
         {{-- ═════════ WHY CHOOSE US ═════════ --}}
         <section class="hv-why">
             <div class="hv-wrap">
-                <h2 class="hv-h2 hv-center">Good Packaging Starts With the Right Manufacturing Partner</h2>
-                <p class="hv-lead hv-center">With 10 years of manufacturing experience, DirectCustomBoxes combines quality materials, precise construction and expert design to deliver custom packaging that fits your products and budget.</p>
+                <h2 class="hv-h2 hv-center">Custom Packaging Made Around Your Business</h2>
+                <p class="hv-lead hv-center">With 10 years of manufacturing experience, we create custom packaging around your product, artwork, order quantity and budget. Work directly with our manufacturing team from initial design to finished boxes.</p>
 
                 <div class="hv-why__grid">
                     <div class="hv-why-card hv-why-card--mist">
-                        <h3 class="hv-why-card__title">Free Graphic Design Support</h3>
-                        <p class="hv-why-card__text">Our graphic designers assist with artwork, branding and print-ready layouts at no additional cost.</p>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-design-support.png') }}" alt="Packaging designer preparing box artwork" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-design-support.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
+                        <h3 class="hv-why-card__title">Made to Your Exact Dimensions</h3>
+                        <p class="hv-why-card__text">We manufacture boxes to your required dimensions, giving your products the right fit without unnecessary packaging space.</p>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-custom-sizes-and-designs.webp') }}" alt="Custom box sizes and designs" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-custom-sizes-and-designs.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--light-teal">
-                        <h3 class="hv-why-card__title">High-Quality Materials</h3>
-                        <p class="hv-why-card__text">We use carefully selected materials to ensure durability, product protection and professional presentation.</p>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-premium-materials.png') }}" alt="Paperboard and rigid board material samples" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-premium-materials.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
+                        <h3 class="hv-why-card__title">Minimum Order of 50 Units</h3>
+                        <p class="hv-why-card__text">Start with just 50 boxes and scale up as your business grows. Larger orders can lower the cost per box by spreading setup costs across more units.</p>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-low-moq.png') }}" alt="Small order of custom boxes" width="666" height="375" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-low-moq.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--blue hv-why-card--wide">
                         <div class="hv-why-card__copy">
-                            <h3 class="hv-why-card__title">Minimum Order of 50 Units</h3>
-                            <p class="hv-why-card__text">Start with 50 units and scale up to bulk quantities as your business grows.</p>
+                            <h3 class="hv-why-card__title">Clear Manufacturer-Direct Pricing</h3>
+                            <p class="hv-why-card__text">Your quotation includes the agreed printing, die-cutting and delivery costs, with no additional die-cutting charges.</p>
                         </div>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-low-moq.png') }}" alt="Small order of custom boxes" width="666" height="375" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-low-moq.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-premium-materials.png') }}" alt="Box and packaging material samples" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-premium-materials.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--green">
-                        <h3 class="hv-why-card__title">Complete Customization</h3>
-                        <p class="hv-why-card__text">Personalize your boxes with custom sizes, shapes, styles, printing and finishes to match your brand.</p>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-custom-sizes-and-designs.webp') }}" alt="Custom box sizes and designs" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-custom-sizes-and-designs.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
+                        <h3 class="hv-why-card__title">Free Design Support and Digital Proofs</h3>
+                        <p class="hv-why-card__text">Share your logo, artwork or design idea. Our graphic designers prepare the print layout and digital proof for your approval before production begins.</p>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-design-support.png') }}" alt="Packaging designer preparing box artwork" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-design-support.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--skin">
-                        <h3 class="hv-why-card__title">Cost-Efficient Packaging</h3>
-                        <p class="hv-why-card__text">Get manufacturer-direct pricing without compromising material quality, construction or print standards.</p>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-fast-production-management.webp') }}" alt="Efficient packaging production" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-fast-production-management.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
+                        <h3 class="hv-why-card__title">Three Turnaround Options</h3>
+                        <p class="hv-why-card__text">Choose the schedule that suits your business: rush in 4–6 business days, standard in 8–12 business days, or economy for bulk orders in 22–26 business days.</p>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-fast-production-management.webp') }}" alt="Clock showing production turnaround" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-fast-production-management.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
                     </div>
                     <div class="hv-why-card hv-why-card--yellow hv-why-card--wide">
                         <div class="hv-why-card__copy">
-                            <h3 class="hv-why-card__title">Packaging Experts</h3>
-                            <p class="hv-why-card__text">Our specialists help you choose the right box structure, material and printing options for your products.</p>
+                            <h3 class="hv-why-card__title">180-Day Returns</h3>
+                            <p class="hv-why-card__text">If you need to return an eligible order, you have 180 days to request a replacement or refund. A return label is included, with no restocking fee. See our Refund and Exchange Policy for details.</p>
                         </div>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-customer-service.webp') }}" alt="Packaging specialist ready to help" width="1254" height="1254" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-customer-service.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
+                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-customer-service.webp') }}" alt="Support specialist ready to help with returns" width="1254" height="1254" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-customer-service.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
                     </div>
                 </div>
             </div>

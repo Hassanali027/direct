@@ -218,58 +218,58 @@
 .home-v2 .hv-crumbs [aria-current] { color: #fff; font-weight: 600; }
 
 /* ==========================================================================
-   STATS BAR
+   SELLING POINTS STRIP
    ========================================================================== */
-/* Sits on its own layer so the logos strip below never covers the bar or its shadow */
-.home-v2 .hv-stats {
-    position: relative;
-    z-index: 2;
-    margin-top: -1px; /* hides the hairline some zoom levels show under the hero */
-    background: linear-gradient(to bottom, var(--hv-teal) 60%, var(--hv-cream) 60%);
-    padding: 0;
-}
-
-.home-v2 .hv-stats__bar {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    align-items: center;
-    min-height: 100px;
-    padding: 14px 40px;
+.home-v2 .hv-perks {
     background: #fff;
-    border-radius: 60px;
-    box-shadow: 0 10px 24px rgba(15, 40, 48, .14);
+    border-bottom: 1px solid #E3E8EA;
 }
 
-.home-v2 .hv-stat { text-align: center; padding: 4px 8px; }
-
-.home-v2 .hv-stat__num {
-    font-family: var(--hv-sans);
-    font-size: 34px;
-    font-weight: 800;
-    line-height: 1.1;
-    color: var(--hv-teal);
-    margin: 0 0 6px;
-    white-space: nowrap;
+.home-v2 .hv-perks__list {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 1360px;
+    margin: 0 auto;
+    padding: 0 20px;
+    list-style: none;
 }
 
-.home-v2 .hv-stat__num span { color: var(--hv-orange); }
-
-.home-v2 .hv-stat__num small {
-    font-size: 18px;
-    font-weight: 700;
-}
-
-.home-v2 .hv-stat__label {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: .02em;
-    color: #516273;
-    margin: 0;
+.home-v2 .hv-perk {
     display: flex;
     align-items: center;
-    justify-content: center;
-    gap: 6px;
-    white-space: nowrap;
+    gap: 16px;
+    min-height: 104px;
+    padding: 20px 22px;
+}
+
+.home-v2 .hv-perk + .hv-perk { border-left: 1px solid #E3E8EA; }
+
+.home-v2 .hv-perk__icon {
+    flex: 0 0 30px;
+    width: 30px;
+    height: 30px;
+    fill: none;
+    stroke: var(--hv-orange);
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.home-v2 .hv-perk__title {
+    margin: 0 0 3px;
+    font-family: var(--hv-sans);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    color: var(--hv-teal);
+}
+
+.home-v2 .hv-perk__text {
+    margin: 0;
+    font-family: var(--hv-sans);
+    font-size: 14px;
+    line-height: 1.4;
+    color: #516273;
 }
 
 /* USP bar (same white pill, six selling points) */
@@ -317,15 +317,6 @@
     font-weight: 600;
     line-height: 1.3;
     color: var(--hv-teal);
-}
-
-.home-v2 .hv-trustpilot {
-    display: inline-flex;
-    align-items: center;
-    gap: 3px;
-    font-size: 15px;
-    font-weight: 600;
-    color: #191919;
 }
 
 /* Brand logos strip */
@@ -1460,8 +1451,8 @@
    Paragraph sizes. components/canonical sets `p { font-size: 16px !important }`
    for the whole site, so paragraphs with another size need !important here.
    ========================================================================== */
-.home-v2 .hv-stat__num { font-size: 34px !important; }
-.home-v2 .hv-stat__label { font-size: 13.5px !important; font-weight: 600; }
+.home-v2 .hv-perk__title { font-size: 17px !important; }
+.home-v2 .hv-perk__text { font-size: 14px !important; }
 .home-v2 .hv-why-card__text { font-size: 15px !important; }
 .home-v2 .hv-step p { font-size: 12px !important; }
 .home-v2 .hv-review__brand { font-size: 23px !important; }
@@ -1519,8 +1510,10 @@
     .home-v2 .hv-finish__grid { grid-template-columns: 1fr; }
     .home-v2 .hv-finish__card { min-height: 0; padding: 50px 36px 40px; }
     .home-v2 .hv-finish__mosaic { min-height: 480px; }
-    .home-v2 .hv-stats__bar { padding: 14px 20px; }
-    .home-v2 .hv-stat__num { font-size: 28px !important; }
+    .home-v2 .hv-perks__list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .home-v2 .hv-perk { min-height: 84px; padding: 16px 20px; }
+    .home-v2 .hv-perk:nth-child(odd) { border-left: 0; }
+    .home-v2 .hv-perk:nth-child(n+3) { border-top: 1px solid #E3E8EA; }
 }
 
 @media (max-width: 768px) {
@@ -1547,8 +1540,8 @@
     .home-v2 .brand-logos-set { gap: 36px; min-height: 70px; }
     .home-v2 .brand-logo-item img { max-width: 90px; max-height: 44px; }
 
-    /* The stats bar is shown on larger screens only */
-    .home-v2 .hv-stats { display: none; }
+    /* The selling points strip is shown on larger screens only */
+    .home-v2 .hv-perks { display: none; }
 
     .home-v2 .hv-cats__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
     .home-v2 .hv-cat-card__body { padding: 14px 12px 16px; }
