@@ -39,15 +39,7 @@
 <meta name="twitter:description" content="{{ $socialDescription }}">
 <meta name="twitter:image" content="{{ $socialImage }}">
 <!-- Google Search Console ownership verification -->
-<meta name="google-site-verification" content="RI5_TgiyTBDMEZU66ukfA5N8sFiQYCEV_tyQyCGScNE" />
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-5VLT0GNXMD"></script>
-<script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-5VLT0GNXMD');
-</script>
+<meta name="google-site-verification" content="Fg9LIT9PMcn7qiorx1dbmk7GlghaivxQIHZ0idVmw4o" />
 <script>
     if (window.location.pathname === '/public' || window.location.pathname.startsWith('/public/')) {
         window.history.replaceState(
