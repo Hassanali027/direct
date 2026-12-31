@@ -51,7 +51,6 @@
             const value = picker.querySelector('.product-picker-value');
             const optionsContainer = picker.querySelector('.product-picker-options');
             const empty = picker.querySelector('.product-picker-empty');
-            const form = picker.closest('form');
 
             let rawOptions = [];
             const dataScript = picker.querySelector('.product-picker-data');
@@ -135,15 +134,6 @@
                 close();
             });
 
-            if (form) {
-                form.addEventListener('submit', function (event) {
-                    if (value.value.trim()) return;
-                    event.preventDefault();
-                    trigger.style.borderColor = '#c62828';
-                    trigger.focus();
-                    alert('Please select a Box Style from the list.');
-                });
-            }
             document.addEventListener('click', function (event) { 
                 if (!picker.contains(event.target)) close(); 
             });

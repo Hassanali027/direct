@@ -113,7 +113,9 @@
         @endif
 
         @include('components.home.testimonials')
-        @include('components.home.quote')
+        @include('components.home.quote', [
+            'quoteSource' => !empty($category['title']) ? 'Category Page - ' . $category['title'] : 'Category Page',
+        ])
         @include('components.content')
         @include('components.home.faq', ['settings' => ['faqs' => $faqs ?? []]])
     </main>

@@ -73,7 +73,7 @@
                         <input type="tel" name="phone" placeholder="+1 555 000 0000" autocomplete="tel" oninput="this.value = this.value.replace(/[^0-9+\-\s()]/g, '').replace(/^\s+/, '')" required>
                     </label>
                     <div class="hv-field">
-                        <span>Product *</span>
+                        <span>Product</span>
                         @include('components.searchable-product-select', ['name' => 'box_style', 'id' => 'home-quote-product', 'placeholder' => 'Select Product', 'selected' => $quoteProduct ?? ''])
                     </div>
                     <label class="hv-field">

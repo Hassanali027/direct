@@ -114,9 +114,8 @@ class FormSubmitController extends Controller
             'length' => 'required|string|max:255',
             'depth' => 'required|string|max:255',
             'units' => 'required|string|max:255',
-            // Every quote form shows a Box Style picker except the top product
-            // page form, where the product itself is the box style.
-            'box_style' => 'sometimes|required|string|max:255',
+            // The product picker is optional on every quote form.
+            'box_style' => 'nullable|string|max:255',
             'material' => 'nullable|string|max:255',
             'color' => 'nullable|string|max:255',
             'paper_coating' => 'nullable|string|max:255',
@@ -131,21 +130,20 @@ class FormSubmitController extends Controller
             'length.required' => 'Please enter the box length.',
             'depth.required' => 'Please enter the box depth.',
             'units.required' => 'Please select the units.',
-            'box_style.required' => 'Please select a Box Style.',
             'quantity.required' => 'Please enter the quantity.',
             'quantity.integer' => 'Quantity must be a whole number.',
             'quantity.min' => 'Quantity must be at least 1.',
         ]);
         $this->confirmHuman($request, $validated);
 
-        // Optional preferences: an empty choice is recorded explicitly.
-        foreach (['material', 'color', 'paper_coating'] as $field) {
-            $validated[$field] = $validated[$field] ?? 'Not sure';
-        }
-        $validated['cad_sample'] = $validated['cad_sample'] ?? 'No';
-
         $validated['source'] = $validated['source'] ?? 'N/A';
         $isProductPageQuote = strtolower(trim((string) $validated['source'])) === 'product page';
+
+        // Only the product page form has a colour picker. Left empty there it
+        // is recorded explicitly; other forms must not report a colour at all.
+        if ($isProductPageQuote) {
+            $validated['color'] = $validated['color'] ?? 'Not sure';
+        }
 
         // Product pages already provide their own product name. On every
         // other quote form, the selected box style is the requested product.
