@@ -238,27 +238,51 @@
             line-height: 1.8;
         }
 
-        .table-responsive {
+        .article-body .table-responsive {
             width: 100%;
             max-width: 100%;
             margin: 20px 0;
-            /* Desktop tables fit the article column; reserve scrolling for phones. */
-            overflow-x: hidden;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
-        .table-responsive table {
+        .article-body table {
             width: 100% !important;
             max-width: none !important;
-            min-width: 0 !important;
-            margin: 0 !important;
+            min-width: 0;
+            margin: 20px 0;
             border-collapse: collapse;
             table-layout: fixed;
+            font-size: 15px;
+            line-height: 1.5;
         }
 
-        .table-responsive th,
-        .table-responsive td {
+        .article-body .table-responsive table {
+            margin: 0 !important;
+        }
+
+        .article-body table th,
+        .article-body table td {
+            padding: 10px 14px;
+            text-align: left;
+            vertical-align: top;
             overflow-wrap: anywhere;
             white-space: normal !important;
+        }
+
+        .article-body table th {
+            background: #0F4C5C;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .article-body table td {
+            border-bottom: 1px solid #E5E5E5;
+            color: #222;
+        }
+
+        .article-body table tbody tr:nth-child(even) td {
+            background: #F6F9F9;
         }
 
         .article-body p,
@@ -948,7 +972,7 @@
                 -webkit-overflow-scrolling: touch;
             }
 
-            .table-responsive table {
+            .article-body .table-responsive table {
                 min-width: 620px !important;
             }
 

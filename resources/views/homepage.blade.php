@@ -108,36 +108,36 @@
                     <div class="hv-why-card hv-why-card--mist">
                         <h3 class="hv-why-card__title">Made to Your Exact Dimensions</h3>
                         <p class="hv-why-card__text">We manufacture boxes to your required dimensions, giving your products the right fit without unnecessary packaging space.</p>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-custom-sizes-and-designs.webp') }}" alt="Custom box sizes and designs" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-custom-sizes-and-designs.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
+                        <span class="hv-why-card__img"><img src="{{ asset('images/benefit-icons/dimensions.webp') }}" alt="" width="512" height="370" loading="lazy" decoding="async"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--light-teal">
                         <h3 class="hv-why-card__title">Minimum Order of 50 Units</h3>
                         <p class="hv-why-card__text">Start with just 50 boxes and scale up as your business grows. Larger orders can lower the cost per box by spreading setup costs across more units.</p>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-low-moq.png') }}" alt="Small order of custom boxes" width="666" height="375" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-low-moq.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
+                        <span class="hv-why-card__img"><img src="{{ asset('images/benefit-icons/minimum-order.webp') }}" alt="" width="512" height="370" loading="lazy" decoding="async"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--blue hv-why-card--wide">
                         <div class="hv-why-card__copy">
                             <h3 class="hv-why-card__title">Clear Manufacturer-Direct Pricing</h3>
                             <p class="hv-why-card__text">Your quotation includes the agreed printing, die-cutting and delivery costs, with no additional die-cutting charges.</p>
                         </div>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-premium-materials.png') }}" alt="Box and packaging material samples" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-premium-materials.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
+                        <span class="hv-why-card__img"><img src="{{ asset('images/benefit-icons/pricing.webp') }}" alt="" width="512" height="370" loading="lazy" decoding="async"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--green">
                         <h3 class="hv-why-card__title">Free Design Support and Digital Proofs</h3>
                         <p class="hv-why-card__text">Share your logo, artwork or design idea. Our graphic designers prepare the print layout and digital proof for your approval before production begins.</p>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/why-design-support.png') }}" alt="Packaging designer preparing box artwork" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/why-design-support.png'), '(max-width: 768px) 100vw, 640px', true, true, false) !!}></span>
+                        <span class="hv-why-card__img"><img src="{{ asset('images/benefit-icons/design-support.webp') }}" alt="" width="512" height="370" loading="lazy" decoding="async"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--skin">
                         <h3 class="hv-why-card__title">Three Turnaround Options</h3>
                         <p class="hv-why-card__text">Choose the schedule that suits your business: rush in 4–6 business days, standard in 8–12 business days, or economy for bulk orders in 22–26 business days.</p>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-fast-production-management.webp') }}" alt="Clock showing production turnaround" width="1397" height="1126" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-fast-production-management.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
+                        <span class="hv-why-card__img"><img src="{{ asset('images/benefit-icons/turnaround.webp') }}" alt="" width="512" height="370" loading="lazy" decoding="async"></span>
                     </div>
                     <div class="hv-why-card hv-why-card--yellow hv-why-card--wide">
                         <div class="hv-why-card__copy">
                             <h3 class="hv-why-card__title">180-Day Returns</h3>
                             <p class="hv-why-card__text">If you need to return an eligible order, you have 180 days to request a replacement or refund. A return label is included, with no restocking fee. See our Refund and Exchange Policy for details.</p>
                         </div>
-                        <span class="hv-why-card__img"><img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-customer-service.webp') }}" alt="Support specialist ready to help with returns" width="1254" height="1254" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-customer-service.webp'), '(max-width: 768px) 90vw, 340px', true, true, false) !!}></span>
+                        <span class="hv-why-card__img"><img src="{{ asset('images/benefit-icons/returns.webp') }}" alt="" width="512" height="370" loading="lazy" decoding="async"></span>
                     </div>
                 </div>
             </div>
