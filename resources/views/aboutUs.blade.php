@@ -501,7 +501,7 @@
 <!-- Section 2: Trusted Brands -->
 <section class="trusted-brands-section">
     <div class="tb-container">
-        <h4 class="tb-heading">TRUSTED BY LEADING GLOBAL BRANDS</h4>
+        <h2 class="tb-heading">TRUSTED BY LEADING GLOBAL BRANDS</h2>
         @include('components.logo')
         <div class="tb-stats" id="counter-section">
             <div class="tb-stat-item">
@@ -537,14 +537,14 @@
                 <div class="cf-list-item">
                     <img src="{{ \App\Helpers\ImageAssets::url('uploads/fsc-certified.svg') }}" alt="FSC Certified" class="cf-list-icon" style="filter: hue-rotate(-20deg) brightness(0.6) saturate(2);" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/fsc-certified.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                     <div>
-                        <h4 class="cf-list-title">FSC® Certified Materials</h4>
+                        <h3 class="cf-list-title">FSC® Certified Materials</h3>
                         <p class="cf-list-text">Every box we produce is made from responsibly sourced forest products.</p>
                     </div>
                 </div>
                 <div class="cf-list-item">
                     <img src="{{ \App\Helpers\ImageAssets::url('uploads/recycling-icon.svg') }}" alt="Recyclable" class="cf-list-icon" style="filter: hue-rotate(-20deg) brightness(0.6) saturate(2);" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/recycling-icon.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                     <div>
-                        <h4 class="cf-list-title">100% Recyclable Structures</h4>
+                        <h3 class="cf-list-title">100% Recyclable Structures</h3>
                         <p class="cf-list-text">Innovative glue-free assembly methods that facilitate easy recycling.</p>
                     </div>
                 </div>
