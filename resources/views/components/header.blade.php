@@ -714,8 +714,10 @@
         }
     }
 </style>
+@if(empty($stableFonts))
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"></noscript>
+@endif
 <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/header-v2.css') }}?v={{ @filemtime(public_path('css/header-v2.css')) ?: 1 }}">
 
 <header class="site-header">

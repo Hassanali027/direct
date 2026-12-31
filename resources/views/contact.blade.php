@@ -27,7 +27,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
 .map-section .contact-container,
 .faq-section .contact-container { max-width:var(--container-width); }
 .contact-page .main-footer .container { max-width:var(--container-width); }
-.contact-grid { display:grid; grid-template-columns:minmax(0,1.06fr) minmax(420px,.94fr); align-items:center; gap:90px; }
+.contact-grid { display:grid; grid-template-columns:minmax(0,1.06fr) minmax(420px,.94fr); align-items:start; gap:90px; }
 .contact-breadcrumb { font-size: 13px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: #000; margin-top: 0; margin-bottom: 20px; font-family: 'Open Sans', sans-serif; }
 @media (max-width: 768px) { .contact-breadcrumb { display: none; } }
 .contact-breadcrumb a { color: #666; text-decoration: none; }
@@ -129,17 +129,22 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
 .contact-faq { margin-bottom:6px; }
 .contact-faq button { min-height:55px; padding:12px 16px; font-size:12px; }
 .contact-faq p { padding:0 16px 16px; font-size:12px; }
-@media (min-width: 901px) {
-    .contact-intro h1 { width:479px; max-width:none; }
-}
-/* Figma typography for the contact-page headline. */
 .contact-intro h1 {
     color:#1f1f1f;
-    font-family:'Open Sans', sans-serif;
-    font-size:32px;
+    font-size:clamp(24px, 2.4vw, 32px);
     font-weight:700;
-    line-height:45px;
-    letter-spacing:0;
+    line-height:1.2;
+    letter-spacing:-.025em;
+    text-wrap:balance;
+}
+.contact-intro h1 span {
+    display:block;
+    margin-top:10px;
+    color:var(--contact-primary);
+    font-size:clamp(18px, 1.6vw, 22px);
+    font-weight:600;
+    line-height:1.35;
+    letter-spacing:normal;
 }
 /* Figma typography for the contact-page intro copy. */
 .intro-copy {
@@ -275,7 +280,8 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
     transform:none;
     color:#fff;
 }
-    </style>
+        .contact-faq a { overflow-wrap:anywhere; color:var(--contact-primary); text-decoration:underline; }
+</style>
     <link rel="stylesheet" href="{{ \App\Helpers\ImageAssets::url('css/footer.css') }}?v={{ @filemtime(public_path('css/footer.css')) ?: 1 }}">
 </head>
 <body class="contact-page">
@@ -290,9 +296,8 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
                 </div>
                 <div class="contact-grid">
                     <div class="contact-intro">
-                        <p class="eyebrow">Live Support</p>
-                        <h1>Need Help With Your<br class="mobile-heading-break"> Packaging? Let's Talk<br class="mobile-heading-break"> Real Quick.</h1>
-                        <p class="intro-copy">Get in touch with our packaging experts for fast and reliable support. We help you choose the right packaging solutions based on your product, branding, and budget requirements.</p>
+                        <h1>Contact Direct Custom Boxes <span>Get a Free Quote for Custom Packaging Boxes</span></h1>
+                        <p class="intro-copy">Looking for custom packaging boxes for your brand? Contact Direct Custom Boxes, a custom packaging manufacturer with 10 years of industry experience, serving retail, e-commerce and growing brands across the USA. We manufacture personalized rigid boxes, mailer boxes, retail packaging and shipping boxes in your exact size, material and design, with free graphic design support, no die-cutting charges and free delivery.</p>
                         <div class="contact-details">
                             @if(!empty($siteSettings['company_phone']))
                             <a href="tel:{{ $siteSettings['company_phone'] }}" class="detail-item"><span class="detail-icon" aria-hidden="true" style="--contact-icon: url('{{ \App\Helpers\ImageAssets::url('images/contact-phone-icon.png') }}')"></span><span>{{ $siteSettings['company_phone'] }}</span></a>
@@ -300,7 +305,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
                             @if(!empty($siteSettings['company_email']))
                             <a href="mailto:{{ $siteSettings['company_email'] }}" class="detail-item"><span class="detail-icon" aria-hidden="true" style="--contact-icon: url('{{ \App\Helpers\ImageAssets::url('images/envelope 2.png') }}')"></span><span>{{ $siteSettings['company_email'] }}</span></a>
                             @endif
-                            <div class="detail-item"><span class="detail-icon" aria-hidden="true" style="--contact-icon: url('{{ \App\Helpers\ImageAssets::url('images/calendar 1.png') }}')"></span><span>Monday - Sunday</span></div>
+                            <div class="detail-item"><span class="detail-icon" aria-hidden="true" style="--contact-icon: url('{{ \App\Helpers\ImageAssets::url('images/calendar 1.png') }}')"></span><span>Monday - Friday</span></div>
                             @php
                                 $rawAddress = $siteSettings['company_address'] ?? '';
                                 $cleanAddress = strip_tags(str_replace(['<br>', '<br/>', '<br />'], ' ', $rawAddress));
@@ -336,11 +341,30 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
         </div></div></section>
         <section class="faq-section"><div class="container contact-container faq-container">
             <h2>Frequently Asked Questions</h2><div class="contact-faqs">
-                <article class="contact-faq"><button type="button" aria-expanded="false"><span>What type of retail boxes are best for luxury product packaging?</span><i class="fa-solid fa-plus"></i></button><p>Luxury rigid boxes, magnetic closure boxes, and premium sleeve boxes offer a refined unboxing experience while keeping products protected.</p></article>
-                <article class="contact-faq"><button type="button" aria-expanded="false"><span>Which retail boxes offer the most protect for fragile items?</span><i class="fa-solid fa-plus"></i></button><p>Our rigid boxes can be paired with fitted inserts to give delicate products extra protection in transit and on the shelf.</p></article>
-                <article class="contact-faq"><button type="button" aria-expanded="false"><span>Do retail boxes have customizable shapes and structures?</span><i class="fa-solid fa-plus"></i></button><p>Yes. We customise the size, structure, material, printing, and finishing to suit your product and brand.</p></article>
-                <article class="contact-faq"><button type="button" aria-expanded="false"><span>What printing customization are available for retail boxes?</span><i class="fa-solid fa-plus"></i></button><p>Choose from full-colour printing, foil stamping, embossing, debossing, spot UV, and other premium finishes.</p></article>
-                <article class="contact-faq"><button type="button" aria-expanded="false"><span>What printing customization are available for retail boxes?</span><i class="fa-solid fa-plus"></i></button><p>Send us your packaging requirements and our team will get back to you with a tailored quote as quickly as possible.</p></article>
+                <article class="contact-faq">
+                    <button type="button" aria-expanded="false"><span>How can I get a free quote for custom packaging boxes?</span><i class="fa-solid fa-plus"></i></button>
+                    <p>Email your box style, size, quantity and printing requirements to <a href="mailto:support@directcustomboxes.com">support@directcustomboxes.com</a> or fill out our contact form. Our team will reply with a fast, tailored quote.</p>
+                </article>
+                <article class="contact-faq">
+                    <button type="button" aria-expanded="false"><span>What is the minimum order quantity for custom boxes?</span><i class="fa-solid fa-plus"></i></button>
+                    <p>Orders start at just 50 units, ideal for small businesses, startups and growing brands, with wholesale pricing on bulk orders.</p>
+                </article>
+                <article class="contact-faq">
+                    <button type="button" aria-expanded="false"><span>Do you offer free design support and delivery?</span><i class="fa-solid fa-plus"></i></button>
+                    <p>Yes. Every order includes free graphic design support, no die-cutting charges and free delivery across the USA.</p>
+                </article>
+                <article class="contact-faq">
+                    <button type="button" aria-expanded="false"><span>What types of custom boxes do you manufacture?</span><i class="fa-solid fa-plus"></i></button>
+                    <p>We make apparel, cosmetic, bakery, gift, jewelry, retail and shipping boxes, plus rigid, corrugated, kraft and mailer boxes, fully customizable in size, printing and premium finishes.</p>
+                </article>
+                <article class="contact-faq">
+                    <button type="button" aria-expanded="false"><span>How can I contact Direct Custom Boxes?</span><i class="fa-solid fa-plus"></i></button>
+                    <p>Email us at <a href="mailto:support@directcustomboxes.com">support@directcustomboxes.com</a> or use the contact form. We are available Monday - Friday.</p>
+                </article>
+                <article class="contact-faq">
+                    <button type="button" aria-expanded="false"><span>What are your delivery estimates?</span><i class="fa-solid fa-plus"></i></button>
+                    <p>{{ \App\Support\DeliveryTimes::SUMMARY }}.</p>
+                </article>
             </div>
         </div></section>
     </main>
@@ -369,27 +393,7 @@ body.contact-page { margin:0; color:var(--contact-dark); background:var(--contac
             });
         });
 
-        const mobileFaqTitles = [
-            'Which printing method is best for small orders?',
-            'Which retail boxes offer the most protect for fragile items?',
-            'Do retail boxes have customizable shapes and structures?',
-            'What printing customization are available for retail boxes?',
-            'What printing customization are available for retail boxes?'
-        ];
-        const faqTitleElements = document.querySelectorAll('.contact-faq button span');
-
-        function updateFaqTitlesForViewport() {
-            const isMobile = window.matchMedia('(max-width: 480px)').matches;
-            faqTitleElements.forEach((title, index) => {
-                if (!title.dataset.desktopTitle) {
-                    title.dataset.desktopTitle = title.textContent;
-                }
-                title.textContent = isMobile ? mobileFaqTitles[index] : title.dataset.desktopTitle;
-            });
-        }
-
-        updateFaqTitlesForViewport();
-        window.addEventListener('resize', updateFaqTitlesForViewport);document.querySelector('#name').addEventListener('input', (event) => {
+        document.querySelector('#name').addEventListener('input', (event) => {
             event.target.value = event.target.value.replace(/[^A-Za-z\s'-]/g, '');
         });
         document.querySelector('#phone').addEventListener('input', (event) => {

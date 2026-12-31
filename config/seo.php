@@ -8,8 +8,8 @@ return [
         'description' => 'Order custom printed boxes for retail, gifts and shipping. Explore rigid boxes, mailer boxes and folding cartons, then request a free quote.',
     ],
     'about' => [
-        'title' => 'About Direct Custom Boxes | Custom Packaging',
-        'description' => 'Meet Direct Custom Boxes and see how we design and manufacture branded packaging, from the first box sample to the finished run.',
+        'title' => 'About DirectCustomBoxes | Custom Packaging Manufacturer',
+        'description' => 'Meet DirectCustomBoxes, founded by Flip Johns. Learn about our custom packaging manufacturing, free design support, low minimums and free worldwide shipping.',
     ],
     'faq' => [
         'title' => 'Custom Packaging FAQs | Direct Custom Boxes',

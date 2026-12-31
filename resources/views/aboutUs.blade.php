@@ -1,596 +1,240 @@
-@include('components.htmlboilerplate', [
-    'preloadHeroDesktop' => 'uploads/dcb-approved-about-us-desktop.webp',
-    'preloadHeroMobile' => 'uploads/dcb-approved-why-choose-us-mobile.webp',
-])
-<style>
-    .about-passion-section {
-        display: flex;
-        justify-content: center;
-        padding: 30px 0;
-        width: 100%;
-    }
+@push('page-styles')
+    <link rel="stylesheet" href="{{ asset('css/about.css') }}?v={{ filemtime(public_path('css/about.css')) }}">
+@endpush
+@include('components.htmlboilerplate', ['homeDesign' => true, 'stableFonts' => true])
+@include('components.header', ['stableFonts' => true])
 
-    .passion-container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        max-width: 1440px;
-        width: 100%;
-        margin: 0 auto;
-        gap: 60px;
-        padding: 0 24px;
-    }
-
-    .passion-content {
-        max-width: 546px;
-    }
-
-    .passion-heading {
-        max-width: 512px;
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 700;
-        font-size: 32px;
-        line-height: 44px;
-        color: var(--section-text-color);
-        margin-bottom: 12px;
-    }
-
-    .passion-paragraph {
-        font-family: 'DM Sans', sans-serif;
-        font-weight: 400;
-        font-size: 16px;
-        line-height: 26px;
-        color: var(--section-text-color);
-        text-align: justify;
-    }
-
-    .passion-images {
-        position: relative;
-        width: 560px;
-        height: 560px;
-        flex-shrink: 0;
-    }
-
-    .passion-img-main {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        border-radius: 16px;
-    }
-
-    .passion-img-overlap {
-        position: absolute;
-        bottom: -16px;
-        left: -32px;
-        width: 187.59px;
-        height: 124px;
-        object-fit: contain;
-        background-color: #FFFDF7;
-        box-sizing: border-box;
-    }
-
-    @media (max-width: 1024px) {
-        .passion-container {
-            flex-direction: column-reverse;
-            align-items: center;
-        }
-        .passion-images {
-            width: 100%;
-            max-width: 560px;
-            height: auto;
-            aspect-ratio: 1;
-        }
-        .passion-img-overlap {
-            left: 0;
-            bottom: 0;
-        }
-    }
-
-    .mission-vision-section {
-        display: flex;
-        justify-content: center;
-        padding: 0 0 30px 0;
-        width: 100%;
-    }
-
-    .mission-vision-container {
-        display: flex;
-        gap: 24px;
-        max-width: 1440px;
-        width: 100%;
-        width: 100%;
-        justify-content: center;
-        padding: 0 24px;
-    }
-
-    .mv-card {
-        width: 100%;
-        max-width: 594px;
-        flex: 1 1 0;
-        height: 270px;
-        background: #FFFDF7;
-        border: 1px solid var(--primary-color);
-        border-radius: 16px;
-        padding: 45px 48px;
-        box-shadow: 0px 2px 4px 0px #0000002E;
-        box-sizing: border-box;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .mv-icon img {
-        width: 40.09px;
-        height: 40.14px;
-    }
-
-    .mv-icon.vision-icon img {
-        width: 44px;
-        height: 30px;
-    }
-
-    .mv-heading {
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 700;
-        font-size: 24px;
-        color: var(--section-text-color);
-        margin-top: 24px;
-        margin-bottom: 16px;
-    }
-
-    .mv-text {
-        font-family: 'DM Sans', sans-serif;
-        font-weight: 400;
-        font-size: 16px;
-        line-height: 26px;
-        color: #444748;
-    }
-
-    @media (max-width: 768px) {
-        .mission-vision-container {
-            flex-direction: column;
-            align-items: center;
-        }
-        .mv-card {
-            width: 100%;
-            max-width: 364px;
-            height: 260px;
-            padding: 20px 24px;
-        }
-        .mv-heading {
-            margin-top: 12px;
-            margin-bottom: 8px;
-            font-size: 18px;
-        }
-        .mv-text {
-            text-align: justify;
-            font-size: 14px;
-            line-height: 22px;
-        }
-    }
-
-    /* Section 1: Packaging Excellence */
-    .packaging-excellence {
-        background-color: var(--primary-color);
-        color: #FFFFFF;
-        padding: 30px 0;
-        width: 100%;
-        display: flex;
-        justify-content: center;
-    }
-    .pe-container {
-        max-width: 1440px;
-        width: 100%;
-        padding: 0 24px;
-    }
-    .pe-heading {
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 700;
-        font-size: 32px;
-        margin-bottom: 0px;
-        position: relative;
-        color: #FFFFFF;
-    }
-    .pe-heading::after {
-        content: '';
-        display: block;
-        width: 80px;
-        height: 3px;
-        background-color: #FFFFFF;
-        margin-top: 7px;
-    }
-    .pe-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 24px;
-        margin-top: 9px;
-    }
-    .pe-column {
-        padding-right: 24px;
-        border-right: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .pe-column:last-child {
-        border-right: none;
-    }
-    .pe-col-title {
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 700;
-        font-size: 18px;
-        margin-bottom: 16px;
-        color: #FFFFFF;
-    }
-    .pe-col-text {
-        font-family: 'DM Sans', sans-serif;
-        font-weight: 400;
-        font-size: 16px;
-        line-height: 22px;
-        opacity: 0.9;
-        color: #FFFFFF;
-    }
-
-    @media (max-width: 1024px) {
-        .pe-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-        .pe-column:nth-child(2) {
-            border-right: none;
-        }
-    }
-    @media (max-width: 600px) {
-        .pe-heading {
-            font-size: 24px;
-        }
-        .pe-heading::after {
-            margin-top: 16px;
-        }
-        .pe-grid {
-            grid-template-columns: 1fr;
-            margin-top: 40px;
-            gap: 32px;
-        }
-        .pe-column {
-            border-right: none;
-            border-bottom: none;
-            padding-right: 0;
-            padding-bottom: 0;
-            border-left: 1px solid rgba(255, 255, 255, 0.3);
-            padding-left: 20px;
-        }
-        .pe-column:last-child {
-            border-bottom: none;
-        }
-    }
-
-    /* Section 2: Trusted Brands */
-    .trusted-brands-section {
-        padding: 30px 0;
-        width: 100%;
-        display: flex;
-        justify-content: center;
-        background-color: #FFFFFF;
-        text-align: center;
-    }
-    .tb-container {
-        max-width: 1440px;
-        width: 100%;
-        padding: 0 24px;
-    }
-    .tb-heading {
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 700;
-        font-size: 20px;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-        color: #444748;
-        margin-bottom: 20px;
-    }
-
-    .tb-logos {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: 60px;
-        flex-wrap: wrap;
-        margin-bottom: 30px;
-    }
-    .tb-logos img {
-        max-height: 40px;
-        opacity: 0.8;
-        filter: grayscale(100%);
-    }
-    .tb-stats {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        flex-wrap: wrap;
-        gap: 40px;
-    }
-    .tb-stat-item {
-        flex: 1;
-        min-width: 150px;
-    }
-    .tb-stat-number {
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 700;
-        font-size: 48px;
-        color: var(--primary-color);
-        margin-bottom: 8px;
-    }
-    .tb-stat-label {
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 600;
-        font-size: 12px;
-        letter-spacing: 1px;
-        text-transform: uppercase;
-        color: #666;
-    }
-
-    /* Section 3: Circular Future */
-    .circular-future-section {
-        display: flex;
-        justify-content: center;
-        padding: 30px 0;
-        width: 100%;
-        background-color: #FFFDF7;
-    }
-    .cf-container {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        max-width: 1440px;
-        width: 100%;
-        margin: 0 auto;
-        gap: 60px;
-        padding: 0 24px;
-    }
-    .cf-image-wrapper {
-        flex: 1;
-    }
-    .cf-image {
-        width: 100%;
-        border-radius: 16px;
-        object-fit: cover;
-    }
-    .cf-content {
-        flex: 1;
-    }
-    .cf-heading {
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 700;
-        font-size: 32px;
-        color: var(--section-text-color);
-        margin-bottom: 24px;
-    }
-    .cf-desc {
-        font-family: 'DM Sans', sans-serif;
-        font-weight: 400;
-        font-size: 16px;
-        line-height: 26px;
-        color: var(--section-text-color);
-        margin-bottom: 40px;
-    }
-    .cf-list {
-        display: flex;
-        flex-direction: column;
-        gap: 24px;
-    }
-    .cf-list-item {
-        display: flex;
-        gap: 16px;
-        align-items: flex-start;
-    }
-    .cf-list-icon {
-        width: 24px;
-        height: 24px;
-        flex-shrink: 0;
-    }
-    .cf-list-title {
-        font-family: 'Open Sans', sans-serif;
-        font-weight: 700;
-        font-size: 16px;
-        color: var(--section-text-color);
-        margin-bottom: 4px;
-    }
-    .cf-list-text {
-        font-family: 'DM Sans', sans-serif;
-        font-weight: 400;
-        font-size: 14px;
-        line-height: 22px;
-        color: var(--section-text-color);
-    }
-
-    @media (max-width: 1024px) {
-        .cf-container {
-            flex-direction: column;
-        }
-        .circular-future-section {
-            padding-bottom: 15px;
-        }
-    }
-    @media (max-width: 768px) {
-        .tb-stats {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 30px 15px;
-        }
-        .tb-stat-item {
-            min-width: 0;
-            flex: unset;
-        }
-        .tb-stat-number {
-            font-size: 36px; /* slightly smaller for very small screens */
-        }
-    }
-</style>
-<main class="about-us-page">
-@include('components.header')
-@include('components.inner-hero')
-
-<section class="about-passion-section">
-    <div class="passion-container">
-        <div class="passion-content">
-            <h2 class="passion-heading">Born from a Passion for Premium Packaging</h2>
-            <p class="passion-paragraph" style="margin-bottom: 12px;">
-                Every exceptional product deserves packaging that reflects its quality,
-                craftsmanship, and identity. We believe packaging is more than
-                protection—it’s the first impression of your brand and an essential part of
-                the customer experience.
-            </p>
-            <p class="passion-paragraph">
-                Combining creative design with advanced manufacturing, we craft
-                premium custom packaging solutions that blend durability, functionality,
-                and luxury. From concept to production, our team helps brands create
-                packaging that strengthens their identity, enhances product
-                presentation, and leaves a lasting impression.
-            </p>
-        </div>
-        <div class="passion-images">
-            <img src="{{ \App\Helpers\ImageAssets::url('uploads/born-from-passion.png') }}" alt="Born from a Passion" class="passion-img-main" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/born-from-passion.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
-            <img src="{{ \App\Helpers\ImageAssets::url('uploads/dcb-approved-years-of-expertise.webp') }}" alt="10+ Years of Expertise" class="passion-img-overlap" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/dcb-approved-years-of-expertise.webp'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
-        </div>
-    </div>
-</section>
-
-<section class="mission-vision-section">
-    <div class="mission-vision-container">
-        <!-- Mission Card -->
-        <div class="mv-card">
-            <span class="mv-icon">
-                <img src="{{ \App\Helpers\ImageAssets::url('uploads/our-mission.svg') }}" alt="Our Mission" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/our-mission.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
-            </span>
-            <h3 class="mv-heading">Our Mission</h3>
-            <p class="mv-text">To elevate brand value through the mastery of structure and material, setting the global standard for luxury B2B packaging solutions that respect both the creator and the environment.</p>
-        </div>
-
-        <!-- Vision Card -->
-        <div class="mv-card">
-            <span class="mv-icon vision-icon">
-                <img src="{{ \App\Helpers\ImageAssets::url('uploads/our-vision.svg') }}" alt="Our Vision" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/our-vision.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
-            </span>
-            <h3 class="mv-heading">Our Vision</h3>
-            <p class="mv-text">To redefine the unboxing experience as a moment of profound brand connection, leading a sustainable revolution in the high-end packaging industry through continuous innovation.</p>
-        </div>
-    </div>
-</section>
-
-<!-- Section 1: Packaging Excellence -->
-<section class="packaging-excellence">
-    <div class="pe-container">
-        <h2 class="pe-heading">Packaging Excellence You Can Trust</h2>
-        <div class="pe-grid">
-            <div class="pe-column">
-                <h3 class="pe-col-title">Quality</h3>
-                <p class="pe-col-text">Zero-compromise standards in material sourcing and assembly precision.</p>
-            </div>
-            <div class="pe-column">
-                <h3 class="pe-col-title">Innovation</h3>
-                <p class="pe-col-text">Constant exploration of new structural mechanics and bio-composite materials.</p>
-            </div>
-            <div class="pe-column">
-                <h3 class="pe-col-title">Integrity</h3>
-                <p class="pe-col-text">Transparent partnerships built on reliability, ethical manufacturing, and trust.</p>
-            </div>
-            <div class="pe-column">
-                <h3 class="pe-col-title">Sustainability</h3>
-                <p class="pe-col-text">Proactive carbon reduction and circular design philosophies in every project.</p>
+<main class="about-page">
+    <section class="about-split about-lead">
+        <div>
+            <small>About DirectCustomBoxes</small>
+            <h1>A Packaging Manufacturer Built Around Your Brand</h1>
+            <p>We are DirectCustomBoxes, a custom packaging manufacturer with 10 years of manufacturing experience. From the first design discussion to the finished boxes, we work with businesses to create packaging that fits their products, reflects their identity and meets their commercial needs.</p>
+            <p>Whether you are introducing your first product or managing packaging for an established range, our team brings together structural customization, material selection, graphic design and printing to make the ordering process straightforward.</p>
+            <div class="actions">
+                <a class="hv-btn hv-btn--orange" href="/request-quote/">Get a Free Quote ↗</a>
+                <a href="/contact-us/">Talk to Our Packaging Experts</a>
             </div>
         </div>
-    </div>
-</section>
+        <img src="{{ asset('images/about-packaging.webp') }}" width="1200" height="1200" alt="Direct Custom Boxes presentation boxes and perfume packaging" fetchpriority="high" decoding="async">
+    </section>
 
-<!-- Section 2: Trusted Brands -->
-<section class="trusted-brands-section">
-    <div class="tb-container">
-        <h2 class="tb-heading">TRUSTED BY LEADING GLOBAL BRANDS</h2>
-        @include('components.logo')
-        <div class="tb-stats" id="counter-section">
-            <div class="tb-stat-item">
-                <div class="tb-stat-number"><span class="counter" data-target="500">0</span>+</div>
-                <div class="tb-stat-label">GLOBAL PROJECTS</div>
-            </div>
-            <div class="tb-stat-item">
-                <div class="tb-stat-number"><span class="counter" data-target="200">0</span>+</div>
-                <div class="tb-stat-label">ELITE CLIENTS</div>
-            </div>
-            <div class="tb-stat-item">
-                <div class="tb-stat-number"><span class="counter" data-target="30">0</span>+</div>
-                <div class="tb-stat-label">STATES SERVED</div>
-            </div>
-            <div class="tb-stat-item">
-                <div class="tb-stat-number"><span class="counter" data-target="99">0</span>%</div>
-                <div class="tb-stat-label">SATISFACTION</div>
-            </div>
-        </div>
-    </div>
-</section>
+    <section class="strip">
+        <span>10 Years of Manufacturing Experience</span>
+        <span>Starting at 50 Units</span>
+        <span>Free Design Support</span>
+        <span>Free Worldwide Shipping</span>
+    </section>
 
-<!-- Section 3: Circular Future -->
-<section class="circular-future-section">
-    <div class="cf-container">
-        <div class="cf-image-wrapper">
-            <img src="{{ \App\Helpers\ImageAssets::url('uploads/circular-future.png') }}" alt="Circular Future" class="cf-image" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/circular-future.png'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
+    <section class="about-split">
+        <div class="storyphoto">
+            <img src="{{ asset('images/about-design.webp') }}" width="1200" height="1200" alt="A designer assembling a printed carton prototype" loading="lazy" decoding="async">
         </div>
-        <div class="cf-content">
-            <h2 class="cf-heading">Building a Circular Future</h2>
-            <p class="cf-desc">We believe that true luxury should not come at a cost to our planet. Our circular packaging initiatives ensure that every structural design is as sustainable as it is sophisticated.</p>
-            <div class="cf-list">
-                <div class="cf-list-item">
-                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/fsc-certified.svg') }}" alt="FSC Certified" class="cf-list-icon" style="filter: hue-rotate(-20deg) brightness(0.6) saturate(2);" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/fsc-certified.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
-                    <div>
-                        <h3 class="cf-list-title">FSC® Certified Materials</h3>
-                        <p class="cf-list-text">Every box we produce is made from responsibly sourced forest products.</p>
-                    </div>
+        <div>
+            <small>Our story</small>
+            <h2>Why We Started DirectCustomBoxes</h2>
+            <p>Founded by Flip Johns, DirectCustomBoxes is built around a simple idea: businesses should be able to order packaging made for their products, rather than adapt their products to standard packaging.</p>
+            <p>A box may look impressive in a design file, but its success depends on how it works in practice. The dimensions must suit the product, the material must suit its intended use, and the artwork should look consistent when printed and assembled. These decisions can become complicated when a business has to coordinate them separately.</p>
+            <p>Our approach brings those conversations together. We help customers understand the available structures, materials, printing methods and finishes before an order enters production. We want every business, from a growing independent brand to an established company, to have access to well-considered custom packaging without an unnecessarily complicated process.</p>
+            <p>With a decade of manufacturing experience behind our work, our focus remains on dependable production, clear communication and packaging designed around the customer.</p>
+        </div>
+    </section>
+
+    <section class="tinted">
+        <h2 class="center">What We Work Towards</h2>
+        <div class="about-grid">
+            <article class="box">
+                <h3>Our Mission</h3>
+                <p>To make custom packaging accessible and practical for businesses of different sizes by providing suitable structures, thoughtful design, quality materials and clear manufacturing support.</p>
+            </article>
+            <article class="box">
+                <h3>Our Vision</h3>
+                <p>To become a trusted manufacturing partner for brands worldwide, known for reliable communication, consistent packaging and long-term customer relationships.</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="packaging-range">
+        <div class="center">
+            <h2>Packaging for the Way Your Business Operates</h2>
+            <p>Our packaging is made to order. We work with customers to select structures and materials suited to their product dimensions, intended presentation and order requirements.</p>
+        </div>
+        <div class="about-grid products">
+            <a href="/retail-boxes/" class="hv-cat-card">
+                <span class="hv-cat-card__img">
+                    <img src="{{ asset('images/about-retail.webp') }}" width="880" height="880" alt="Printed skincare cartons and matching pump bottle" loading="lazy" decoding="async">
+                </span>
+                <div class="hv-cat-card__body">
+                    <h3 class="hv-cat-card__title">
+                        <span>Retail and Product Packaging</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </h3>
+                    <p>Printed cartons and product boxes for businesses selling cosmetics, apparel, baked goods, accessories and other retail merchandise.</p>
                 </div>
-                <div class="cf-list-item">
-                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/recycling-icon.svg') }}" alt="Recyclable" class="cf-list-icon" style="filter: hue-rotate(-20deg) brightness(0.6) saturate(2);" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/recycling-icon.svg'), '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
-                    <div>
-                        <h3 class="cf-list-title">100% Recyclable Structures</h3>
-                        <p class="cf-list-text">Innovative glue-free assembly methods that facilitate easy recycling.</p>
-                    </div>
+            </a>
+            <a href="/rigid-boxes/" class="hv-cat-card">
+                <span class="hv-cat-card__img">
+                    <img src="{{ asset('images/about-rigid.webp') }}" width="880" height="880" alt="Rigid watch presentation box with a fitted insert" loading="lazy" decoding="async">
+                </span>
+                <div class="hv-cat-card__body">
+                    <h3 class="hv-cat-card__title">
+                        <span>Rigid and Presentation Boxes</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </h3>
+                    <p>Structured packaging for premium product ranges, corporate gifts, jewelry and branded collections.</p>
                 </div>
-            </div>
+            </a>
+            <a href="/corrugated-boxes/" class="hv-cat-card">
+                <span class="hv-cat-card__img">
+                    <img src="{{ asset('images/about-mailer.webp') }}" width="880" height="880" alt="Open kraft mailer with protective tissue paper" loading="lazy" decoding="async">
+                </span>
+                <div class="hv-cat-card__body">
+                    <h3 class="hv-cat-card__title">
+                        <span>E-Commerce and Corrugated Packaging</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </h3>
+                    <p>Custom mailers and corrugated boxes designed around the requirements of online retail, order handling and distribution.</p>
+                </div>
+            </a>
+            <a href="/display-boxes/" class="hv-cat-card">
+                <span class="hv-cat-card__img">
+                    <img src="{{ asset('images/about-display.webp') }}" width="880" height="880" alt="Countertop display box filled with packaged snack bars" loading="lazy" decoding="async">
+                </span>
+                <div class="hv-cat-card__body">
+                    <h3 class="hv-cat-card__title">
+                        <span>Displays and Packaging Accessories</span>
+                        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </h3>
+                    <p>Retail display boxes, sleeves, inserts, labels, stickers and bags to complement the way products are presented or packed.</p>
+                </div>
+            </a>
         </div>
-    </div>
-</section>
-@include('components.testimonal')
-@include('components.cta')
-@include('components.footer')
+        <div class="packaging-guide">
+            <p>We also help customers choose suitable paperboard, kraft, corrugated board or rigid board and compatible printing or finishing options for each project. The choice depends on the actual packaging design, product and intended use.</p>
+            <a class="hv-btn hv-btn--orange" href="/">Explore Our Custom Boxes ↗</a>
+        </div>
+    </section>
+
+    <section class="about-split process tinted">
+        <div>
+            <small>Our process</small>
+            <h2>From Your Requirements to the Finished Order</h2>
+            <img src="{{ asset('images/about-printing.webp') }}" width="1200" height="675" alt="Printed carton sheets coming off a printing press" loading="lazy" decoding="async">
+        </div>
+        <ol class="steps">
+            <li>
+                <b>01</b>
+                <h3>Understand your packaging needs</h3>
+                <p>We begin with your product measurements, intended use, preferred box style, quantity and brand requirements.</p>
+            </li>
+            <li>
+                <b>02</b>
+                <h3>Develop the packaging specification</h3>
+                <p>Our team discusses compatible materials, construction, artwork and finishing choices and prepares a quotation based on the selected specifications.</p>
+            </li>
+            <li>
+                <b>03</b>
+                <h3>Design and proof approval</h3>
+                <p>Our graphic designers prepare the artwork on the packaging layout. We share a digital proof so you can review and approve the design before production begins.</p>
+            </li>
+            <li>
+                <b>04</b>
+                <h3>Manufacture and review</h3>
+                <p>Following your approval, we manufacture the packaging according to the agreed design and requirements. We check the relevant specifications, print and assembly before dispatch.</p>
+            </li>
+            <li>
+                <b>05</b>
+                <h3>Deliver and support</h3>
+                <p>We arrange free worldwide shipping and remain available to help with order-related questions, including repeat orders.</p>
+            </li>
+        </ol>
+    </section>
+
+    <section class="quality">
+        <article>
+            <img src="{{ asset('images/about-proof.webp') }}" width="1200" height="675" alt="Magnifier over a color proof and print registration strip" loading="lazy" decoding="async">
+            <div>
+                <h2>Quality Begins Before Printing</h2>
+                <p>Good packaging requires more than an attractive design. It begins with selecting a suitable material, planning the dimensions and artwork correctly and making sure the structure can be produced according to the agreed specification.</p>
+                <p>We review the print layout, material compatibility and assembly requirements as part of the manufacturing process. The approved artwork and product measurements provide a reference for the finished packaging. This helps customers maintain a consistent presentation when placing repeat orders.</p>
+            </div>
+        </article>
+        <article>
+            <img src="{{ asset('images/about-board.webp') }}" width="1120" height="630" alt="Corrugated kraft board and colored paperboard samples" loading="lazy" decoding="async">
+            <div>
+                <h2>Thoughtful Use of Materials</h2>
+                <p>We encourage customers to select a material and structure that suit their product without adding unnecessary packaging. Paper-based options such as kraft and cardboard can be considered where appropriate. We also discuss how finishes, coatings and other components influence the overall material selection.</p>
+                <p>Recyclability and environmental characteristics depend on the final construction and materials. Our team can discuss suitable options during your quotation.</p>
+            </div>
+        </article>
+    </section>
+
+    <section class="tinted">
+        <h2 class="center">Practical Benefits of Working Directly With a Manufacturer</h2>
+        <div class="about-grid perks">
+            <article>
+                <svg class="benefit-icon" viewBox="-5 -5 34 34" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 8l8-4 8 4v8l-8 4-8-4z M4 8l8 4 8-4 M12 12v8 M8 6l8 4"/>
+                </svg>
+                <h3>Custom Sizes and Structures</h3>
+                <p>Boxes made to your approved dimensions and intended use.</p>
+            </article>
+            <article>
+                <svg class="benefit-icon" viewBox="-5 -5 34 34" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 11h7v7H4z M13 11h7v7h-7z M8 3h8v6H8z"/>
+                </svg>
+                <h3>Minimum Order of 50 Units</h3>
+                <p>Order from 50 units and scale up as your business grows.</p>
+            </article>
+            <article>
+                <svg class="benefit-icon" viewBox="-5 -5 34 34" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h10v5 M11 20H4V4 M8 8h3 M8 12h3 M13 16l-1 4 4-1 5-5-3-3z M17 12l3 3"/>
+                </svg>
+                <h3>Free Design Support and Digital Proofs</h3>
+                <p>Get free help preparing your artwork and review a digital proof before production.</p>
+            </article>
+            <article>
+                <svg class="benefit-icon" viewBox="-5 -5 34 34" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 4h8l8 8-8 8-8-8z M8 8h.01"/>
+                </svg>
+                <h3>Manufacturer-Direct Pricing</h3>
+                <p>Get a quote based on your box specifications, with no extra die-cutting fees.</p>
+            </article>
+            <article>
+                <svg class="benefit-icon" viewBox="-5 -5 34 34" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 6h11v10H3z M14 10h4l3 4v2h-7 M3 10h4 M2 13h4 M7 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M18 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+                </svg>
+                <h3>Free Worldwide Shipping</h3>
+                <p>Free worldwide shipping on custom packaging orders.</p>
+            </article>
+            <article>
+                <svg class="benefit-icon" viewBox="-5 -5 34 34" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M12 7v5l3 2"/>
+                </svg>
+                <h3>Three Turnaround Options</h3>
+                <p>{{ \App\Support\DeliveryTimes::SUMMARY }}.</p>
+            </article>
+        </div>
+        <div class="returns">
+            <svg class="benefit-icon" viewBox="-5 -5 34 34" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 14v-2a9 9 0 0 1 18 0v2 M3 14h4v5H5a2 2 0 0 1-2-2z M21 14h-4v5h2a2 2 0 0 0 2-2z M17 19c0 2-2 2-5 2"/>
+            </svg>
+            <h3>Customer Support and 180-Day Returns</h3>
+            <p>Get help with your order. Eligible orders include 180-day returns for a refund or replacement, with a return label and no restocking fee. See our <a href="https://directcustomboxes.com/return-policy/">Refund and Exchange Policy</a>.</p>
+        </div>
+    </section>
+
+    <section class="about-split">
+        <div>
+            <small>Our customers</small>
+            <h2>Built for Businesses at Every Stage</h2>
+            <p>We work with independent businesses, online retailers, established brands and companies planning new product lines. Each has different packaging requirements: some need a smaller initial order to introduce a new collection, while others require repeat production across different sizes and artwork versions.</p>
+            <p>Our goal is to understand those requirements, provide clear manufacturing options and help each business maintain a packaging identity that suits its products.</p>
+        </div>
+        <img src="{{ asset('images/about-collection.webp') }}" width="880" height="880" alt="Custom packaging for a range of retail products" loading="lazy" decoding="async">
+    </section>
 </main>
 
-<script>
-document.addEventListener("DOMContentLoaded", () => {
-    const counters = document.querySelectorAll('.counter');
-    const speed = 100; // The lower the slower
-
-    const animateCounters = () => {
-        counters.forEach(counter => {
-            const updateCount = () => {
-                const target = +counter.getAttribute('data-target');
-                const count = +counter.innerText;
-                const inc = target / speed;
-
-                if (count < target) {
-                    counter.innerText = Math.ceil(count + inc);
-                    setTimeout(updateCount, 15);
-                } else {
-                    counter.innerText = target;
-                }
-            };
-            updateCount();
-        });
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        if(entries[0].isIntersecting) {
-            animateCounters();
-            observer.disconnect();
-        }
-    }, { threshold: 0.5 });
-
-    const section = document.getElementById('counter-section');
-    if (section) {
-        observer.observe(section);
-    }
-});
-</script>
-
+@include('components.footer')
+</body>
+</html>
