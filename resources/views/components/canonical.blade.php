@@ -24,6 +24,7 @@
     $socialType = !empty($blog ?? null) ? 'article' : 'website';
 @endphp
 <link rel="canonical" href="{{ $canonicalUrl }}">
+<meta name="robots" content="{{ !empty($robots) ? $robots : (!empty($blog['robots']) ? $blog['robots'] : 'index,follow') }}">
 <meta name="theme-color" content="#0F4C5C">
 <meta name="author" content="{{ $pageAuthorName }}">
 <meta name="publisher" content="{{ $siteMetaName }}">

@@ -20,9 +20,6 @@
     @if(!empty($metaKeywords))
         <meta name="keywords" content="{{ $metaKeywords }}">
     @endif
-    @if(!empty($robots))
-        <meta name="robots" content="{{ $robots }}">
-    @endif
     @if(!empty($homeDesign))
     {{-- Pages in the home page design: same fonts, base styles and stylesheet as homepage.blade.php --}}
     <link rel="preconnect" href="https://fonts.googleapis.com">
