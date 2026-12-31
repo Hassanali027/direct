@@ -23,7 +23,7 @@
                 <p class="hv-lead hv-center">Specialized structural packaging solutions engineered for maximum impact and
                     protection.</p>
 
-                <div class="hv-products__grid">
+                <div id="category-products" class="hv-products__grid">
                     @foreach ($products as $p)
                         @php
                             $pImg = '';
@@ -79,6 +79,35 @@
                         </a>
                     @endforeach
                 </div>
+                <div class="hv-products__more" hidden>
+                    <button class="hv-btn hv-btn--orange" type="button" aria-controls="category-products">Load More</button>
+                </div>
+                <script>
+                    (() => {
+                        const grid = document.getElementById('category-products');
+                        const controls = grid.nextElementSibling;
+                        const button = controls.querySelector('button');
+                        const cards = Array.from(grid.children);
+                        const narrow = window.matchMedia('(max-width: 768px)');
+                        let batches = 1;
+
+                        function update() {
+                            const columns = narrow.matches ? 2 : 4;
+                            const limit = batches * 4 * columns;
+                            cards.forEach((card, index) => { card.hidden = index >= limit; });
+                            controls.hidden = cards.length <= limit;
+                        }
+
+                        button.addEventListener('click', () => {
+                            const firstNew = cards.find(card => card.hidden);
+                            batches++;
+                            update();
+                            if (firstNew) firstNew.focus({ preventScroll: true });
+                        });
+                        narrow.addEventListener('change', update);
+                        update();
+                    })();
+                </script>
             </div>
         </section>
         @endif

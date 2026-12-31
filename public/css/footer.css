@@ -478,12 +478,10 @@
     }
 
     .brand-description {
-        margin-top: 0;
+        max-width: 65ch;
+        margin: 0 auto 16px;
         text-align: justify;
-        margin-bottom: 16px;
-        width: 97%;
-        height: auto;
-        line-height: 20px;
+        line-height: 1.5;
     }
 
     .social-links {
@@ -569,6 +567,27 @@
 
     .payment-group {
         display: none !important;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1200px) {
+    .footer-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    }
+
+    .footer-column:nth-child(4) {
+        grid-column: auto;
+        text-align: left;
+    }
+
+    .footer-column:nth-child(4) .footer-contact {
+        align-items: flex-start;
+        text-align: left;
+        overflow-wrap: anywhere;
+    }
+
+    .footer-column:nth-child(4) .contact-item {
+        justify-content: flex-start;
     }
 }
 

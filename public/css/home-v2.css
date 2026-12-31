@@ -594,6 +594,9 @@
 }
 
 .home-v2 .hv-products__grid .hv-product { flex-basis: calc((100% - 60px) / 4); }
+.home-v2 .hv-products__grid .hv-product[hidden],
+.home-v2 .hv-products__more[hidden] { display: none; }
+.home-v2 .hv-products__more { margin-top: 32px; text-align: center; }
 .home-v2 .hv-products__grid .hv-product__img { position: relative; }
 
 .home-v2 .hv-product__hover {
