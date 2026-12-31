@@ -303,6 +303,10 @@
     object-fit: contain;
 }
 
+.contact-icon--calendar {
+    filter: brightness(0) invert(1);
+}
+
 .contact-item a,
 .contact-item span {
     color: #FFFFFF;

@@ -751,7 +751,7 @@
                     <path d="M14 22h-4"></path>
                 </svg>
                 <div class="contact-item-text" style="white-space: nowrap; font-variant-numeric: tabular-nums;">
-                    <span style="display: block; font-size: 14px; color: #fff; font-weight: 700; line-height: 1.2;">Call Us 24/7</span>
+                    <span style="display: block; font-size: 14px; color: #fff; font-weight: 700; line-height: 1.2;">Call Us</span>
                     <strong style="display: block; font-size: 16px; line-height: 1.35; font-weight: 400; margin-top: 1px;">{{ $siteSettings['company_phone'] }}</strong>
                 </div>
             </a>

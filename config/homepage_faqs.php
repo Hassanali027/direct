@@ -55,6 +55,6 @@ return [
     ],
     [
         'question' => 'How can I contact your packaging experts?',
-        'answer' => 'Our customer support team is available 24/7. Contact us to discuss box dimensions, materials, printing, artwork, order quantities or any other custom packaging requirements.',
+        'answer' => 'Our customer support team is available Monday through Friday, 9 AM to 6 PM. Contact us to discuss box dimensions, materials, printing, artwork, order quantities or any other custom packaging requirements.',
     ],
 ];

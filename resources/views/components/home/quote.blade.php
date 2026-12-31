@@ -43,7 +43,7 @@
                 <span class="hv-quote__check"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="m8 12.5 2.6 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 <div>
                     <p class="hv-quote__trust-title">10 Years of Manufacturing Experience</p>
-                    <p class="hv-quote__trust-text">Our packaging experts are available 24/7 to help with dimensions, materials, printing and artwork.</p>
+                    <p class="hv-quote__trust-text">Our packaging experts can help with dimensions, materials, printing and artwork.</p>
                 </div>
             </div>
         </div>

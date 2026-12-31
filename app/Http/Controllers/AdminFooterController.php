@@ -17,7 +17,8 @@ class AdminFooterController extends Controller
         $defaults = [
             'company_email' => config('mail.support_address'),
             'company_phone' => '',
-            'company_address' => '4000 N Montrose Ave<br>550 Chicago, IL 60641',
+            'company_address' => config('company.address'),
+            'company_opening_hours' => config('company.opening_hours'),
             'footer_categories' => [],
             'footer_quick_links' => [],
             'social_facebook' => 'https://www.facebook.com/premiumboxesusa',

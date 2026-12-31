@@ -68,7 +68,8 @@ class AppServiceProvider extends ServiceProvider
                 $defaults = [
                     'company_email' => config('mail.support_address'),
                     'company_phone' => '',
-                    'company_address' => '4000 N Montrose Ave<br>550 Chicago, IL 60641',
+                    'company_address' => config('company.address'),
+                    'company_opening_hours' => config('company.opening_hours'),
                     'footer_categories' => [],
                     'footer_quick_links' => []
                 ];
@@ -107,16 +108,20 @@ class AppServiceProvider extends ServiceProvider
                 $view->with('siteSettings', array_merge([
                     'company_email' => config('mail.support_address'),
                     'company_phone' => '',
-                    'company_address' => '4000 N Montrose Ave<br>550 Chicago, IL 60641',
+                    'company_address' => config('company.address'),
+                    'company_opening_hours' => config('company.opening_hours'),
                     'footer_categories' => [],
                     'footer_quick_links' => []
                 ], $this->footerSettingsBackup()));
             }
 
             $data = $view->getData();
+            $hoursLabel = \App\Support\OpeningHours::label($data['siteSettings']['company_opening_hours'] ?? null);
+            $view->with('companyHoursLabel', $hoursLabel);
             $shared = [
                 'navCategories' => $data['navCategories'],
                 'siteSettings' => $data['siteSettings'],
+                'companyHoursLabel' => $hoursLabel,
             ];
         });
     }
