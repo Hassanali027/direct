@@ -35,6 +35,10 @@
             --section-width: 1240px;
         }
 
+        /* The shared header and footer are sized for border-box, like on every other page */
+        .site-header, .site-header *,
+        .main-footer, .main-footer * { box-sizing: border-box; }
+
         body, html {
             margin: 0;
             padding: 0;
@@ -44,6 +48,7 @@
         /* Ensure header sticky works properly */
         body {
             position: relative;
+            background: #FFFDF7;
         }
 
         .blog-detail-page * {
@@ -1378,7 +1383,7 @@
                                         ? ($rbIsRemoteImage ? $rbImagePath : \App\Helpers\ImageAssets::url($rbPublicImagePath))
                                         : \App\Helpers\ImageAssets::url('images/below-hero.png');
                                 @endphp
-                                <img src="{{ $rbImg }}" alt="{{ $rb- loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($rbImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>title }}" class="recent-article-img" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'">
+                                <img src="{{ $rbImg }}" alt="{{ $rb->title }}" class="recent-article-img" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($rbImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                                 <div class="recent-article-info">
                                     <a href="{{ url('/blog/' . $rb->slug) }}/" class="recent-article-title">{{ $rb->title }}</a>
                                     <span class="recent-article-date">{{ date('M d, Y', strtotime($rb->created_at)) }}</span>
@@ -1436,7 +1441,7 @@
                             : \App\Helpers\ImageAssets::url('images/below-hero.png');
                     @endphp
                     <a href="{{ url('/blog/' . $rb->slug) }}/" style="display:block;" onclick="event.stopPropagation();">
-                        <img src="{{ $rbImg }}" alt="{{ $rb- loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($rbImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>title }}" class="related-card-img" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'">
+                        <img src="{{ $rbImg }}" alt="{{ $rb->title }}" class="related-card-img" onerror="this.removeAttribute('srcset');this.removeAttribute('sizes');this.src='{{ \App\Helpers\ImageAssets::url('images/below-hero.png') }}'" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes($rbImg, '(max-width: 768px) 100vw, 640px', false, false, false) !!}>
                     </a>
                     <div class="related-card-body">
                         <div class="related-card-meta">
