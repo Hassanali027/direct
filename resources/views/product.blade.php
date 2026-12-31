@@ -290,61 +290,67 @@
         @php
             $pdOptions = [
                 'Materials' => [
-                    ['Duplex Chipboard', 'finish-material-duplex-chipboard'],
-                    ['Grey Board', 'finish-material-grey-board'],
-                    ['Black Kraft', 'finish-material-black-kraft'],
-                    ['Holographic', 'finish-material-holographic'],
-                    ['Metallic Paper', 'finish-material-metallic-paper'],
-                    ['Natural Brown Kraft', 'finish-material-natural-brown'],
-                    ['SBS C2S', 'finish-material-sbs-c2s'],
-                    ['Textured Paper', 'finish-material-textured'],
+                    ['Duplex Chipboard', 'images/packaging-options/duplex-chipboard'],
+                    ['Greyboard', 'images/packaging-options/greyboard'],
+                    ['Corrugated Board', 'images/packaging-options/corrugated-board'],
+                    ['Black Kraft', 'uploads/finish-material-black-kraft'],
+                    ['Holographic', 'uploads/finish-material-holographic'],
+                    ['Metallic Paper', 'images/packaging-options/metallic-paper'],
+                    ['Natural Brown Kraft', 'images/packaging-options/natural-brown-kraft'],
+                    ['SBS C2S', 'uploads/finish-material-sbs-c2s'],
+                    ['Textured Paper', 'uploads/finish-material-textured'],
                 ],
                 'Printing Methods' => [
-                    ['Digital Printing', 'finish-print-digital'],
-                    ['Flexographic Printing', 'finish-print-flexographic'],
-                    ['Gravure Printing', 'finish-print-gravure'],
-                    ['Offset Printing', 'finish-print-offset'],
-                    ['Rotogravure Printing', 'finish-print-rotogravure'],
-                    ['Scodix Digital', 'finish-print-scodix-digital'],
-                    ['Screen Printing', 'finish-print-screen'],
-                    ['UV Printing', 'finish-print-uv'],
+                    ['Digital Printing', 'images/packaging-options/digital-printing'],
+                    ['Flexographic Printing', 'uploads/finish-print-flexographic'],
+                    ['Gravure Printing', 'uploads/finish-print-gravure'],
+                    ['Offset Printing', 'images/packaging-options/offset-printing'],
+                    ['Rotogravure Printing', 'uploads/finish-print-rotogravure'],
+                    ['Scodix Digital', 'uploads/finish-print-scodix-digital'],
+                    ['Screen Printing', 'uploads/finish-print-screen'],
+                    ['UV Printing', 'uploads/finish-print-uv'],
                 ],
                 'Inks' => [
-                    ['Oil Based Inks', 'oil-based-inks'],
-                    ['Pantone', 'patone'],
-                    ['Pantone Metallic', 'pantone-metallic'],
-                    ['Soy Vegetable Based Inks', 'soy-vegetable-based-inks'],
-                    ['Water Based Inks', 'water-based-inks'],
-                    ['Fluorescent Color Inks', 'fluorescent-color-inks'],
+                    ['Oil Based Inks', 'uploads/oil-based-inks'],
+                    ['Pantone Spot Colors', 'uploads/patone'],
+                    ['CMYK Process Inks', 'images/packaging-options/cmyk-process-inks'],
+                    ['Pantone Metallic', 'uploads/pantone-metallic'],
+                    ['Soy Vegetable Based Inks', 'uploads/soy-vegetable-based-inks'],
+                    ['Water Based Inks', 'uploads/water-based-inks'],
+                    ['Fluorescent Color Inks', 'uploads/fluorescent-color-inks'],
                 ],
                 'Finishing' => [
-                    ['Anti-scratch Lamination', 'Anti-scratch-Lamination-'],
-                    ['Aqueous Coating', 'Aqueous-Coating-'],
-                    ['Lamination', 'Lamination'],
-                    ['Soft-Touch Coating', 'Soft-Touch-Coating-'],
-                    ['Soft-Touch Silk Lamination', 'Soft-Touch-Silk-Lamination-'],
-                    ['Spot Gloss UV', 'Spot-Gloss-UV'],
-                    ['Spot Gloss UV (Raised)', 'Spot-Gloss-UV-2'],
-                    ['UV Coating', 'UV-Coating-'],
+                    ['Anti-scratch Lamination', 'uploads/Anti-scratch-Lamination-'],
+                    ['Aqueous Coating', 'uploads/Aqueous-Coating-'],
+                    ['Matte Lamination', 'images/packaging-options/matte-lamination'],
+                    ['Gloss Lamination', 'images/packaging-options/gloss-lamination'],
+                    ['Soft-Touch Coating', 'uploads/Soft-Touch-Coating-'],
+                    ['Soft-Touch Lamination', 'images/packaging-options/soft-touch-lamination'],
+                    ['Spot Gloss UV', 'images/packaging-options/spot-gloss-uv'],
+                    ['Spot Gloss UV (Raised)', 'uploads/Spot-Gloss-UV-2'],
+                    ['UV Coating', 'uploads/UV-Coating-'],
                 ],
                 'Add-Ons' => [
-                    ['Corrugated Box Divider Inserts', 'corrugated-box-bivider-inserts'],
-                    ['Folding Carton Divider Inserts', 'folding-carton-box-divider-inserts'],
-                    ['HIPS Blister Insert', 'hips-blister-insert'],
-                    ['Natural Kraft Corrugated Insert', 'natural-kraft-corrugated-insert'],
-                    ['Natural Kraft Paperboard Insert', 'natural-kraft-paperboard-insert'],
-                    ['PETG Blister Insert', 'petg-blister-insert'],
-                    ['PVC Blister Insert', 'pvc-blister-insert'],
-                    ['White Corrugated Insert', 'standard-white-corrugated-insert'],
+                    ['Corrugated Box Divider Inserts', 'uploads/corrugated-box-bivider-inserts'],
+                    ['Folding Carton Divider Inserts', 'uploads/folding-carton-box-divider-inserts'],
+                    ['Fitted Foam Insert', 'images/packaging-options/foam-insert'],
+                    ['HIPS Blister Insert', 'uploads/hips-blister-insert'],
+                    ['Natural Kraft Corrugated Insert', 'uploads/natural-kraft-corrugated-insert'],
+                    ['Natural Kraft Paperboard Insert', 'uploads/natural-kraft-paperboard-insert'],
+                    ['PETG Blister Insert', 'uploads/petg-blister-insert'],
+                    ['PVC Blister Insert', 'uploads/pvc-blister-insert'],
+                    ['White Corrugated Insert', 'uploads/standard-white-corrugated-insert'],
                 ],
                 'Additional Options' => [
-                    ['Hot Foil Stamping', 'hot-foil'],
-                    ['Cold Foil Printing', 'cold-foil'],
-                    ['Blind Embossing', 'blind-emboss'],
-                    ['Blind Debossing', 'blind-deboss'],
-                    ['Registered Embossing', 'registered-emboss'],
-                    ['Combination Embossing', 'combo-emboss'],
-                    ['Window Patching', 'window-patch'],
+                    ['Hot Foil Stamping', 'images/packaging-options/hot-foil-stamping'],
+                    ['Cold Foil Printing', 'uploads/cold-foil'],
+                    ['Blind Embossing', 'images/packaging-options/blind-embossing'],
+                    ['Blind Debossing', 'images/packaging-options/blind-debossing'],
+                    ['Registered Embossing', 'uploads/registered-emboss'],
+                    ['Combination Embossing', 'uploads/combo-emboss'],
+                    ['Window Patching', 'uploads/window-patch'],
+                    ['Ribbon Pull', 'images/packaging-options/ribbon-pull'],
+                    ['Magnetic Closure', 'uploads/magnetic-closure-boxes-featured'],
                 ],
             ];
         @endphp
@@ -352,7 +358,7 @@
             <div class="hv-wrap">
                 <div class="pd-custom__head">
                     <h2 class="hv-h2">Customize Every Detail Of Your Packaging</h2>
-                    <p>Choose from premium materials, vibrant printing, luxury finishes, and custom inserts to create packaging that perfectly reflects your brand.</p>
+                    <p>Explore materials, printing, inks, finishes and inserts for your packaging. We can help you choose options that suit your box style and artwork.</p>
                 </div>
 
                 <div class="pd-custom__grid">
@@ -367,7 +373,7 @@
                         <div class="pd-custom__cards" id="pd-opt-{{ $oi }}" role="tabpanel" @if ($oi > 0) hidden @endif>
                             @foreach ($items as [$name, $file])
                                 <figure class="pd-opt">
-                                    <img src="{{ \App\Helpers\ImageAssets::url('uploads/' . $file . '.webp') }}" alt="{{ $name }}" width="200" height="200" loading="lazy" decoding="async" {!! \App\Helpers\ImageAssets::attributes(\App\Helpers\ImageAssets::url('uploads/' . $file . '.webp'), '(max-width: 768px) 45vw, 200px', true, true, false) !!}>
+                                    <img src="{{ asset($file . '.webp') }}" alt="" width="200" height="200" loading="lazy" decoding="async">
                                     <figcaption>{{ $name }}</figcaption>
                                 </figure>
                             @endforeach
