@@ -67,7 +67,7 @@ class ProductSchema
             'availability' => 'https://schema.org/InStock',
             'itemCondition' => 'https://schema.org/NewCondition',
             'seller' => ['@id' => config('seo.origin') . '/#organization'],
-            'price' => $current,
+            'price' => number_format($current, 2, '.', ''),
             'priceCurrency' => 'USD',
             'validFrom' => date('Y-m-d', $updated),
             'priceValidUntil' => '2030-12-31',
@@ -76,7 +76,7 @@ class ProductSchema
             $offer['priceSpecification'] = [
                 '@type' => 'UnitPriceSpecification',
                 'name' => 'Regular Price',
-                'price' => $regular,
+                'price' => number_format($regular, 2, '.', ''),
                 'priceCurrency' => 'USD',
                 'priceType' => 'https://schema.org/StrikethroughPrice',
             ];

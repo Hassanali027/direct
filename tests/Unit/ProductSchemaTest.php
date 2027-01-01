@@ -16,9 +16,9 @@ class ProductSchemaTest extends TestCase
         $regular = $offer['priceSpecification'];
 
         self::assertSame('Regular Price', $regular['name']);
-        self::assertSame(0.35, $regular['price']);
+        self::assertSame('0.35', $regular['price']);
         self::assertSame('https://schema.org/StrikethroughPrice', $regular['priceType']);
-        self::assertSame(0.25, $offer['price']);
+        self::assertSame('0.25', $offer['price']);
         self::assertSame('USD', $offer['priceCurrency']);
         self::assertArrayHasKey('validFrom', $offer);
         self::assertSame('2030-12-31', $offer['priceValidUntil']);
@@ -32,16 +32,29 @@ class ProductSchemaTest extends TestCase
     {
         foreach (['price', 'sale_price'] as $field) {
             $offer = ProductSchema::offer([$field => '0.35'], self::URL);
-            self::assertSame(0.35, $offer['price']);
+            self::assertSame('0.35', $offer['price']);
             self::assertSame('USD', $offer['priceCurrency']);
             self::assertArrayNotHasKey('priceSpecification', $offer);
         }
         self::assertNull(ProductSchema::offer([], self::URL));
-        self::assertSame(0.35, ProductSchema::offer(['price' => 0.35, 'sale_price' => 0.50], self::URL)['price']);
+        self::assertSame('0.35', ProductSchema::offer(['price' => 0.35, 'sale_price' => 0.50], self::URL)['price']);
         foreach (ProductSchema::offer(['price' => 0.35], self::URL)['shippingDetails'] as $shipping) {
             self::assertSame('USD', $shipping['shippingRate']['currency']);
             self::assertSame(7, $shipping['deliveryTime']['transitTime']['minValue']);
             self::assertSame(10, $shipping['deliveryTime']['transitTime']['maxValue']);
+        }
+    }
+
+    public function test_prices_keep_two_decimal_places_after_json_encoding(): void
+    {
+        $offer = ProductSchema::offer(['price' => '1.00', 'sale_price' => '0.10'], self::URL);
+        $decoded = json_decode(json_encode($offer), true);
+
+        self::assertSame('0.10', $decoded['price']);
+        self::assertSame('1.00', $decoded['priceSpecification']['price']);
+        foreach (['price', 'sale_price'] as $field) {
+            $single = ProductSchema::offer([$field => '0.10'], self::URL);
+            self::assertSame('0.10', json_decode(json_encode($single), true)['price']);
         }
     }
 
