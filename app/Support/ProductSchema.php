@@ -8,12 +8,10 @@ namespace App\Support;
  */
 class ProductSchema
 {
-    private const BRAND = 'Direct Custom Boxes';
-
-    /** Countries with free delivery, and the currency used in each. */
-    private const SHIPPING = [
-        'US' => 'USD', 'CA' => 'CAD', 'GB' => 'GBP', 'AU' => 'AUD', 'NZ' => 'NZD',
-        'IE' => 'EUR', 'IT' => 'EUR', 'DK' => 'DKK', 'FI' => 'EUR', 'SE' => 'SEK',
+    public const COUNTRIES = [
+        'US' => 'United States', 'CA' => 'Canada', 'GB' => 'United Kingdom',
+        'AU' => 'Australia', 'NZ' => 'New Zealand', 'IE' => 'Ireland',
+        'IT' => 'Italy', 'DK' => 'Denmark', 'FI' => 'Finland', 'SE' => 'Sweden',
     ];
 
     /** Days: [min, max]. */
@@ -47,71 +45,54 @@ class ProductSchema
             '@type' => 'AggregateRating',
             'ratingValue' => $rating,
             'reviewCount' => $reviews,
+            'bestRating' => 5,
         ];
     }
 
     /** Only when the product has a price. */
     public static function offer(array $product, string $url): ?array
     {
-        $prices = self::prices($product);
-        if (!$prices) {
+        $regular = (float) ($product['price'] ?? 0);
+        $sale = (float) ($product['sale_price'] ?? 0);
+        $onSale = $regular > 0 && $sale > 0 && $sale < $regular;
+        $current = $onSale || $regular <= 0 ? $sale : $regular;
+        if ($current <= 0) {
             return null;
         }
+        $updated = strtotime((string) ($product['updated_at'] ?? '')) ?: time();
 
-        return [
+        $offer = [
             '@type' => 'Offer',
             'url' => $url,
             'availability' => 'https://schema.org/InStock',
             'itemCondition' => 'https://schema.org/NewCondition',
-            'seller' => ['@type' => 'Organization', 'name' => self::BRAND],
-            'priceSpecification' => $prices,
-            'shippingDetails' => self::shipping(),
-            'hasMerchantReturnPolicy' => [
-                '@type' => 'MerchantReturnPolicy',
-                'applicableCountry' => array_keys(self::SHIPPING),
-                'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
-                'merchantReturnDays' => self::RETURN_DAYS,
-                'returnMethod' => 'https://schema.org/ReturnByMail',
-                'returnFees' => 'https://schema.org/FreeReturn',
-                'refundType' => 'https://schema.org/FullRefund',
-            ],
-        ];
-    }
-
-    /**
-     * With both prices, the regular one is marked as crossed out and the sale
-     * price is the current one. A single price is simply the current price.
-     */
-    private static function prices(array $product): array
-    {
-        $regular = (float) ($product['price'] ?? 0);
-        $sale = (float) ($product['sale_price'] ?? 0);
-        $onSale = $regular > 0 && $sale > 0 && $sale < $regular;
-        $useSalePrice = $onSale || $regular <= 0;
-        $current = $useSalePrice ? $sale : $regular;
-        if ($current <= 0) {
-            return [];
-        }
-
-        $price = fn (string $name, float $amount) => [
-            '@type' => 'UnitPriceSpecification',
-            'name' => $name,
-            'price' => number_format($amount, 2, '.', ''),
+            'seller' => ['@id' => config('seo.origin') . '/#organization'],
+            'price' => $current,
             'priceCurrency' => 'USD',
-        ];
-
-        $prices = [];
-        if ($onSale) {
-            $prices[] = $price('Regular Price', $regular) + ['priceType' => 'https://schema.org/StrikethroughPrice'];
-        }
-        $updated = strtotime((string) ($product['updated_at'] ?? '')) ?: time();
-        $prices[] = $price($useSalePrice ? 'Sale Price' : 'Price', $current) + [
             'validFrom' => date('Y-m-d', $updated),
-            // Always the end of next year, so the price never shows as expired.
-            'validThrough' => (date('Y') + 1) . '-12-31',
+            'priceValidUntil' => '2030-12-31',
+        ];
+        if ($onSale) {
+            $offer['priceSpecification'] = [
+                '@type' => 'UnitPriceSpecification',
+                'name' => 'Regular Price',
+                'price' => $regular,
+                'priceCurrency' => 'USD',
+                'priceType' => 'https://schema.org/StrikethroughPrice',
+            ];
+        }
+        $offer['shippingDetails'] = self::shipping();
+        $offer['hasMerchantReturnPolicy'] = [
+            '@type' => 'MerchantReturnPolicy',
+            'applicableCountry' => array_keys(self::COUNTRIES),
+            'returnPolicyCategory' => 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            'merchantReturnDays' => self::RETURN_DAYS,
+            'returnMethod' => 'https://schema.org/ReturnByMail',
+            'returnFees' => 'https://schema.org/FreeReturn',
+            'refundType' => 'https://schema.org/FullRefund',
         ];
 
-        return $prices;
+        return $offer;
     }
 
     private static function shipping(): array
@@ -124,11 +105,11 @@ class ProductSchema
         ];
 
         $details = [];
-        foreach (self::SHIPPING as $country => $currency) {
+        foreach (self::COUNTRIES as $country => $name) {
             $details[] = [
                 '@type' => 'OfferShippingDetails',
-                'name' => 'Standard delivery',
-                'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => 0, 'currency' => $currency],
+                'name' => 'Standard Delivery',
+                'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => 0, 'currency' => 'USD'],
                 'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => $country],
                 'deliveryTime' => [
                     '@type' => 'ShippingDeliveryTime',

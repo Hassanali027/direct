@@ -50,18 +50,17 @@
     $schemaBusinessId = $schemaSiteUrl . '#localbusiness';
 
     $schemaGraph = [];
-    if (empty($schemaBlog)) {
+    if (!empty($schemaProduct)) {
+        $schemaGraph = \App\Support\ProductBusinessSchema::nodes(
+            $schemaSettings,
+            $schemaLogo,
+            $schemaImageUrl('uploads/Home-Banner.webp')
+        );
+    } elseif (empty($schemaBlog)) {
         $schemaAddress = \App\Helpers\SeoMetadata::text(
             preg_replace('~<br\s*/?>~i', ' ', $schemaSettings['company_address'] ?? '')
         );
-        $schemaSocialProfiles = collect($schemaSettings)
-            ->filter(fn ($value, $key) => str_starts_with($key, 'social_')
-                && is_string($value)
-                && in_array(parse_url($value, PHP_URL_SCHEME), ['https', 'http'], true)
-                && filter_var($value, FILTER_VALIDATE_URL))
-            ->unique()
-            ->values()
-            ->all();
+        $schemaSocialProfiles = \App\Support\SocialProfiles::fromSettings($schemaSettings);
         $schemaLatitude = $schemaSettings['company_latitude'] ?? null;
         $schemaLongitude = $schemaSettings['company_longitude'] ?? null;
         $schemaOpeningHours = preg_split('/\R/u', trim($schemaSettings['company_opening_hours'] ?? ''));
@@ -220,15 +219,15 @@
             'url' => $schemaPageUrl,
             'image' => array_values(array_unique($schemaProductImages)),
             'description' => \App\Helpers\SeoMetadata::text(
-                $schemaProduct['meta_description']
+                $schemaProduct['description']
+                ?? $schemaProduct['meta_description']
                 ?? $schemaProduct['long_description']
-                ?? $schemaProduct['description']
                 ?? ''
             ),
             'sku' => \App\Support\ProductSchema::sku($schemaProduct),
             'brand' => [
                 '@type' => 'Brand',
-                'name' => 'Direct Custom Boxes',
+                'name' => 'DirectCustomBoxes',
             ],
             // Rating, prices and SKU come from the product's admin fields.
             'aggregateRating' => \App\Support\ProductSchema::rating($schemaProduct),
@@ -277,6 +276,13 @@
             'description' => \App\Helpers\SeoMetadata::text($schemaAuthor['description'] ?? ''),
             'worksFor' => ['@id' => $schemaBusinessId],
         ], fn ($value) => $value !== null && $value !== '');
+    }
+
+    if (!empty($schemaProduct)) {
+        $schemaTypeOrder = array_flip(['Product', 'Organization', 'LocalBusiness', 'BreadcrumbList', 'FAQPage']);
+        usort($schemaGraph, fn ($left, $right) =>
+            ($schemaTypeOrder[$left['@type']] ?? 99) <=> ($schemaTypeOrder[$right['@type']] ?? 99)
+        );
     }
 
     $schemaCustomPayload = \App\Support\ManualSchema::parse(

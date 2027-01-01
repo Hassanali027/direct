@@ -3,7 +3,7 @@
 namespace Tests\Unit;
 
 use App\Support\ProductSchema;
-use PHPUnit\Framework\TestCase;
+use Tests\TestCase;
 
 class ProductSchemaTest extends TestCase
 {
@@ -13,28 +13,35 @@ class ProductSchemaTest extends TestCase
     {
         $offer = ProductSchema::offer(['price' => '0.35', 'sale_price' => '0.25'], self::URL);
 
-        [$regular, $sale] = $offer['priceSpecification'];
+        $regular = $offer['priceSpecification'];
 
         self::assertSame('Regular Price', $regular['name']);
-        self::assertSame('0.35', $regular['price']);
+        self::assertSame(0.35, $regular['price']);
         self::assertSame('https://schema.org/StrikethroughPrice', $regular['priceType']);
-        self::assertSame('Sale Price', $sale['name']);
-        self::assertSame('0.25', $sale['price']);
-        self::assertSame('USD', $sale['priceCurrency']);
-        self::assertArrayNotHasKey('priceType', $sale);
-        self::assertArrayNotHasKey('price', $offer);
+        self::assertSame(0.25, $offer['price']);
+        self::assertSame('USD', $offer['priceCurrency']);
+        self::assertArrayHasKey('validFrom', $offer);
+        self::assertSame('2030-12-31', $offer['priceValidUntil']);
+        $policy = $offer['hasMerchantReturnPolicy'];
+        self::assertSame(180, $policy['merchantReturnDays']);
+        self::assertSame(array_keys(ProductSchema::COUNTRIES), $policy['applicableCountry']);
+        self::assertSame('https://schema.org/FreeReturn', $policy['returnFees']);
     }
 
     public function test_offer_uses_a_single_saved_price(): void
     {
-        foreach (['price' => 'Price', 'sale_price' => 'Sale Price'] as $field => $name) {
+        foreach (['price', 'sale_price'] as $field) {
             $offer = ProductSchema::offer([$field => '0.35'], self::URL);
-            $specs = $offer['priceSpecification'];
-
-            self::assertCount(1, $specs);
-            self::assertSame($name, $specs[0]['name']);
-            self::assertSame('0.35', $specs[0]['price']);
-            self::assertArrayNotHasKey('priceType', $specs[0]);
+            self::assertSame(0.35, $offer['price']);
+            self::assertSame('USD', $offer['priceCurrency']);
+            self::assertArrayNotHasKey('priceSpecification', $offer);
+        }
+        self::assertNull(ProductSchema::offer([], self::URL));
+        self::assertSame(0.35, ProductSchema::offer(['price' => 0.35, 'sale_price' => 0.50], self::URL)['price']);
+        foreach (ProductSchema::offer(['price' => 0.35], self::URL)['shippingDetails'] as $shipping) {
+            self::assertSame('USD', $shipping['shippingRate']['currency']);
+            self::assertSame(7, $shipping['deliveryTime']['transitTime']['minValue']);
+            self::assertSame(10, $shipping['deliveryTime']['transitTime']['maxValue']);
         }
     }
 
@@ -44,6 +51,7 @@ class ProductSchemaTest extends TestCase
             '@type' => 'AggregateRating',
             'ratingValue' => 4.6,
             'reviewCount' => 35,
+            'bestRating' => 5,
         ], ProductSchema::rating(['rating_value' => '4.6', 'review_count' => '35']));
 
         self::assertNull(ProductSchema::rating(['rating_value' => '4.6']));
